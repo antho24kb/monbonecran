@@ -11,6 +11,20 @@ const slugify = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().r
 const MARK = "<!-- page générée : tools/gen_reglages_modeles.js -->";
 const HUBS = { Samsung: "samsung", LG: "lg", TCL: "tcl" };
 const today = new Date().toISOString().slice(0, 10);
+/* Bloc « Voir le prix » (lien d'affiliation Amazon, signalé) et lien vers la fiche technique : conservés à chaque régénération. */
+const AMAZON_TAG = "antho24kb-21";
+const buyBlock = name => '<section class="card" data-seo="aff"><h2>Voir le prix du ' + esc(name) + '</h2>'
+  + "<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d'acheter.</p>"
+  + '<a class="buy" href="https://www.amazon.fr/s?k=' + encodeURIComponent(name + " TV").replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g, "+") + '&amp;tag=' + AMAZON_TAG + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + esc(name) + '">Voir le prix sur Amazon</a>'
+  + "<p class=\"aff\">Lien d'affiliation (Partenaire Amazon) : nous sommes rémunérés sans surcoût pour vous.</p></section>";
+const GUIDES = '<section class="card" id="guides-associes"><h2>Guides associés</h2><p><a href="/regler-sa-tv-pour-la-ps5/">Réglages TV pour PS5</a> : mode jeu, HDR et fonctions compatibles.</p><p><a href="/guide-des-technologies/">Guide des technologies TV</a> : modes d’image, HDR et traitements vidéo.</p></section>';
+function ficheCta(slug, name) {
+  const ok = x => fs.existsSync(path.join(root, "fiches", x, "index.html"));
+  const s = ok(slug) ? slug : slug.replace(/-20\d\d$/, "");
+  if (!ok(s)) return "";
+  return '<p><a class="cta" href="/fiches/' + s + '/">Voir la fiche technique du ' + esc(name) + "</a></p>\n";
+}
+
 
 (async () => {
   const b = await chromium.launch(), page = await b.newPage();
@@ -42,7 +56,7 @@ const today = new Date().toISOString().slice(0, 10);
     if (m.guide) { m.slug = m.guide.split("/")[2]; m.own = true; return; }
     if (existing.has(base + "-" + m.year)) { m.slug = base + "-" + m.year; m.own = true; return; }
     if (!dup && existing.has(base)) { m.slug = base; m.own = true; return; }
-    m.slug = dup ? base + "-" + m.year : base;
+    m.slug = dup ? base + "-" + m.year : base; m.dup = !!dup;
     m.own = false; gen.push(m);
   });
 
@@ -57,11 +71,11 @@ const today = new Date().toISOString().slice(0, 10);
   gen.forEach(m => {
     const name = m.brand + " " + m.model, url = "/reglages/" + m.slug + "/";
     const sib = data.list.filter(x => x.brand === m.brand && x.year === m.year && x.slug !== m.slug).slice(0, 14);
-    const title = "Réglages " + name + " : valeurs de départ | Mon Bon Écran";
+    const dname = name + (m.dup && !name.endsWith(m.year) ? " " + m.year : ""); const title = "Réglages " + dname + " : valeurs de départ | Mon Bon Écran";
     const desc = name + " (" + m.tech + ", " + m.year + ") : chemin des menus et valeurs de départ pour le cinéma, le jeu vidéo et le sport. Valeurs génériques de la marque, non calibrées.";
     const ld = [
-      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Accueil", "/"], ["Régler sa télé", "/regler-sa-tele/"], ["Réglages " + name, url]].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) },
-      { "@context": "https://schema.org", "@type": "TechArticle", headline: "Réglages " + name, description: desc, inLanguage: "fr-FR", mainEntityOfPage: { "@type": "WebPage", "@id": SITE + url }, publisher: { "@type": "Organization", name: "Mon Bon Écran", url: SITE + "/" }, about: { "@type": "Thing", name } }
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Accueil", "/"], ["Régler sa télé", "/regler-sa-tele/"], ["Réglages " + dname, url]].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) },
+      { "@context": "https://schema.org", "@type": "TechArticle", headline: "Réglages " + dname, description: desc, inLanguage: "fr-FR", mainEntityOfPage: { "@type": "WebPage", "@id": SITE + url }, publisher: { "@type": "Organization", name: "Mon Bon Écran", url: SITE + "/" }, about: { "@type": "Thing", name } }
     ].map(o => '<script type="application/ld+json">' + JSON.stringify(o) + "</script>").join("\n");
     let secs = "";
     Object.keys(data.usages).forEach(k => {
@@ -71,17 +85,18 @@ const today = new Date().toISOString().slice(0, 10);
     const body = `<body><main>
 ${MARK}
 <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><i aria-hidden="true">›</i><a href="/regler-sa-tele/">Régler sa télé</a><i aria-hidden="true">›</i><span aria-current="page">Réglages ${esc(name)}</span></nav>
-<h1>Réglages ${esc(name)}</h1>
+<h1>Réglages ${esc(dname)}</h1>
 <p class="lead">${esc(m.tech)} · gamme ${esc(m.year)}. Valeurs de départ génériques de la marque, pour un écran de 55 pouces.</p>
-<p class="lvl" data-level="3"><b>Niveau 3</b> · Valeurs de départ génériques de la marque, non vérifiées pour ce modèle. Elles ne sont pas calibrées : prenez-les comme point de départ et ajustez-les à votre goût.</p>
+${ficheCta(m.slug, name)}<p class="lvl" data-level="3"><b>Niveau 3</b> · Valeurs de départ génériques de la marque, non vérifiées pour ce modèle. Elles ne sont pas calibrées : prenez-les comme point de départ et ajustez-les à votre goût.</p>${buyBlock(dname)}
 ${lvlLegend}
 ${secs}<section class="card" id="s-notes"><h2>À savoir</h2><p>Les noms de menus changent selon la version du logiciel de votre téléviseur. Sur un écran de 75 pouces ou plus, gardez la netteté basse ; sur un petit écran (50 pouces et moins), vous pouvez l'augmenter de quelques points si l'image paraît douce.</p><p class="note">Aucune de ces valeurs n'a été relevée sur le ${esc(name)} lui-même. Elles seront remplacées par de vrais réglages dès qu'un relevé ou un test spécialisé identifiable sera disponible.</p></section>
+${GUIDES}
 <section class="card" id="autres-reglages" data-rel="liens"><h2>Autres réglages</h2>${HUBS[m.brand] ? `<p><a href="/reglages/${HUBS[m.brand]}/">Réglage TV ${esc(m.brand)}</a> : les menus et les modes de la marque.</p>` : ""}<p class="hint">Autres modèles ${esc(m.brand)} ${esc(m.year)}</p><ul>${sib.map(x => `<li><a href="/reglages/${x.slug}/">Réglages ${esc(x.brand + " " + x.model)}</a></li>`).join("")}</ul></section>
 <a class="cta" href="/regler-sa-tele/">Régler un autre modèle</a>
 <p class="note">Site indépendant, non affilié aux marques citées. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
 </main><script src="/mbe-analytics.js" defer></script></body></html>
 `;
-    const html = pre + "<title>" + esc(title) + '</title>\n<meta name="description" content="' + esc(desc) + '">\n<link rel="canonical" href="' + SITE + url + '">\n<meta name="theme-color" content="#FFF8F1">\n<meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Mon Bon Écran">\n<meta property="og:title" content="' + esc("Réglages " + name + " : valeurs de départ") + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">\n<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">\n' + css + ld + "\n" + extra + "</head>" + body;
+    const html = pre + "<title>" + esc(title) + '</title>\n<meta name="description" content="' + esc(desc) + '">\n<link rel="canonical" href="' + SITE + url + '">\n<meta name="theme-color" content="#FFF8F1">\n<meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Mon Bon Écran">\n<meta property="og:title" content="' + esc("Réglages " + dname + " : valeurs de départ") + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">\n<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">\n' + css + ld + "\n" + extra + "</head>" + body;
     const dir = path.join(root, "reglages", m.slug); fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "index.html"), html);
   });
