@@ -1,3 +1,4 @@
+// ATTENTION : les pages de rubriques déjà publiées ont évolué après cette génération (pied de page, styles de l'accueil). Régénérer ne doit se faire qu'avec OUT=dossier-temporaire, en relisant le diff avant de recopier. Ce script n'écrit plus sitemap.xml.
 // Génère les pages de rubriques (une URL par rubrique) à partir de index.html, qui reste la source unique.
 //   node tools/gen_sections.js            -> écrit les dossiers de rubriques et le sitemap
 //   OUT=/chemin/temporaire node tools/gen_sections.js   -> écrit ailleurs (test, rien n'est modifié dans le dépôt)
@@ -24,13 +25,17 @@ const today = new Date().toISOString().slice(0, 10);
 /* ---------- pages de l'application (une par rubrique) ---------- */
 const APP_PAGES = [
   { path: "/choisir-sa-tele/", mode: "buy", name: "Choisir sa télé",
-    desc: "Quelle TV choisir en 2026 ? Répondez à 4 questions (budget, taille d'écran, jeu vidéo, technologie) et obtenez un top 3 clair, noté sur 10." },
+    title: "Quelle TV choisir en 2026 ? Guide d'achat en 4 questions | Mon Bon Écran",
+    desc: "Quelle TV acheter en 2026 ? Répondez à 4 questions (budget, taille, jeu vidéo PS5/Xbox, technologie) et obtenez un top 3 noté sur 10, avec les prix à comparer." },
   { path: "/classements-par-budget/", mode: "rank", name: "Classements par budget",
-    desc: "La meilleure TV qualité-prix pour chaque budget, de moins de 500 € à plus de 2 500 € : top 3, notes sur 10, technologie conseillée et points forts." },
+    title: "Meilleure TV 2026 par budget : top 3 qualité-prix | Mon Bon Écran",
+    desc: "Meilleure TV qualité-prix 2026 pour chaque budget, de moins de 500 € à plus de 2 500 € : top 3, notes sur 10, technologie conseillée et points forts." },
   { path: "/comparateur/", mode: "cmp", name: "Comparateur",
-    desc: "Comparez 2 ou 3 téléviseurs de notre sélection : technologie, note sur 10, fréquence, HDMI 2.1, son, points forts et points faibles." },
+    title: "Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte | Mon Bon Écran",
+    desc: "Comparatif de téléviseurs : mettez 2 ou 3 TV face à face (OLED, Mini LED, QLED) : note sur 10, fréquence, HDMI 2.1, son, points forts et faibles." },
   { path: "/guide-des-technologies/", mode: "tech", name: "Guide des technologies",
-    desc: "LED, QLED, Mini LED ou OLED ? Les avantages, les limites et le budget habituel de chaque technologie de téléviseur, pour choisir selon votre pièce et vos usages." }
+    title: "OLED, QLED, Mini LED ou LED : quelle TV acheter ? | Mon Bon Écran",
+    desc: "OLED, QLED, Mini LED ou LED : quelle technologie de TV choisir ? Avantages, limites et budget habituel pour acheter selon votre pièce et vos usages." }
 ];
 
 /* ---------- données lues dans l'appli elle-même (aucune donnée dupliquée) ---------- */
@@ -148,7 +153,7 @@ const WEBSITE_LD = { "@context": "https://schema.org", "@type": "WebSite", name:
   description: "Trouver sa télé et identifier son modèle : conseils d'achat, comparateur et classements par budget." };
 
 function ldFor(pg, d) {
-  pg.title = d.routeTitles[pg.path];
+  pg.title = pg.title || d.routeTitles[pg.path]; /* le titre propre à la page prime sur celui de la navigation interne */
   const out = [
     jsonld({ "@context": "https://schema.org", "@type": "WebPage", name: pg.title, description: pg.desc, url: SITE + pg.path, inLanguage: "fr-FR", isPartOf: { "@type": "WebSite", url: SITE + "/" } }),
     jsonld(crumbsLD([["Accueil", "/"], [pg.name, pg.path]]))];
@@ -181,9 +186,12 @@ function buildPage(pg, d, pre, seoHtml, ld) {
   h = must(h, '<h1 role="link" tabindex="0" aria-label="Retour à l\'accueil"><span>Mon Bon</span> <span class="tv">Écran</span></h1>',
     '<div class="bm" role="link" tabindex="0" aria-label="Retour à l\'accueil"><span>Mon Bon</span> <span class="tv">Écran</span></div>');
   h = must(h, 'e.target.closest("h1, .mark")', 'e.target.closest(".bm, .mark")');
+  /* Le titre ramène à la vraie page d'accueil du site (et non à l'accueil de l'application). */
+  h = must(h, '  navDir = "back";\n  state = {mode: null, step: 0, brand: null, tech: null, model: null, year: null, size: null, help: null};\n  render();\n  window.scrollTo(0, 0);\n});\ndocument.querySelector("#top h1")',
+    '  /* Le titre ramène à la vraie page d\'accueil du site. */\n  window.location.href = "/";\n});\ndocument.querySelector("#top h1")');
   h = must(h, 'document.querySelector("#top h1")', 'document.querySelector("#top .bm")');
   if (/<h1[\s>]/.test(h.replace(/<script[\s\S]*?<\/script>/g, ""))) throw new Error("Il reste un <h1> issu de index.html");
-  pg.title = d.routeTitles[pg.path];
+  pg.title = pg.title || d.routeTitles[pg.path]; /* le titre propre à la page prime sur celui de la navigation interne */
   const url = SITE + pg.path;
   h = h.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(pg.title)}</title>`);
   h = h.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(pg.desc)}">`);
@@ -194,7 +202,7 @@ function buildPage(pg, d, pre, seoHtml, ld) {
   h = must(h, '<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">');
   h = must(h, "</head>", SEO_CSS + "\n" + ld + "\n</head>");
   h = must(h, "<body>", '<body class="is-flow">');
-  h = must(h, /<main id="stage" class="list">[\s\S]*?<\/main>/.exec(h)[0], `<main id="stage" class="list">${pre.stage}</main>`);
+  h = must(h, /<main id="stage" class="list">[\s\S]*?<\/main>/.exec(h)[0], `<main id="stage" class="list">${pre.stage}<section class="card" data-seo="fiches-hub"><h2>Fiches techniques des TV</h2><p>Technologie, HDMI 2.1, HDR, dimensions et VESA, taille par taille : <a href="/fiches/">toutes les fiches techniques TV</a>.</p></section></main>`);
   h = must(h, '<div class="crumbs" id="crumbs"></div>', `<div class="crumbs" id="crumbs">${esc(pre.crumbs)}</div>`);
   if (pre.progressHidden) h = must(h, 'id="progress"', 'id="progress" hidden');
   h = must(h, "<footer ", `<section class="seo" id="seo">\n${seoHtml}\n</section>\n  <footer `);
@@ -229,8 +237,7 @@ function sitemap() {
     fs.writeFileSync(path.join(dir, "index.html"), html);
     console.log("OK", pg.path, (html.length / 1024).toFixed(0) + " Ko");
   }
-  fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap());
-  console.log("sitemap.xml OK");
+  /* Le sitemap.xml (759 URL, dates de modification calculées) est maintenu hors de ce script : ne jamais l'écraser ici. */
   await br.close();
   if (errors.length) { console.error("Erreurs JS :", errors); process.exit(1); }
 })();
