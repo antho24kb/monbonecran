@@ -581,7 +581,7 @@ var BRANDS = {
     modes: {cinema: "Film", jeu: "Jeu", sport: "Sport"},
     path: "Réglages > Image > Style d'image",
     models: {
-      "2026": [["OLED951","OLED+"],["OLED911","OLED+"],["OLED811","OLED"],["OLED761","OLED"],["MLED981","RGB Mini LED"],["The One PQS9001","QLED"],["QLED 8000 (8701, 8601, 8501)","QLED",1],["PUS8550","QLED",1]],
+      "2026": [["OLED951","OLED+"],["OLED911","OLED+"],["OLED811","OLED"],["OLED761","OLED"],["MLED981","RGB Mini LED"],["The One PQS9001","QLED"],["QLED 8000 (8701, 8601, 8501)","QLED",1],["PUS8550","QLED"]],
       "2025": [["OLED950","OLED+"],["OLED910","OLED+"],["OLED810","OLED"],["OLED760","OLED"],["OLED750","OLED"],["MLED950","Mini LED"],["MLED910","Mini LED"],["The One PUS9000","QLED"]],
       "2024": [["OLED959","OLED+"],["OLED909","OLED+"],["OLED809","OLED"],["OLED849","OLED"],["PML9009 (The Xtra)","Mini LED"],["PML9049 (The Xtra)","Mini LED"],["PUS8909 (The One)","LED"],["PUS8949 (The One)","LED"],["PUS8109","LED",1],["PUS8309","LED",1],["PUS8359","LED",1]],
     }
@@ -1005,10 +1005,10 @@ function renderBuy() {
 }
 
 var SPEC = {
- "Philips PUS8550": {"ec": "QLED 4K, 60 Hz, HDR10, HDR10+, HLG", "jeu": "3 HDMI (4K 60 Hz), VRR, ALLM", "sm": "Titan OS ; Ambilight 3 côtés ; 20 W, Dolby Atmos, DTS:X", "ta": "43, 50, 55, 65, 75, 85 pouces (référence sur l'étiquette : 43PUS8550/12 à 85PUS8550/12)"},
+ "Philips PUS8550": {"ec": "QLED 4K, 60 Hz, HDR10, HDR10+, HLG", "jeu": "3 HDMI (4K 60 Hz), VRR, ALLM", "sm": "Titan OS ; Ambilight 3 côtés ; 20 W, Dolby Atmos, DTS:X", "ta": "43, 50, 55, 65 pouces (référence sur l'étiquette : 43PUS8550/12 à 65PUS8550/12)"},
  "Philips OLED811": {"ec": "OLED EX 4K, jusqu'à 165 Hz, jusqu'à 2 500 nits, Dolby Vision 2 Max, HDR10+", "jeu": "4 HDMI 2.1, VRR, FreeSync Premium, G-Sync, Dolby Vision 120 Hz Gaming", "sm": "Titan OS ; Ambilight 3 côtés (AmbiScape) ; 2.2, 70 W (50 W en 42 pouces), Dolby Atmos, DTS:X", "ta": "42, 48, 55, 65, 77 pouces"},
  "Philips OLED911": {"ec": "OLED+ Primary RGB Tandem 2.0 4K, jusqu'à 165 Hz, jusqu'à 4 500 nits (annoncé), Dolby Vision 2 Max", "jeu": "4 HDMI 2.1 (4K 165 Hz), VRR, ALLM", "sm": "Titan OS ; Ambilight 4 côtés (AmbiScape) ; Bowers & Wilkins 3.1, 81 W, Dolby Atmos, DTS:X, eARC", "ta": "48, 55, 65, 77 pouces"},
- "Philips The One PQS9001": {"ec": "QLED 4K, 100 Hz natif (120 Hz par interpolation), HDR10, HDR10+, Dolby Vision 2, HLG", "jeu": "4 HDMI 2.1 (4K 120 Hz), VRR jusqu'à 144 Hz, ALLM, Game Bar 2.0", "sm": "Titan OS ; Ambilight 3 côtés (AmbiScape) ; 2 × 20 W, Dolby Atmos, DTS:X", "ta": "43, 50, 55, 65, 75, 85, 100 pouces"},
+ "Philips The One PQS9001": {"ec": "QLED 4K, 120 Hz natif, HDR10, HDR10+, Dolby Vision 2, HLG", "jeu": "4 HDMI 2.1 (4K 120 Hz), VRR jusqu'à 144 Hz, ALLM, Game Bar 2.0", "sm": "Titan OS ; Ambilight 3 côtés (AmbiScape) ; 40 W (4 × 10 W), Dolby Atmos, DTS:X", "ta": "43, 50, 55, 65, 75, 85, 100 pouces"},
  "Hisense A6S": {
   "ec": "LED direct 4K (dalle VA), 60 Hz, Dolby Vision, HDR10+, HLG, environ 300 nits",
   "jeu": "3 HDMI (4K 60 Hz), VRR 60 Hz, ALLM, eARC sur HDMI 3, latence d'entrée sous 10 ms",
@@ -1285,6 +1285,7 @@ function ficheUrl(c, want) {
     "Philips OLED811 2026": "/fiches/philips-oled811/",
     "Philips OLED911 2026": "/fiches/philips-oled911/",
     "Philips OLED951 2026": "/fiches/philips-oled951/",
+    "Philips PUS8550 2026": "/fiches/philips-pus8550/",
     "Philips The One PQS9001 2026": "/fiches/philips-the-one-pqs9001/"
   };
   var base = u[k] || null;
@@ -1717,7 +1718,7 @@ var CMPD = {
  "Samsung QN80H": ["144 Hz", "4 HDMI 2.1", "Tizen", "Neo QLED, 4 HDMI 2.1 à 144 Hz", "Pas de Dolby Vision"],
  "TCL C7L": ["144 Hz", "4 HDMI 2.1 (4K 144 Hz)", "B&O 40 W, Atmos", "Très lumineux, 4 HDMI 2.1, Dolby Vision", "Halos possibles (Mini LED)"],
  "TCL C8L": ["144 Hz", "4 HDMI 2.1 (4K 144 Hz)", "B&O 60 W, Atmos", "Environ 1 000 zones, son puissant", "Halos possibles (Mini LED)"],
- "Philips The One PQS9001": ["100 Hz natif", "4 HDMI 2.1 (4K 120 Hz)", "2 × 20 W, Atmos", "Ambilight, Dolby Vision 2", "100 Hz natif"],
+ "Philips The One PQS9001": ["120 Hz natif", "4 HDMI 2.1 (4K 144 Hz)", "40 W, Atmos", "Ambilight, Dolby Vision 2", "Son 2.0 canaux"],
  "Philips OLED811": ["jusqu'à 165 Hz", "4 HDMI 2.1, VRR, G-Sync", "70 W, Atmos, DTS:X", "Ambilight, OLED, son puissant", "Moins lumineux que le Mini LED"],
  "Philips OLED911": ["jusqu'à 165 Hz", "4 HDMI 2.1 (4K 165 Hz)", "B&W 81 W, Atmos", "Ambilight 4 côtés, très lumineux, son B&W", "Prix élevé"],
  "Sony Bravia 5": ["120 Hz", "2 HDMI 2.1, VRR", "40 W", "Image XR très fidèle, Dolby Vision", "Seulement 2 HDMI 2.1"],
