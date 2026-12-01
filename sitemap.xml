@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://monbonecran.fr/</loc><lastmod>2026-11-27</lastmod></url>
-<url><loc>https://monbonecran.fr/choisir-sa-tele/</loc><lastmod>2026-11-27</lastmod></url>
-<url><loc>https://monbonecran.fr/classements-par-budget/</loc><lastmod>2026-11-27</lastmod></url>
+<url><loc>https://monbonecran.fr/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://monbonecran.fr/choisir-sa-tele/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://monbonecran.fr/classements-par-budget/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://monbonecran.fr/fiches/</loc><lastmod>2026-11-29</lastmod></url>
-<url><loc>https://monbonecran.fr/comparateur/</loc><lastmod>2026-11-27</lastmod></url>
-<url><loc>https://monbonecran.fr/guide-des-technologies/</loc><lastmod>2026-11-27</lastmod></url>
+<url><loc>https://monbonecran.fr/comparateur/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://monbonecran.fr/guide-des-technologies/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://monbonecran.fr/mentions-legales.html</loc><lastmod>2026-11-20</lastmod></url>
 <url><loc>https://monbonecran.fr/confidentialite.html</loc><lastmod>2026-11-20</lastmod></url>
 <url><loc>https://monbonecran.fr/methodologie.html</loc><lastmod>2026-11-20</lastmod></url>
@@ -362,6 +362,10 @@
   <url><loc>https://monbonecran.fr/fiches/lg-qned70/65/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/lg-mrgb96/86/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/lg-mrgb96/100/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-mrgb9m/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-mrgb9m/65/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-mrgb9m/75/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-mrgb9m/86/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/hisense-ur8s/55/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/hisense-ur8s/65/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/hisense-ur8s/75/</loc><lastmod>2026-11-29</lastmod></url>
@@ -450,6 +454,13 @@
   <url><loc>https://monbonecran.fr/fiches/lg-qned80-2026/65/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/lg-qned80-2026/75/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/lg-qned80-2026/85/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-qned81-2026/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-qned81-2026/43/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-qned81-2026/50/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-qned81-2026/55/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-qned81-2026/65/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-qned81-2026/75/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://monbonecran.fr/fiches/lg-qned81-2026/85/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/hisense-decotv-s5/32/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/hisense-decotv-s5/43/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://monbonecran.fr/fiches/tcl-p7l/43/</loc><lastmod>2026-11-29</lastmod></url>
