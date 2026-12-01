@@ -16,14 +16,19 @@ def build(src, m):
         s = s.replace(src['slug'], m['slug']).replace(full_old, full_new)
         s = s.replace(f'"name":"{src["name"]}"', f'"name":"{m["name"]}"').replace(f'› {src["name"]}</nav>', f'› {m["name"]}</nav>')
         s = s.replace(f'>{src["name"]}</a></nav>', f'>{m["name"]}</a></nav>')
+        s = s.replace(f"{src['brand']}+{src['name'].replace(' ', '+')}", f"{m['brand']}+{m['name'].replace(' ', '+')}")
         s = s.replace(src['name'].replace(' ', '+'), m['name'].replace(' ', '+'))
+        if m['brand'] != src['brand']:  # autre marque : fil d'Ariane et données structurées
+            s = s.replace(f'› {src["brand"]} ›', f'› {m["brand"]} ›').replace(f'"Brand","name":"{src["brand"]}"', f'"Brand","name":"{m["brand"]}"')
+        if m.get('os') and src.get('os'):
+            s = s.replace(f"4K, {src['os']}, HDMI", f"4K, {m['os']}, HDMI")
         return s
     order = sorted(m['sizes'], key=int)
-    head = [('Technologie', esc(m['techfull'])), ('Résolution', '4K UHD · 3 840 × 2 160')]
+    head = [('Technologie', esc(m['techfull'])), ('Résolution', m.get('res', '4K UHD · 3 840 × 2 160'))]
     rest = [(k, esc(v)) for k, v in m['rows']]
     # page principale
     s = ren(open(f"fiches/{src['slug']}/index.html", encoding='utf-8').read())
-    s = s.replace(f"TV {src['tech']} 4K", f"TV {m['tech']} 4K")
+    s = s.replace(f"TV {src['tech']} 4K", f"TV {m['tech']} {m.get('rshort', '4K')}")
     lab = 'Taille relevée' if len(order) == 1 else 'Tailles relevées'
     tail = (', '.join(order[:-1]) + ' et ' + order[-1]) if len(order) > 1 else order[0]
     links = 'Selon la taille : ' + ' · '.join(f'<a href="/fiches/{m["slug"]}/{t}/">{t}″</a>' for t in order)
@@ -42,7 +47,7 @@ def build(src, m):
         rows = head + [('Taille', f'{t} pouces')] + rest + [('Dimensions', f'{ds} mm sans pied · {da} mm avec pied'),
                                                              ('Poids', f'{ps} kg sans pied · {pa} kg avec pied'), ('VESA', vm)]
         s = re.sub(r'<tbody>.*?</tbody>', lambda _: tb(rows), s, count=1, flags=re.S)
-        hd = f"{full_new} {t} pouces (2026) : {m['techfull']}, 4K UHD"
+        hd = f"{full_new} {t} pouces (2026) : {m['techfull']}, {m.get('rlong', '4K UHD')}"
         desc = f'Fiche technique du {hd}. Dimensions {ds} mm sans pied, poids {ps} kg sans pied, VESA {vm}.'
         s, n = re.subn(re.escape(f'Fiche technique du {full_new} {t} pouces (2026) : ') + r'[^"]*?VESA [0-9 ×]+ mm\.', lambda _: esc(desc), s)
         assert n == 3, (m['slug'], t, n)
