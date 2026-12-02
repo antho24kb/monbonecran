@@ -2480,6 +2480,31 @@ var VERIFIED = {
       {name: "Correction manuelle", val: "Pas nécessaire en général : mode très bien calibré en sortie de carton"},
       {name: "À surveiller en HDR", val: "Les petits éléments lumineux sont légèrement plus éclatants que sur la source"}
     ]
+  },
+  "Philips|OLED951|cinema": {
+    unverified: true,
+    note: "<b>Niveau 3 · Recommandations tirées d'un test publié du Philips OLED951, sans valeur chiffrée.</b> Test sur le 65OLED951 (65 pouces), test publié le 18 octobre 2026. Source : <a href=\"https://www.netzwelt.de/fernseher/philips-oled951-65oled951-testbericht.html\" rel=\"nofollow noopener\" target=\"_blank\">Netzwelt</a>.",
+    path: "Réglages > Image",
+    items: [
+      {name: "Style d'image (chaque source, puis HDR et Dolby Vision)", val: "Référence (proche du Filmmaker Mode)"},
+      {name: "Ambient Intelligence · Optimisation de l'intensité lumineuse", val: "Activée (capteur de lumière ambiante)"},
+      {name: "Ambient Intelligence · Réglages des zones sombres et des couleurs", val: "Selon vos goûts"},
+      {name: "Contraste · Luminosité · Luminosité de crête (SDR)", val: "Minimum"},
+      {name: "Contraste · Luminosité · Luminosité de crête (HDR)", val: "Maximum"},
+      {name: "Contraste · Contrôle HDR · Tone mapping HDR", val: "IA adaptative"},
+      {name: "Contraste · Contrôle HDR · Mise en valeur spéculaire (HDR)", val: "Minimum"},
+      {name: "Mouvement · Paramètres de mouvement", val: "IA adaptative, limite de lissage à régler selon vos goûts"}
+    ]
+  },
+  "Philips|OLED761|cinema": {
+    unverified: true,
+    note: "<b>Niveau 3 · Recommandations tirées d'un test publié du Philips OLED761, sans valeur chiffrée.</b> Test sur le 55OLED761 (55 pouces), test publié le 11 novembre 2026. Source : <a href=\"https://hifi.de/test/philips-oled761-test-291919\" rel=\"nofollow noopener\" target=\"_blank\">hifi.de</a>.",
+    path: "Réglages > Image",
+    items: [
+      {name: "Style d'image (films et séries)", val: "Référence"},
+      {name: "Ambient Intelligence · Adaptation de l'intensité lumineuse", val: "Désactivée en mode Référence ; à activer dans une pièce lumineuse"},
+      {name: "Paramètres généraux · HDMI (jeu en 4K 120 Hz et VRR)", val: "Optimal, ou Optimal (mode jeu automatique)"}
+    ]
   }
 };
 
@@ -2955,7 +2980,7 @@ var SHOW_GENERIC_SETTINGS = true;
 /* Années : une fiche documentée n'est valable que pour les années listées ici (liste vide ou absente = refusée).
    Un même nom de modèle réutilisé une autre année (ex. QNED86 2026) n'hérite donc jamais de la fiche d'une année précédente.
    Sony Bravia 9 : 2025 retiré provisoirement (identité des réglages 2024/2025, firmware compris, non démontrée) ; à rétablir sur confirmation solide. */
-var DOC_YEARS = {"Hisense|CanvasTV S7": ["2026"], "TCL|C89L": ["2026"], "TCL|C79L": ["2026"], "Samsung|U8005H": ["2026"], "Samsung|S95H": ["2026"], "Sony|Bravia 2 II": ["2026"], "Samsung|The Frame Pro": ["2026"], "Samsung|The Frame": ["2026"], "Samsung|S85H": ["2026"], "Hisense|U7S Pro": ["2026"], "Philips|OLED811": ["2026"], "TCL|C7L": ["2026"], "TCL|C8L": ["2026"], "TCL|P7L": ["2026"], "LG|OLED B6": ["2026"], "Samsung|M80H": ["2026"], "Sony|Bravia 3 II": ["2026"], "Sony|Bravia 6": ["2026"], "Sony|Bravia 7 II": ["2026"], "TCL|X11L": ["2026"], "TCL|RM9L": ["2026"], "LG|OLED evo G5": ["2025"], "LG|OLED evo C5": ["2025"], "LG|OLED B5": ["2025"], "Samsung|QN90F": ["2025"], "Samsung|QN80F": ["2025"], "Samsung|Q7F": ["2025"], "Samsung|QN70F": ["2025"], "Samsung|QN80H": ["2026"], "Samsung|QN70H": ["2026"], "Samsung|M70H": ["2026"], "LG|QNED70": ["2026"], "Samsung|S99H": ["2026"], "LG|OLED evo C6": ["2026"], "Hisense|UR9S": ["2026"], "Hisense|UR8S": ["2026"], "LG|OLED evo G6": ["2026"], "Sony|Bravia 9 II": ["2026"], "Hisense|U8Q": ["2025"], "LG|MRGB96": ["2026"], "LG|OLED evo C4": ["2024"], "LG|QNED86": ["2025"], "Panasonic|TX-65GZ1000": ["2019"], "Panasonic|Z95B": ["2025"], "Philips|OLED810": ["2025"], "Philips|OLED849": ["2024"], "Philips|OLED911": ["2026"], "Samsung|CU700C": ["2023"], "Samsung|CU800C": ["2023"], "Samsung|Q60C": ["2023"], "Samsung|Q70C": ["2023"], "Samsung|Q80C": ["2023"], "Samsung|QN85C": ["2023"], "Samsung|QN900C": ["2023"], "Samsung|QN90C": ["2023"], "Samsung|QN95C": ["2023"], "Samsung|R85H": ["2026"], "Samsung|R95H": ["2026"], "Samsung|S90C": ["2023"], "Samsung|S90D": ["2024"], "Samsung|S95C": ["2023"], "Samsung|S95D": ["2024"], "Samsung|S95F": ["2025"], "Sony|Bravia 8 II": ["2025"], "Sony|Bravia 9": ["2024"], "TCL|C8K": ["2025"], "Xiaomi|TV A Pro 2026": ["2026"]};
+var DOC_YEARS = {"Philips|OLED951": ["2026"], "Philips|OLED761": ["2026"], "Hisense|CanvasTV S7": ["2026"], "TCL|C89L": ["2026"], "TCL|C79L": ["2026"], "Samsung|U8005H": ["2026"], "Samsung|S95H": ["2026"], "Sony|Bravia 2 II": ["2026"], "Samsung|The Frame Pro": ["2026"], "Samsung|The Frame": ["2026"], "Samsung|S85H": ["2026"], "Hisense|U7S Pro": ["2026"], "Philips|OLED811": ["2026"], "TCL|C7L": ["2026"], "TCL|C8L": ["2026"], "TCL|P7L": ["2026"], "LG|OLED B6": ["2026"], "Samsung|M80H": ["2026"], "Sony|Bravia 3 II": ["2026"], "Sony|Bravia 6": ["2026"], "Sony|Bravia 7 II": ["2026"], "TCL|X11L": ["2026"], "TCL|RM9L": ["2026"], "LG|OLED evo G5": ["2025"], "LG|OLED evo C5": ["2025"], "LG|OLED B5": ["2025"], "Samsung|QN90F": ["2025"], "Samsung|QN80F": ["2025"], "Samsung|Q7F": ["2025"], "Samsung|QN70F": ["2025"], "Samsung|QN80H": ["2026"], "Samsung|QN70H": ["2026"], "Samsung|M70H": ["2026"], "LG|QNED70": ["2026"], "Samsung|S99H": ["2026"], "LG|OLED evo C6": ["2026"], "Hisense|UR9S": ["2026"], "Hisense|UR8S": ["2026"], "LG|OLED evo G6": ["2026"], "Sony|Bravia 9 II": ["2026"], "Hisense|U8Q": ["2025"], "LG|MRGB96": ["2026"], "LG|OLED evo C4": ["2024"], "LG|QNED86": ["2025"], "Panasonic|TX-65GZ1000": ["2019"], "Panasonic|Z95B": ["2025"], "Philips|OLED810": ["2025"], "Philips|OLED849": ["2024"], "Philips|OLED911": ["2026"], "Samsung|CU700C": ["2023"], "Samsung|CU800C": ["2023"], "Samsung|Q60C": ["2023"], "Samsung|Q70C": ["2023"], "Samsung|Q80C": ["2023"], "Samsung|QN85C": ["2023"], "Samsung|QN900C": ["2023"], "Samsung|QN90C": ["2023"], "Samsung|QN95C": ["2023"], "Samsung|R85H": ["2026"], "Samsung|R95H": ["2026"], "Samsung|S90C": ["2023"], "Samsung|S90D": ["2024"], "Samsung|S95C": ["2023"], "Samsung|S95D": ["2024"], "Samsung|S95F": ["2025"], "Sony|Bravia 8 II": ["2025"], "Sony|Bravia 9": ["2024"], "TCL|C8K": ["2025"], "Xiaomi|TV A Pro 2026": ["2026"]};
 /* Fiches propres suspendues par décision (données conservées) : S95D et S90D (valeurs strictement identiques, sans source propre) ; GZ1000 (valeurs proposées non vérifiées) ;
    Samsung 2023 (S95C, S90C, QN90C, QN95C, QN900C, QN85C, CU700C, CU800C) : provenance non identifiable (« source non identifiée »). */
 var DOC_SUSPENDED = {"Samsung|S95D|cinema": 1, "Samsung|S90D|cinema": 1, "Panasonic|TX-65GZ1000|cinema": 1, "Samsung|S95C|cinema": 1, "Samsung|S90C|cinema": 1, "Samsung|QN90C|cinema": 1, "Samsung|QN95C|cinema": 1, "Samsung|QN900C|cinema": 1, "Samsung|QN85C|cinema": 1, "Samsung|CU700C|cinema": 1, "Samsung|CU800C|cinema": 1};
