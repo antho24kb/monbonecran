@@ -71,8 +71,10 @@ function ficheCta(slug, name) {
   gen.forEach(m => {
     const name = m.brand + " " + m.model, url = "/reglages/" + m.slug + "/";
     const sib = data.list.filter(x => x.brand === m.brand && x.year === m.year && x.slug !== m.slug).slice(0, 14);
-    const dname = name + (m.dup && !name.endsWith(m.year) ? " " + m.year : ""); const title = "Réglages " + dname + " : valeurs de départ | Mon Bon Écran";
-    const desc = name + " (" + m.tech + ", " + m.year + ") : chemin des menus et valeurs de départ pour le cinéma, le jeu vidéo et le sport. Valeurs génériques de la marque, non calibrées.";
+    const dname = name + (m.dup && !name.endsWith(m.year) ? " " + m.year : ""); let title = "Réglages " + dname + " : valeurs de départ | Mon Bon Écran"; if (title.length > 65) title = title.replace(" | Mon Bon Écran", ""); /* 65 caractères max. (tools/fiches/fix_meta_len.py) */
+    let desc = name + " (" + m.tech + ", " + m.year + ") : chemin des menus et valeurs de départ pour le cinéma, le jeu vidéo et le sport. Valeurs génériques de la marque, non calibrées.";
+    if (desc.length > 160) desc = desc.replace(" : chemin des menus et valeurs de départ", " : menus et valeurs de départ");
+    if (desc.length > 160) desc = desc.replace("Valeurs génériques de la marque, non calibrées.", "Valeurs génériques, non calibrées."); /* 160 caractères max. */
     const ld = [
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Accueil", "/"], ["Régler sa télé", "/regler-sa-tele/"], ["Réglages " + dname, url]].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: SITE + c[1] })) },
       { "@context": "https://schema.org", "@type": "TechArticle", headline: "Réglages " + dname, description: desc, inLanguage: "fr-FR", mainEntityOfPage: { "@type": "WebPage", "@id": SITE + url }, publisher: { "@type": "Organization", name: "Mon Bon Écran", url: SITE + "/" }, about: { "@type": "Thing", name } }

@@ -23,17 +23,17 @@ def setmeta(p,title,desc):
     wr(p,s)
 S=' | Mon Bon Écran'
 META={
- 'reglages/samsung/':('Réglage TV Samsung : meilleurs réglages image et fiches techniques'+S,
+ 'reglages/samsung/':('Réglage TV Samsung : meilleurs réglages image et fiches',
    "Meilleur réglage image d'une TV Samsung (OLED, QLED, Neo QLED) : modes cinéma, jeu vidéo et sport, réglages par modèle S95H, S90D, QN90 et fiches techniques."),
- 'reglages/lg/':('Réglage TV LG OLED et QNED : meilleurs réglages image'+S,
+ 'reglages/lg/':('Réglage TV LG OLED et QNED : meilleurs réglages image',
    "Meilleur réglage image d'une TV LG (OLED evo C4, G4, B4, QNED) : modes cinéma, jeu vidéo et sport, réglages par modèle et fiches techniques."),
- 'reglages/tcl/':('Réglage TV TCL : meilleurs réglages image Mini LED'+S,
+ 'reglages/tcl/':('Réglage TV TCL : meilleurs réglages image Mini LED',
    "Meilleur réglage image d'une TV TCL : modes cinéma, jeu vidéo et sport, réglages du TCL C8K et fiches techniques des modèles TCL."),
- 'regler-sa-tele/':('Meilleur réglage image TV : Samsung, LG, TCL, Hisense, Sony'+S,
+ 'regler-sa-tele/':('Meilleur réglage image TV : Samsung, LG, TCL, Hisense, Sony',
    "Meilleur réglage image TV : choisissez votre modèle et obtenez des valeurs de départ (cinéma, jeu, sport) avec un niveau de fiabilité pour chaque réglage."),
- 'comparateur/':('Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte'+S,
+ 'comparateur/':('Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte',
    "Comparatif de téléviseurs : mettez 2 ou 3 TV face à face (OLED, Mini LED, QLED) : note sur 10, fréquence, HDMI 2.1, son, points forts et faibles."),
- 'choisir-sa-tele/':('Quelle TV choisir en 2026 ? Guide d\'achat en 4 questions'+S,
+ 'choisir-sa-tele/':('Quelle TV choisir en 2026 ? Guide d\'achat en 4 questions',
    "Quelle TV acheter en 2026 ? Répondez à 4 questions (budget, taille, jeu vidéo PS5/Xbox, technologie) et obtenez un top 3 noté sur 10, avec les prix à comparer."),
  'classements-par-budget/':('Meilleure TV 2026 par budget : top 3 qualité-prix'+S,
    "Meilleure TV qualité-prix 2026 pour chaque budget, de moins de 500 € à plus de 2 500 € : top 3, notes sur 10, technologie conseillée et points forts."),
@@ -76,13 +76,13 @@ def cards(brands):
     return out
 head=rd('fiches/hisense-a7q/index.html')
 hs=head[:head.find('<body>')]
-hs=re.sub(r'<title>[^<]*</title>','<title>Fiches techniques TV : Samsung, LG, Sony, Hisense, Philips%s</title>'%S,hs,1)
-DESC="Fiches techniques de téléviseurs 2023-2026 : Samsung, LG, Sony, Hisense, Philips, Panasonic, TCL, Xiaomi. Technologie, HDMI 2.1, HDR, dimensions, VESA, par taille d'écran."
+hs=re.sub(r'<title>[^<]*</title>','<title>Fiches techniques TV : Samsung, LG, Sony, Hisense, Philips</title>',hs,1)
+DESC="Fiches techniques TV 2023-2026 : Samsung, LG, Sony, Hisense, Philips, Panasonic, TCL, Xiaomi. Technologie, HDMI 2.1, HDR, dimensions et VESA par taille."
 hs=re.sub(r'(<meta name="description" content=")[^"]*','\\g<1>'+DESC,hs,1)
 hs=re.sub(r'(<meta property="og:description" content=")[^"]*','\\g<1>'+DESC,hs,1)
 hs=re.sub(r'(<meta property="og:title" content=")[^"]*','\\g<1>Fiches techniques TV : toutes les marques'+S,hs,1)
 hs=hs.replace('/fiches/hisense-a7q/','/fiches/')
-hs=re.sub(r'<script type="application/ld\+json">.*?</script>','',hs,flags=re.S)
+hs=re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>','',hs,flags=re.S)
 hs=hs.replace('og:type" content="article"','og:type" content="website"')
 hs=addcss(hs)
 order=['samsung','lg','sony','hisense','tcl','philips','panasonic','xiaomi']

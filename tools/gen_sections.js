@@ -25,13 +25,13 @@ const today = new Date().toISOString().slice(0, 10);
 /* ---------- pages de l'application (une par rubrique) ---------- */
 const APP_PAGES = [
   { path: "/choisir-sa-tele/", mode: "buy", name: "Choisir sa télé",
-    title: "Quelle TV choisir en 2026 ? Guide d'achat en 4 questions | Mon Bon Écran",
+    title: "Quelle TV choisir en 2026 ? Guide d'achat en 4 questions",
     desc: "Quelle TV acheter en 2026 ? Répondez à 4 questions (budget, taille, jeu vidéo PS5/Xbox, technologie) et obtenez un top 3 noté sur 10, avec les prix à comparer." },
   { path: "/classements-par-budget/", mode: "rank", name: "Classements par budget",
     title: "Meilleure TV 2026 par budget : top 3 qualité-prix | Mon Bon Écran",
     desc: "Meilleure TV qualité-prix 2026 pour chaque budget, de moins de 500 € à plus de 2 500 € : top 3, notes sur 10, technologie conseillée et points forts." },
   { path: "/comparateur/", mode: "cmp", name: "Comparateur",
-    title: "Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte | Mon Bon Écran",
+    title: "Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte",
     desc: "Comparatif de téléviseurs : mettez 2 ou 3 TV face à face (OLED, Mini LED, QLED) : note sur 10, fréquence, HDMI 2.1, son, points forts et faibles." },
   { path: "/guide-des-technologies/", mode: "tech", name: "Guide des technologies",
     title: "OLED, QLED, Mini LED ou LED : quelle TV acheter ? | Mon Bon Écran",
