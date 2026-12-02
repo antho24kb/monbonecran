@@ -4,12 +4,15 @@ Les fiches (`/fiches/…`) ne sont pas produites par un générateur unique : ch
 (`constructeurs/mk*.py` + modèles `tpl_*.html` + données `*.json`), puis normalisé par les scripts ci-dessous.
 Après toute nouvelle fiche, relancer dans cet ordre (tous idempotents, testés sur l'arbre courant : 0 modification) :
 
-1. `python3 tools/fiches/seo_aff.py`        : bloc « Voir le prix » (Amazon, lien signalé) et liens utiles
+1. `python3 tools/fiches/seo_aff.py`        : bloc « Voir le prix » (Amazon, lien signalé) et liens utiles. ATTENTION (02/12/2026) : il reconstruit aussi le hub `/fiches/`, retouché depuis à la main ; restaurer `fiches/index.html` (`git checkout`) après l'avoir lancé
 2. `python3 tools/fiches/premium2.py`       : thème clair premium
 3. `python3 tools/fiches/fix_sizes.py`      : titres, descriptions et introduction des pages par taille (données de la page uniquement)
-4. `python3 tools/fiches/fix_breadcrumb.py` : fil d'Ariane (marque -> sa page dédiée si elle existe, sinon texte)
-5. `python3 tools/fiches/fix_sitemap.py`    : dates de modification du sitemap (git, lots ignorés)
+4. `python3 tools/fiches/fix_breadcrumb.py` : fil d'Ariane visible et structuré (JSON-LD BreadcrumbList)
+5. `python3 tools/fiches/fix_liens_reglages.py` : bouton « Voir les réglages » (jamais de lien vers une page inexistante)
+6. `python3 tools/fiches/fix_meta_len.py`   : titres 65 caractères max., descriptions 160 max. (tout le site)
+7. `python3 tools/fiches/fix_sitemap.py`    : dates de modification du sitemap (git, lots ignorés)
 
+`retrait_sources.py` (02/12/2026) : migration unique, aucune source ni nom de source affichés (liens sortants retirés). Ne jamais réintroduire de lien ou de nom de source dans une page.
 `fix_audit.py` est une migration unique (déjà appliquée) : ne pas la relancer.
 Les anciennes URL `/fiches/<marque>/<modèle>/` ne sont jamais modifiées (canonical vers l'URL actuelle, hors sitemap).
 Pages /reglages/ générées : `NODE_PATH=$(npm root -g) node tools/gen_reglages_modeles.js` (inclut désormais le bloc Amazon, le lien vers la fiche et les guides associés).
