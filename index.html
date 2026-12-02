@@ -545,7 +545,7 @@ var BRANDS = {
     modes: {cinema: "Cinéma / Filmmaker", jeu: "Jeu", sport: "Sport"},
     path: "Paramètres > Image > Mode Image",
     models: {
-      "2026": [["OLED evo W6","OLED"],["OLED evo G6","OLED"],["OLED evo C6","OLED"],["OLED B6","OLED"],["MRGB96","Micro RGB"],["MRGB9M","RGB Mini LED",1],["MRGB86","RGB Mini LED"],["MRGB87","RGB Mini LED"],["MRGB88","RGB Mini LED"],["QNED93 (gamme QNED90)","QNED"],["QNED87","QNED Mini LED"],["QNED86","QNED"],["QNED82","QNED Mini LED"],["QNED81","QNED",1],["QNED80","QNED"],["QNED70","QNED"]],
+      "2026": [["OLED evo W6","OLED"],["OLED evo G6","OLED"],["OLED evo C6","OLED"],["OLED B6","OLED"],["MRGB96","Micro RGB"],["MRGB9M","RGB Mini LED",1],["MRGB86","RGB Mini LED"],["MRGB87","RGB Mini LED"],["MRGB88","RGB Mini LED"],["QNED93 (gamme QNED90)","QNED"],["QNED87","QNED Mini LED"],["QNED86","QNED"],["QNED82","QNED Mini LED"],["QNED81","QNED",1],["QNED80","QNED"],["QNED70","QNED"],["QNED7E","QNED Mini LED",1],["NanoCell NU80","LED NanoCell"],["NanoCell NU85","LED NanoCell"],["NanoCell NU8E","LED NanoCell",1]],
       "2025": [["OLED evo M5","OLED"],["OLED evo G5","OLED"],["OLED evo C5","OLED"],["OLED B5","OLED"],["QNED9M","QNED Mini LED"],["QNED90","QNED",1],["QNED85","QNED"],["QNED86","QNED"],["QNED93","QNED"],["QNED80","QNED",1],["UHD UA80 / UA82","LED",1],["NanoCell NANO80 / NANO81","LED NanoCell",1],["QNED82","QNED"]],
       "2024": [["OLED evo M4","OLED"],["OLED evo G4","OLED"],["OLED evo C4","OLED"],["OLED B4","OLED"],["QNED99T","QNED"],["QNED90T","QNED"],["QNED85T","QNED"],["QNED80T","QNED"],["Signature OLED T","Lifestyle"],["UHD UT80 / UT81","LED",1],["NanoCell NANO80T / NANO81T / NANO82T","LED NanoCell",1],["QNED86T / QNED87T","QNED",1]],
     }
@@ -554,7 +554,7 @@ var BRANDS = {
     modes: {cinema: "Cinéma / Filmmaker", jeu: "Jeu", sport: "Sport"},
     path: "Paramètres > Image > Mode Image",
     models: {
-      "2026": [["UR9S","RGB Mini LED"],["UR8S","RGB Mini LED"],["163MX","Micro LED"],["U7S Pro","Mini LED"],["U7SE","Mini LED",1],["E8S","Mini LED"],["CanvasTV S7","Lifestyle"],["DécoTV S5","Lifestyle"],["E7S Pro","QLED",1],["E7S","QLED",1],["A7S","LED",1],["A6S","LED",1]],
+      "2026": [["UR9S","RGB Mini LED"],["UR8S","RGB Mini LED"],["163MX","Micro LED"],["U7S Pro","Mini LED"],["U7SE","Mini LED",1],["E8S","Mini LED"],["CanvasTV S7","Lifestyle"],["DécoTV S5","Lifestyle"],["RoamView S6","Lifestyle"],["E7S Pro","QLED",1],["E7S","QLED",1],["A7S","LED",1],["A6S","LED",1],["Q7S","QLED",1],["E79S Pro","QLED",1],["E79S","QLED",1],["A5S","QLED",1],["A4S","LED",1]],
       "2025": [["U8Q","Mini LED"],["U7Q","Mini LED"],["U7Q Pro","Mini LED"],["A85Q","OLED"],["E7Q Pro","QLED"],["E7Q","QLED"],["A7Q","QLED"],["A5Q","LED"],["A4Q","LED"],["UX 2025 (100-116\")","RGB Mini LED",1],["A6Q","LED",1]],
       "2024": [["110UX","ULED X"],["98UX","ULED X"],["U9N","Mini LED"],["U8N","Mini LED"],["U7N","Mini LED"],["U6N","Mini LED"],["U76N","QLED"],["E7NQ Pro","QLED",1],["E7NQ","QLED",1],["A7NQ","LED",1],["A6N","LED",1],["A4N","LED",1]],
     }
@@ -590,7 +590,7 @@ var BRANDS = {
     modes: {cinema: "Cinéma Professionnel", jeu: "Jeu", sport: "Standard"},
     path: "Menu > Image > Mode d'affichage",
     models: {
-      "2026": [["W95C","QD Mini LED"],["W92C","QD Mini LED"],["W85B","QLED"],["W83C","QLED"],["W80C","QLED"],["W60C","LED 4K"],["S65C","LED"],["S45C","LED"],["S40C","LED"]],
+      "2026": [["W95C","QD Mini LED"],["W92C","QD Mini LED"],["W90C","QD Mini LED",1],["W85B","QLED"],["W83C","QLED"],["W80C","QLED"],["W60C","LED 4K"],["S65C","LED"],["S45C","LED"],["S40C","LED"]],
       "2025": [["Z95B","OLED"],["Z90B","OLED"],["Z80B","OLED"],["W95B","Mini LED"],["W93B","Mini LED"],["W85B","QLED"],["W61B","LED",1]],
       "2024": [["Z95A","OLED"],["Z93A","OLED"],["Z90A","OLED"],["Z85A","OLED",1],["Z80A","OLED",1],["W95A","Mini LED"],["W90A","LED"],["W80A","LED",1],["W70A","LED",1],["W60A","LED",1]],
     }
@@ -1005,6 +1005,13 @@ function renderBuy() {
 }
 
 var SPEC = {
+ "LG NanoCell NU80": {"ec": "NanoCell 4K, rétroéclairage direct, 60 Hz natif, HDR10, HLG (Dolby Vision non annoncé), processeur Alpha 7 AI Gen9", "jeu": "3 HDMI (eARC, ALLM), VRR jusqu'à 60 Hz, HGiG", "sm": "webOS 26 ; AirPlay, Google Cast ; 20 W (2.0)", "ta": "43, 50, 55, 65, 75, 85 pouces (référence vérifiée : 55NU800B6LA)", "nt": "LG ne précise pas la version des ports HDMI ; un revendeur indique HDMI 2.0."},
+ "LG NanoCell NU85": {"ec": "NanoCell 4K, rétroéclairage direct, 60 Hz natif, HDR10, HLG (Dolby Vision non annoncé), processeur Alpha 7 AI Gen9", "jeu": "3 HDMI (eARC sur HDMI 2, ALLM), VRR jusqu'à 60 Hz, HGiG", "sm": "webOS ; Google Cast ; 20 W (2.0)", "ta": "43, 50, 55, 65, 75, 85 pouces (référence vérifiée : 55NU850B6LA)", "nt": "LG ne précise pas la version des ports HDMI ; des revendeurs indiquent HDMI 2.0."},
+ "LG NanoCell NU8E": {"ec": "NanoCell 4K, 60 Hz natif, HDR10, HLG (Dolby Vision non annoncé), processeur Alpha 7 AI Gen9", "jeu": "3 HDMI (eARC sur HDMI 2, ALLM), VRR jusqu'à 60 Hz, HGiG", "sm": "webOS 26 ; AirPlay, Google Cast ; 20 W (2.0)", "ta": "43, 50, 55, 65, 75, 85 pouces (référence vérifiée : 85NU8E0B3LA)"},
+ "LG QNED7E": {"ec": "QNED Mini LED 4K, 60 Hz natif, HDR10, HLG (Dolby Vision non annoncé), processeur Alpha 7 AI Gen9", "jeu": "3 HDMI (eARC sur HDMI 2, ALLM), VRR jusqu'à 60 Hz, HGiG", "sm": "webOS 26 ; AirPlay, Google Cast ; 20 W (2.0)", "ta": "43, 50, 55, 65, 75, 85 pouces (références vérifiées : 65QNED7EB3C, 85QNED7EB3A)", "nt": "La page LG emploie aussi le nom QNED70 Mini LED pour ce modèle : vérifiez la référence exacte."},
+ "Hisense RoamView S6": {"ec": "Écran mobile tactile 4K, rétroéclairage LED direct, 60 Hz, HDR10", "jeu": "1 HDMI 2.1", "sm": "Android ; 2 × 8 W, DTS HD ; caméra avec cache ; batterie jusqu'à 10 heures (annoncé)", "ta": "32 pouces (32S6S)", "nt": "Écran d'appoint sur batterie, pensé pour être déplacé : ce n'est pas un téléviseur de salon classique."},
+ "Hisense Q7S": {"ec": "Hi-QLED 4K (LED direct), 60 Hz, Dolby Vision IQ, HDR10+, HLG", "jeu": "3 HDMI 2.1 (eARC sur HDMI 3), VRR limité à 60 Hz, ALLM", "sm": "VIDAA ; AirPlay 2 ; 2 × 10 W, Dolby Atmos", "ta": "50, 55, 65, 75 pouces"},
+ "Hisense E79S": {"ec": "Hi-QLED 4K (LED direct), 60 Hz, Dolby Vision IQ, HDR10+, HLG", "jeu": "3 HDMI 2.1 (eARC sur HDMI 3), VRR limité à 60 Hz, ALLM", "sm": "VIDAA ; AirPlay 2 ; 2 × 10 W, Dolby Atmos", "ta": "43, 50 pouces (référence vérifiée : 50E79S)"},
  "Philips PUS8550": {"ec": "QLED 4K, 60 Hz, HDR10, HDR10+, HLG", "jeu": "3 HDMI (4K 60 Hz), VRR, ALLM", "sm": "Titan OS ; Ambilight 3 côtés ; 20 W, Dolby Atmos, DTS:X", "ta": "43, 50, 55, 65 pouces (référence sur l'étiquette : 43PUS8550/12 à 65PUS8550/12)"},
  "Philips OLED811": {"ec": "OLED EX 4K, jusqu'à 165 Hz, jusqu'à 2 500 nits, Dolby Vision 2 Max, HDR10+", "jeu": "4 HDMI 2.1, VRR, FreeSync Premium, G-Sync, Dolby Vision 120 Hz Gaming", "sm": "Titan OS ; Ambilight 3 côtés (AmbiScape) ; 2.2, 70 W (50 W en 42 pouces), Dolby Atmos, DTS:X", "ta": "42, 48, 55, 65, 77 pouces"},
  "Philips OLED911": {"ec": "OLED+ Primary RGB Tandem 2.0 4K, jusqu'à 165 Hz, jusqu'à 4 500 nits (annoncé), Dolby Vision 2 Max", "jeu": "4 HDMI 2.1 (4K 165 Hz), VRR, ALLM", "sm": "Titan OS ; Ambilight 4 côtés (AmbiScape) ; Bowers & Wilkins 3.1, 81 W, Dolby Atmos, DTS:X, eARC", "ta": "48, 55, 65, 77 pouces"},
