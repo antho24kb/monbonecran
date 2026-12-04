@@ -24,11 +24,11 @@ def setmeta(p,title,desc):
 S=' | Mon Bon Écran'
 META={
  'reglages/samsung/':('Réglage TV Samsung : meilleurs réglages image et fiches',
-   "Meilleur réglage image d'une TV Samsung (OLED, QLED, Neo QLED) : modes cinéma, jeu vidéo et sport, réglages par modèle S95H, S90D, QN90 et fiches techniques."),
+   "Meilleur réglage image d'une TV Samsung (OLED, Neo QLED, QLED) : modes cinéma, jeu vidéo et sport, réglages par modèle de 2023 à 2026 (S95H, S92H, S90D…)."),
  'reglages/lg/':('Réglage TV LG OLED et QNED : meilleurs réglages image',
-   "Meilleur réglage image d'une TV LG (OLED evo C4, G4, B4, QNED) : modes cinéma, jeu vidéo et sport, réglages par modèle et fiches techniques."),
+   "Meilleur réglage image d'une TV LG (OLED evo C6, G6, B6, QNED) : modes cinéma, jeu vidéo et sport, réglages par modèle de 2023 à 2026 et fiches techniques."),
  'reglages/tcl/':('Réglage TV TCL : meilleurs réglages image Mini LED',
-   "Meilleur réglage image d'une TV TCL : modes cinéma, jeu vidéo et sport, réglages du TCL C8K et fiches techniques des modèles TCL."),
+   "Meilleur réglage image d'une TV TCL (C89L, C8L, C7L, X11L…) : modes cinéma, jeu vidéo et sport, réglages par modèle de 2023 à 2026 et fiches techniques."),
  'regler-sa-tele/':('Meilleur réglage image TV : Samsung, LG, TCL, Hisense, Sony',
    "Meilleur réglage image TV : choisissez votre modèle et obtenez des valeurs de départ (cinéma, jeu, sport) avec un niveau de fiabilité pour chaque réglage."),
  'comparateur/':('Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte',
