@@ -20,7 +20,7 @@ for (const d of data) {
   const title = d.level === 2 ? `Réglages ${name} : SDR, HDR, jeu` : `Réglages ${name} : modes et conseils`;
   const desc = d.level === 2
     ? `${name} (${d.tech}, ${d.year}) : réglages SDR, HDR et jeu issus du test RTINGS de ce modèle exact. Source citée, non calibrés sur votre exemplaire.`
-    : `${name} (${d.tech}, ${d.year}) : réglages recommandés par des tests publiés, sans valeur chiffrée. Guide non calibré, sources citées.`;
+    : `${name} (${d.tech}, ${d.year}) : réglages recommandés par des tests publiés, sans valeur chiffrée. Guide non calibré.`;
   const ld = JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[["Accueil","/"],["Régler sa télé","/regler-sa-tele/"],["Réglages "+name,"/reglages/"+s+"/"]].map((it,i)=>({"@type":"ListItem",position:i+1,name:it[0],item:SITE+it[1]}))});
   const ldArt = JSON.stringify({"@context":"https://schema.org","@type":"TechArticle",headline:"Réglages "+name,description:desc,inLanguage:"fr-FR",mainEntityOfPage:{"@type":"WebPage","@id":url},publisher:{"@type":"Organization",name:"Mon Bon Écran",url:SITE+"/"},about:{"@type":"Thing",name:name}});
   let body = `<section class="card"><h2>D'où viennent ces réglages</h2>${ul(d.provenance)}</section>\n`;

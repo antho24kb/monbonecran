@@ -20,7 +20,7 @@ const out = [];
 for (const d of data) {
   const name = `${d.brand} ${d.model}`, s = slug(name), url = `${SITE}/reglages/${s}/`;
   const title = `Réglages ${name} : modes et conseils`;
-  const desc = `${name} (${d.tech}, ${d.year}) : modes d'image conseillés, HDR et jeu vidéo d'après des tests publiés. Guide non calibré, sources citées.`;
+  const desc = `${name} (${d.tech}, ${d.year}) : modes d'image conseillés, HDR et jeu vidéo d'après des tests publiés. Guide non calibré.`;
   const ld = JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[["Accueil","/"],["Régler sa télé","/regler-sa-tele/"],["Réglages "+name,"/reglages/"+s+"/"]].map((it,i)=>({"@type":"ListItem",position:i+1,name:it[0],item:SITE+it[1]}))});
   // TechArticle : uniquement des éléments visibles (H1, description, nom du modèle). Pas de type Product : ces pages sont des guides, sans offre ni avis (Google exigerait offers, review ou aggregateRating). Pas de FAQPage (aucune FAQ visible), pas de dateModified (aucune date visible).
   const ldArt = JSON.stringify({"@context":"https://schema.org","@type":"TechArticle",headline:"Réglages "+name,description:desc,inLanguage:"fr-FR",mainEntityOfPage:{"@type":"WebPage","@id":url},publisher:{"@type":"Organization",name:"Mon Bon Écran",url:SITE+"/"},about:{"@type":"Thing",name:name}});
