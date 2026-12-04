@@ -174,25 +174,152 @@
   });
   window.addEventListener("popstate", schedulePageView);
 
-  /* ---------- clics affiliés (indépendant du suivi Supabase) ---------- */
-  document.addEventListener("click", function (e) {
+  /* ---------- clics affiliés (indépendant du suivi Supabase) ----------
+   * Un événement affiliate_click par clic (ou clic molette) sur un lien sponsorisé a[rel~=sponsored].
+   * Le lien n'est jamais retardé ni bloqué. Paramètres envoyés :
+   *   shop        marchand : amazon, electrodepot, joybuy (attribut data-shop, sinon déduit de l'adresse du lien)
+   *   item_label  produit cliqué (data-l, sinon mot-clé de recherche Amazon), 100 caractères max.
+   *   item_type   tele, accessoire ou rayon (lien vers un rayon ou une boutique, sans modèle précis)
+   *   item_slug   identifiant du modèle (ex. lg-oled-evo-c6), vide hors téléviseur
+   *   item_size   taille en pouces si elle est connue (data-size, adresse du lien, puis adresse de la page)
+   *   page_type   accueil, assistant, classements, comparateur, guide_technologies, guide_achat, fiche, fiche_taille,
+   *               reglages, regler_sa_tele, autre
+   *   placement   bloc d'où vient le clic (data-bloc sur le lien ou un parent, sinon déduit de la mise en page)
+   *   position    rang du bouton dans son bloc (1, 2, 3…)
+   *   page_path   adresse de la page
+   *   link_text, link_url : dimensions GA4 standard « Texte du lien » et « URL du lien » (lues par le Business Center)
+   * Aucune donnée personnelle n'est envoyée. Fonctions exposées pour les tests : window.__mbeAff.
+   */
+  function slugOf(v) {
+    return String(v || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function hrefInfo(href) {
+    /* adresse du lien + adresse de destination décodée (Awin « ued », Effiliation « url ») */
+    var out = { host: "", all: String(href || "") };
     try {
+      var u = new URL(href, location.href);
+      out.host = u.hostname.toLowerCase();
+      var dest = u.searchParams.get("ued") || u.searchParams.get("url") || "";
+      out.all = decodeURIComponent(u.pathname + " " + u.search.replace(/\+/g, " ")) + " " + dest;
+      out.awin = u.searchParams.get("awinmid") || "";
+    } catch (e) {}
+    return out;
+  }
+  function shopOf(a, hi) {
+    var s = a.getAttribute("data-shop");
+    if (s) return s;
+    var h = hi.host, all = hi.all.toLowerCase();
+    if (/(^|\.)amazon\.[a-z.]+$/.test(h) || h === "amzn.to") return "amazon";
+    if (/(^|\.)electrodepot\.fr$/.test(h) || (/effiliation\.com$/.test(h) && all.indexOf("electrodepot") >= 0)) return "electrodepot";
+    if (/(^|\.)joybuy\./.test(h) || (/awin1\.com$/.test(h) && (hi.awin === "123928" || all.indexOf("joybuy") >= 0))) return "joybuy";
+    return h || "autre";
+  }
+  function sizeOk(n) { n = +n; return n >= 24 && n <= 120 ? n : 0; }
+  function sizeOf(a, hi) {
+    var n = sizeOk(a.getAttribute("data-size"));
+    if (n) return n;
+    var m = /(\d{2,3})\s*(?:pouces|"|″|inch)/i.exec(hi.all);           /* « 55 pouces » dans la recherche Amazon */
+    if (m && sizeOk(m[1])) return +m[1];
+    m = /(?:^|[\/\- ])(\d{2,3})(?=[a-z])/i.exec(hi.all.replace(/https?:\/\/[^\/ ]+/g, " ")); /* 65e7s, tcl-55c7l… */
+    if (m && sizeOk(m[1])) return +m[1];
+    m = /^\/fiches\/[^\/]+\/(\d{2,3})\/?$/.exec(location.pathname);    /* page par taille */
+    if (m && sizeOk(m[1])) return +m[1];
+    m = /^\/choisir-sa-tele\/[^\/]+\/(\d{2,3})(?:-a-\d{2,3})?-pouces/.exec(location.pathname); /* résultat de l'assistant */
+    if (m && sizeOk(m[1])) return +m[1];
+    return 0;
+  }
+  function pageType(p) {
+    p = normPath(p);
+    if (p === "/") return "accueil";
+    if (p.indexOf("/choisir-sa-tele/") === 0) return "assistant";
+    if (p.indexOf("/classements-par-budget/") === 0) return "classements";
+    if (p.indexOf("/comparateur/") === 0) return "comparateur";
+    if (p.indexOf("/guide-des-technologies/") === 0) return "guide_technologies";
+    if (p.indexOf("/meilleures-tv/") === 0) return "guide_achat";
+    if (/^\/fiches\/[^\/]+\/\d{2,3}\/$/.test(p)) return "fiche_taille";
+    if (p.indexOf("/fiches/") === 0) return "fiche";
+    if (p.indexOf("/reglages/") === 0) return "reglages";
+    if (p.indexOf("/regler-sa-tele/") === 0 || p.indexOf("/regler-sa-tv-") === 0) return "regler_sa_tele";
+    return "autre";
+  }
+  /* Blocs reconnus d'après la mise en page actuelle (du plus précis au plus large). Un attribut data-bloc prime toujours. */
+  var BLOCS = [
+    [".shops", "choix_marchand"],
+    [".pick", "carte_selection"],
+    ["table.cmp", "comparateur_tableau"],
+    [".edmore", "autres_modeles"],
+    [".edban", "banniere_marchand"],
+    [".partners", "bande_partenaires"],
+    [".accs, .acc", "accessoires"],
+    ["[data-seo=aff]", "bloc_prix"],
+    [".row-actions", "resultat_modele"]
+  ];
+  function blocOf(a) {
+    var b = a.closest("[data-bloc]");
+    if (b) return { name: b.getAttribute("data-bloc"), el: b };
+    for (var i = 0; i < BLOCS.length; i++) {
+      var el = a.matches(BLOCS[i][0]) ? a : a.closest(BLOCS[i][0]);
+      if (el) return { name: BLOCS[i][1], el: el };
+    }
+    return { name: "autre", el: null };
+  }
+  function positionOf(a, bloc) {
+    var n = parseInt(a.getAttribute("data-pos"), 10);
+    if (n > 0) return n;
+    var pick = a.closest(".pick");
+    var rk = pick && pick.querySelector(".rk");
+    if (rk && parseInt(rk.textContent, 10) > 0) return parseInt(rk.textContent, 10); /* rang dans le top 3 */
+    var td = a.closest("td");
+    if (td && a.closest("table.cmp")) return td.cellIndex; /* colonne du comparateur (1 = premier modèle) */
+    var scope = (bloc.el && bloc.el !== a) ? bloc.el : (a.parentNode || document);
+    var links = scope.querySelectorAll("a[rel~=sponsored]");
+    for (var i = 0; i < links.length; i++) if (links[i] === a) return i + 1;
+    return 1;
+  }
+  function affParams(a) {
+    var hi = hrefInfo(a.href);
+    var label = a.getAttribute("data-l");
+    if (!label) {
+      var m = /[?&]k=([^&]+)/.exec(a.href);
+      label = m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : (a.getAttribute("aria-label") || a.textContent || "?").trim();
+    }
+    label = String(label).replace(/\s+/g, " ").slice(0, 100);
+    var type = a.classList.contains("accgo") ? "accessoire"
+      : (a.matches(".pa, .pe, .pj, .edban") || /^(bande partenaires|rayon television)$/i.test(label)) ? "rayon" : "tele";
+    var bloc = blocOf(a);
+    var size = sizeOf(a, hi);
+    var p = {
+      shop: shopOf(a, hi),
+      item_label: label,
+      item_type: type,
+      item_slug: type === "tele" ? slugOf(label.replace(/\s+\d{2,3}\s*(?:pouces|"|″)\s*$/i, "")).slice(0, 100) : "", /* sans la taille */
+      item_size: size ? String(size) : "",
+      page_type: pageType(location.pathname),
+      placement: String(bloc.name).slice(0, 100),
+      position: positionOf(a, bloc),
+      page_path: location.pathname,
+      link_text: label,
+      link_url: String(a.href).slice(0, 500)
+    };
+    return p;
+  }
+  window.__mbeAff = { params: affParams, pageType: pageType };
+
+  var lastAff = { a: null, t: 0 };
+  function onAffClick(e) {
+    try {
+      if (e.type === "auxclick" && e.button !== 1) return; /* seul le clic molette (ouverture dans un nouvel onglet) */
       if (!granted || !loaded) return;
       var a = e.target && e.target.closest && e.target.closest("a[rel~=sponsored]");
       if (!a) return;
-      var label = a.getAttribute("data-l");
-      if (!label) {
-        var m = /[?&]k=([^&]+)/.exec(a.href);
-        label = m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "?";
-      }
-      gt("event", "affiliate_click", {
-        shop: a.getAttribute("data-shop") || "amazon",
-        item_label: String(label).slice(0, 100),
-        item_type: a.classList.contains("accgo") ? "accessoire" : "tele",
-        page_path: location.pathname
-      });
+      var now = Date.now();
+      if (lastAff.a === a && now - lastAff.t < 800) return; /* anti double comptage (double clic) */
+      lastAff = { a: a, t: now };
+      gt("event", "affiliate_click", affParams(a));
     } catch (x) {}
-  }, true);
+  }
+  document.addEventListener("click", onAffClick, true);
+  document.addEventListener("auxclick", onAffClick, true);
 
   /* ---------- bandeau de consentement ---------- */
   var banner = null;
