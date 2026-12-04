@@ -1,13 +1,15 @@
 import os,re,subprocess,collections,json,glob
 import sys; R=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
-out=subprocess.run(['git','log','--no-renames','--name-status','--format=C\t%cs','main'],cwd=R,capture_output=True,text=True).stdout
+out=subprocess.run(['git','log','--no-renames','--name-status','--format=C\t%cs\t%s','main'],cwd=R,capture_output=True,text=True).stdout
 commits=[];cur=None
 for l in out.splitlines():
-    if l.startswith('C\t'): cur=[l.split('\t')[1],[]]; commits.append(cur)
+    if l.startswith('C\t'): x=l.split('\t',2); cur=[x[1],[],x[2] if len(x)>2 else '']; commits.append(cur)
     elif l.strip(): st,p=l.split('\t',1); cur[1].append((st,p))
 ent=collections.defaultdict(list)
-for d,files in commits:
-    n=len(files)
+# lots de plus de 150 fichiers ignorés (retouches de forme), sauf ceux qui ajoutent du contenu visible (CONTENU)
+CONTENU=('Maillage interne',)
+for d,files,subj in commits:
+    n=0 if subj.startswith(CONTENU) else len(files)
     for st,p in files: ent[p].append((d,st=='A',n))
 def lastmod(path):
     e=ent.get(path,[])
