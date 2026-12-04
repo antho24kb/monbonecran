@@ -1,0 +1,127 @@
+/* Test du suivi GA4 (consentement, page_view, affiliate_click enrichi). Aucun appel réel à Google ni aux marchands.
+ * Lancer depuis la racine du dépôt :
+ *   python3 -m http.server 8765 &   puis   NODE_PATH=$(npm root -g) node tools/tests/mesure_affiliation.test.js
+ * (Playwright et Chromium doivent être installés.) Sortie : une ligne OK / ÉCHEC par contrôle.
+ */
+const { chromium } = require('playwright');
+const BASE = 'http://localhost:8765';
+const results = []; let fail = 0;
+function check(name, cond, info) { results.push((cond ? 'OK  ' : 'ÉCHEC ') + name + (info ? '  ' + info : '')); if (!cond) fail++; }
+async function newPage(browser, consent) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.route(/googletagmanager|cloudflareinsights|supabase\.co|fonts\.g/, r => r.fulfill({ status: 200, body: '' }));
+  await ctx.route(/amazon\.fr|awin1|effiliation|electrodepot\.fr|joybuy/, r => r.fulfill({ status: 200, body: 'marchand' }));
+  if (consent) await ctx.addInitScript(v => localStorage.setItem('mbe_consent', JSON.stringify({ v, t: Date.now() })), consent);
+  const page = await ctx.newPage();
+  page.errors = []; page.on('pageerror', e => page.errors.push(String(e)));
+  return { ctx, page };
+}
+const events = (page, name) => page.evaluate(n => (window.dataLayer || []).filter(a => a[0] === 'event' && (!n || a[1] === n)).map(a => [a[1], a[2]]), name);
+async function clickAff(page, sel) { const a = page.locator(sel).first(); await a.scrollIntoViewIfNeeded(); await a.click({ modifiers: [] }); await page.waitForTimeout(150); }
+(async () => {
+  const browser = await chromium.launch();
+  // 1. consentement refusé : aucun événement
+  { const { ctx, page } = await newPage(browser, 'denied');
+    await page.goto(BASE + '/fiches/lg-oled-evo-c6/'); await page.waitForTimeout(300);
+    await clickAff(page, 'a.buy');
+    const dl = await page.evaluate(() => window.dataLayer ? window.dataLayer.length : 0);
+    check('Refus : rien envoyé, GA4 non chargé', dl === 0, 'dataLayer=' + dl);
+    await ctx.close(); }
+  // 2. bandeau : Accepter puis page_view unique
+  { const { ctx, page } = await newPage(browser, null);
+    await page.goto(BASE + '/'); await page.waitForTimeout(300);
+    const before = await page.evaluate(() => (window.dataLayer || []).length);
+    await page.getByRole('button', { name: 'Accepter' }).click(); await page.waitForTimeout(300);
+    const pv = await events(page, 'page_view');
+    check('Sans choix : rien avant « Accepter »', before === 0);
+    check('Accepter : un seul page_view', pv.length === 1, JSON.stringify(pv.map(x => x[1].page_path)));
+    // bande partenaires
+    await clickAff(page, '.partners a.pe');
+    let ev = (await events(page, 'affiliate_click')).pop();
+    check('Accueil bande partenaires', ev && ev[1].shop === 'electrodepot' && ev[1].item_type === 'rayon' && ev[1].placement === 'bande_partenaires' && ev[1].page_type === 'accueil' && ev[1].position === 2, JSON.stringify(ev && ev[1]));
+    await ctx.close(); }
+  // 3. fiche + page par taille + réglages
+  for (const [path, type, size] of [['/fiches/lg-oled-evo-c6/', 'fiche', ''], ['/fiches/lg-oled-evo-c6/55/', 'fiche_taille', '55'], ['/reglages/lg-oled-evo-c6/', 'reglages', ''], ['/reglages/samsung-s95h/', 'reglages', '']]) {
+    const { ctx, page } = await newPage(browser, 'granted');
+    await page.goto(BASE + path); await page.waitForTimeout(300);
+    await clickAff(page, 'a.buy');
+    const all = await events(page, 'affiliate_click'); const ev = all.pop();
+    check(path, all.length === 0 && ev && ev[1].shop === 'amazon' && ev[1].page_type === type && ev[1].placement === 'bloc_prix' && ev[1].position === 1 && ev[1].item_size === size && ev[1].item_slug === 'lg-oled-evo-c6' || path.includes('s95h') && ev[1].item_slug === 'samsung-s95h' && ev[1].link_text, JSON.stringify(ev && ev[1]));
+    check(path + ' sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
+    await ctx.close(); }
+  // 4. assistant : budget 500-900, 55", pas de jeu, je ne sais pas
+  { const { ctx, page } = await newPage(browser, 'granted');
+    await page.goto(BASE + '/choisir-sa-tele/'); await page.waitForTimeout(300);
+    await page.locator('[data-act=budget]').nth(1).click(); await page.waitForTimeout(400);
+    await page.locator('[data-act=bsize]').nth(1).click(); await page.waitForTimeout(400);
+    await page.locator('[data-act=bnogame]').click(); await page.waitForTimeout(400);
+    await page.locator('[data-act=btech]').first().click(); await page.waitForTimeout(600);
+    const url = page.url();
+    // un lien direct ou un panneau de marchands
+    const shopsBtn = page.locator('.pick button[data-act=shops]');
+    let sel;
+    if (await shopsBtn.count()) { await shopsBtn.first().click(); await page.waitForTimeout(300); sel = '.pick .shops:not([hidden]) a.shop >> nth=1'; }
+    else sel = '.pick a.buy';
+    await clickAff(page, sel);
+    const all = await events(page, 'affiliate_click'); const ev = all.pop();
+    check('Assistant (' + url.replace(BASE, '') + ')', ev && ev[1].page_type === 'assistant' && ['choix_marchand', 'carte_selection'].includes(ev[1].placement) && ev[1].position >= 1 && ev[1].item_size === '55', JSON.stringify(ev && ev[1]));
+    // second clic : position 2 ou 3
+    { const third = page.locator('.pick').nth(2); const d = third.locator('a.buy');
+      if (await d.count()) await clickAff(page, '.pick >> nth=2 >> a.buy');
+      else { await third.locator('button[data-act=shops]').click(); await page.waitForTimeout(200); await clickAff(page, '.pick >> nth=2 >> .shops a.shop'); }
+      const e3 = (await events(page, 'affiliate_click')).pop();
+      check('Assistant : 3e carte = position 3', e3 && e3[1].position === 3, JSON.stringify(e3 && e3[1])); }
+    const pvs = await events(page, 'page_view');
+    check('Assistant : page_view par étape, sans doublon', new Set(pvs.map(x => x[1].page_path)).size === pvs.length, pvs.map(x => x[1].page_path).join(' > '));
+    await ctx.close(); }
+  // 5. comparateur
+  { const { ctx, page } = await newPage(browser, 'granted');
+    await page.goto(BASE + '/comparateur/'); await page.waitForTimeout(300);
+    await page.locator('[data-act=cpick]').nth(0).click(); await page.waitForTimeout(200);
+    await page.locator('[data-act=cpick]').nth(3).click(); await page.waitForTimeout(200);
+    await page.locator('[data-act=cgo]').click(); await page.waitForTimeout(400);
+    await clickAff(page, 'table.cmp a.buy >> nth=1');
+    const ev = (await events(page, 'affiliate_click')).pop();
+    check('Comparateur, 2e colonne', ev && ev[1].page_type === 'comparateur' && ev[1].placement === 'comparateur_tableau' && ev[1].position === 2, JSON.stringify(ev && ev[1]));
+    await ctx.close(); }
+  // 6. classements
+  { const { ctx, page } = await newPage(browser, 'granted');
+    await page.goto(BASE + '/classements-par-budget/'); await page.waitForTimeout(300);
+    await page.locator('[data-act=rbud]').nth(2).click(); await page.waitForTimeout(400);
+    const b = page.locator('.pick a.buy');
+    if (await b.count()) await clickAff(page, '.pick a.buy');
+    else { await page.locator('.pick button[data-act=shops]').first().click(); await page.waitForTimeout(200); await clickAff(page, '.pick .shops:not([hidden]) a.shop'); }
+    const ev = (await events(page, 'affiliate_click')).pop();
+    check('Classements', ev && ev[1].page_type === 'classements' && ev[1].position >= 1, JSON.stringify(ev && ev[1]));
+    await ctx.close(); }
+  // 7. clic molette compté une fois ; double clic compté une fois
+  { const { ctx, page } = await newPage(browser, 'granted');
+    await page.goto(BASE + '/fiches/samsung-s95h/'); await page.waitForTimeout(300);
+    const a = page.locator('a.buy').first(); await a.scrollIntoViewIfNeeded();
+    await a.click({ button: 'middle' }); await page.waitForTimeout(200);
+    let n = (await events(page, 'affiliate_click')).length;
+    check('Clic molette compté', n === 1, 'n=' + n);
+    await page.waitForTimeout(900);
+    await a.dblclick(); await page.waitForTimeout(300);
+    n = (await events(page, 'affiliate_click')).length;
+    check('Double clic compté une seule fois', n === 2, 'n=' + n);
+    await ctx.close(); }
+  // 8. déduction marchand / taille hors attributs
+  { const { ctx, page } = await newPage(browser, 'granted');
+    await page.goto(BASE + '/'); await page.waitForTimeout(300);
+    const r = await page.evaluate(() => {
+      function mk(h, attrs) { const a = document.createElement('a'); a.href = h; a.rel = 'sponsored'; Object.entries(attrs || {}).forEach(([k, v]) => a.setAttribute(k, v)); document.body.appendChild(a); return window.__mbeAff.params(a); }
+      return [mk('https://www.awin1.com/cread.php?awinmid=123928&awinaffid=3131233&ued=' + encodeURIComponent('https://www.joybuy.fr/dp/tcl-55c7l-tv'), { 'data-l': 'TCL C7L' }),
+              mk('https://track.effiliation.com/servlet/effi.redir?id_compteur=23326676&url=' + encodeURIComponent('https://www.electrodepot.fr/qled-hisense-65e7s.html'), { 'data-l': 'Hisense E7S' }),
+              mk('https://www.amazon.fr/s?k=Samsung%20S95H%2077%20pouces&tag=antho24kb-21'),
+              mk('https://www.amazon.fr/dp/B0GYQ4CYGZ?tag=antho24kb-21', { 'data-l': 'LG OLED evo C6' })];
+    });
+    check('Joybuy déduit + taille 55', r[0].shop === 'joybuy' && r[0].item_size === '55', JSON.stringify(r[0]));
+    check('ElectroDepot déduit + taille 65', r[1].shop === 'electrodepot' && r[1].item_size === '65', JSON.stringify(r[1]));
+    check('Amazon recherche + taille 77', r[2].shop === 'amazon' && r[2].item_size === '77' && r[2].item_label === 'Samsung S95H 77 pouces', JSON.stringify(r[2]));
+    check('Amazon ASIN, taille inconnue', r[3].shop === 'amazon' && r[3].item_size === '' && r[3].item_slug === 'lg-oled-evo-c6', JSON.stringify(r[3]));
+    await ctx.close(); }
+  await browser.close();
+  console.log(results.join('\n')); console.log(fail ? fail + ' échec(s)' : 'Tous les tests passent');
+  process.exit(fail ? 1 : 0);
+})();
