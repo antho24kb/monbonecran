@@ -12,7 +12,8 @@ Après toute nouvelle fiche ou page de réglages, relancer dans cet ordre (tous 
 6. `python3 tools/fiches/fix_meta_len.py`   : titres 65 caractères max., descriptions 160 max. (tout le site)
 7. `python3 tools/fiches/fix_fiche_meta.py` : titres et descriptions des fiches principales (nom du modèle en tête, valeurs lues dans le tableau) et image de partage (04/12/2026)
 8. `python3 tools/fiches/fix_hubs_reglages.py` : tableau « Réglages <marque> par modèle » des pages Samsung, LG et TCL complété avec toutes les pages de réglages existantes (04/12/2026)
-9. `python3 tools/fiches/fix_sitemap.py`    : dates de modification du sitemap (git, lots ignorés)
+9. `NODE_PATH=$(npm root -g) node tools/fiches/fix_maillage.js` : maillage interne (04/12/2026). Bloc « Pour aller plus loin » sur chaque fiche principale (réglages du modèle s'il manque, classement, concurrents, même gamme, guides), bloc « Fiche technique et modèles à comparer » sur chaque page /reglages/ (ou « Remplacer votre téléviseur ? » pour un ancien modèle sans fiche), noms des modèles reliés à leur fiche sur Classements et Comparateur. Entre `<!-- maillage:debut -->` et `<!-- maillage:fin -->`, remplacé à chaque passage. Appelé automatiquement à la fin de `gen_reglages_modeles.js`
+10. `python3 tools/fiches/fix_sitemap.py`    : dates de modification du sitemap (git, lots ignorés)
 
 `retrait_sources.py` (02/12/2026) : migration unique, aucune source ni nom de source affichés (liens sortants retirés). Ne jamais réintroduire de lien ou de nom de source dans une page.
 `fix_audit.py` est une migration unique (déjà appliquée) : ne pas la relancer.

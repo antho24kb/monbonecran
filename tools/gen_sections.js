@@ -46,6 +46,7 @@ async function readApp(page) {
     d.sizes = BSIZES.map(s => ({ l: s.l, h: s.h }));
     d.brands = Object.keys(BRANDS);
     d.pool = poolModels().map(m => ({ k: m.k, c: m.c, p: m.p }));
+    d.fiches = {}; poolModels().forEach(m => { const u = ficheUrl(m.c); if (u) d.fiches[m.c[0] + " " + m.c[1]] = u; }); /* maillage interne (04/12/2026) */
     d.ranks = BUDGETS.map((b, k) => {
       state = freshState("rank"); state.rb = k; renderCore();
       return {
@@ -80,6 +81,8 @@ async function prerender(page, mode) {
 
 const fr = s => s.replace(/ /g, " ");
 
+/* nom de modèle relié à sa fiche technique quand elle existe (même rendu que tools/fiches/fix_maillage.js) */
+const lk = (d, n) => d.fiches[n] ? `<a href="${d.fiches[n]}">${esc(n)}</a>` : esc(n);
 function seoBuy(d) {
   return `<h1>Quelle TV choisir en 2026 ? La réponse en quatre questions</h1>
 <p>Mon Bon Écran vous guide pas à pas : votre budget, la taille de l'écran, votre usage (jeu vidéo ou non) puis la technologie. À la fin, vous obtenez un top 3 de modèles de notre sélection, avec une note indicative sur 10 et un lien pour acheter.</p>
@@ -101,7 +104,7 @@ function seoRank(d) {
 <p>Notre top 3 pour chacune des cinq tranches de prix, avec la technologie conseillée, la note indicative sur 10 et les atouts de chaque modèle. Les prix varient selon la taille et les promotions : vérifiez toujours chez le marchand.</p>
 ${d.ranks.map(r => `<h3>${esc(r.l)} (${esc(r.h.toLowerCase())})</h3>
 <p>Technologie conseillée : <b>${esc(r.tech)}</b>. ${esc(r.text)}</p>
-<ol>${r.picks.map(p => `<li><b>${esc(p.name)}</b>${p.score ? " (note " + esc(fr(p.score)) + ")" : ""} : ${esc(p.line)}</li>`).join("")}</ol>`).join("\n")}
+<ol>${r.picks.map(p => `<li><b>${lk(d, p.name)}</b>${p.score ? " (note " + esc(fr(p.score)) + ")" : ""} : ${esc(p.line)}</li>`).join("")}</ol>`).join("\n")}
 <h3>Comment lire les notes</h3>
 <p>Note indicative sur 10 : image 50 %, jeu vidéo 30 %, son 20 %, calculée d'après la fiche technique (type de dalle, formats HDR, fréquence, HDMI 2.1, audio). Ce ne sont pas des mesures en laboratoire.</p>
 <p>Besoin d'aide pour trancher ? Lisez le <a href="/guide-des-technologies/">guide des technologies</a>, utilisez le <a href="/comparateur/">comparateur</a>, ou laissez-vous guider par <a href="/choisir-sa-tele/">Choisir sa télé</a>.</p>`;
@@ -109,7 +112,7 @@ ${d.ranks.map(r => `<h3>${esc(r.l)} (${esc(r.h.toLowerCase())})</h3>
 function seoCmp(d) {
   const by = {};
   d.budgets.forEach(b => (by[b.l] = []));
-  d.pool.forEach(m => by[d.budgets[m.p].l].push(m.c[0] + " " + m.c[1] + " (" + m.c[3] + ")"));
+  d.pool.forEach(m => by[d.budgets[m.p].l].push(lk(d, m.c[0] + " " + m.c[1]) + " (" + esc(m.c[3]) + ")"));
   return `<h1>Comparateur de téléviseurs : 2 ou 3 modèles côte à côte</h1>
 <p>Sélectionnez deux ou trois modèles de notre sélection : le comparateur les met face à face sur les critères qui comptent vraiment.</p>
 <h3>Ce que compare le tableau</h3>
@@ -117,7 +120,7 @@ function seoCmp(d) {
 <h3>Comment lire les écarts</h3>
 <p>Une fréquence de 120 Hz ou plus et des ports HDMI 2.1 comptent surtout si vous jouez sur console. Pour les films, la technologie de dalle (OLED, Mini LED) et la luminosité pèsent davantage. La note résume l'ensemble, mais elle reste indicative : ce ne sont pas des mesures en laboratoire.</p>
 <h3>Les ${d.pool.length} modèles comparables</h3>
-${d.budgets.map(b => `<p><b>${esc(b.l)}</b> : ${by[b.l].length ? by[b.l].map(esc).join(", ") : "aucun modèle pour l'instant"}.</p>`).join("\n")}
+${d.budgets.map(b => `<p><b>${esc(b.l)}</b> : ${by[b.l].length ? by[b.l].join(", ") : "aucun modèle pour l'instant"}.</p>`).join("\n")}
 <p>Pas sûr de votre budget ? Consultez les <a href="/classements-par-budget/">classements par budget</a>.</p>`;
 }
 function seoTech(d) {
