@@ -125,4 +125,6 @@ ${GUIDES}
   console.log("modèles", data.list.length, "pages créées", gen.length, "pages existantes rattachées", data.list.length - gen.length, "URL ajoutées au sitemap", (add.match(/<url>/g) || []).length);
   /* maillage interne (04/12/2026) : les pages régénérées retrouvent leur bloc « Fiche technique et modèles à comparer » */
   require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_maillage.js")), { stdio: "inherit", env: process.env });
+  /* boutons d'achat (04/12/2026) : texte du bloc du haut et bloc « Vous comptez acheter … ? » en fin de page */
+  require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_achat.js")), { stdio: "inherit", env: process.env });
 })();

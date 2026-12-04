@@ -1,0 +1,119 @@
+// Boutons d'achat (étape 1 du plan commercial, 04/12/2026).
+//   node tools/fiches/fix_achat.js
+//
+// - Fiche principale /fiches/<slug>/ et fiche taille /fiches/<slug>/<taille>/ : bloc « Où acheter … ? » sous l'introduction
+//   (Amazon + ElectroDepot / Joybuy quand un lien vérifié existe déjà dans index.html), et barre d'achat fixe sur mobile
+//   (/mbe-achat.js : visible une fois le bloc du haut dépassé, masquée quand un autre bouton est à l'écran, refermable).
+// - Page /reglages/<slug>/ ayant déjà un bloc « Voir le prix » : texte du bloc du haut ajusté, bloc discret en fin de page.
+// Aucune URL modifiée, aucun prix, aucune photo. Les liens ElectroDepot / Joybuy sont lus dans ED_OFFERS / JOY_URL
+// de index.html (source unique). Blocs encadrés par <!-- achat:debut --> / <!-- achat:fin --> (et achatfin:…) :
+// remplacés à chaque passage (idempotent). Suivi : data-bloc / data-pos lus par mbe-analytics.js (affiliate_click).
+// À relancer après seo_aff.py, gen_reglages_modeles.js (qui l'appelle) ou toute nouvelle fiche.
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const root = path.join(__dirname, "..", "..");
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const B = "<!-- achat:debut -->", E = "<!-- achat:fin -->", B2 = "<!-- achatfin:debut -->", E2 = "<!-- achatfin:fin -->";
+const REL = 'target="_blank" rel="sponsored nofollow noopener noreferrer"';
+
+// --- données marchands : lues dans index.html (aucune duplication) ---
+const app = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const grab = re => { const m = app.match(re); if (!m) throw new Error("introuvable dans index.html : " + re); return m[0]; };
+const ctx = {};
+vm.runInNewContext([
+  grab(/var ED_ID = [^\n]*/), grab(/function edLink[^\n]*/),
+  grab(/var ED_OFFERS = \{[\s\S]*?\n\};/),
+  grab(/var JOY_MID = [^\n]*/), grab(/function joyLink[^\n]*/),
+  grab(/var JOY_URL = \{[\s\S]*?\n\};/),
+  "this.ED_OFFERS=ED_OFFERS;this.JOY_URL=JOY_URL;this.edLink=edLink;this.joyLink=joyLink;"
+].join("\n"), ctx);
+const H = u => u.replace(/&/g, "&amp;");
+
+// liens marchands secondaires pour un modèle (et une taille, sur une page taille)
+function others(name, size) {
+  const l = [], ed = ctx.ED_OFFERS[name], jy = ctx.JOY_URL[name];
+  if (ed) Object.keys(ed).map(Number).sort((a, b) => a - b).forEach(s => {
+    if (size && s !== size) return;
+    l.push({ shop: "electrodepot", nom: "ElectroDepot", size: s, url: ctx.edLink("https://www.electrodepot.fr/" + ed[s] + ".html") });
+  });
+  if (jy && (!size || jy.size === size)) l.push({ shop: "joybuy", nom: "Joybuy", size: jy.size, url: ctx.joyLink(jy.url) });
+  return l.slice(0, 3);
+}
+function buttons(name, size, bloc, amazonHref) {
+  const lbl = size ? name + " " + size + " pouces" : name;
+  let h = '<a class="buy" href="' + amazonHref + '" ' + REL + ' data-shop="amazon" data-l="' + esc(lbl) + '" data-bloc="' + bloc + '" data-pos="1">Voir le prix sur Amazon</a>';
+  const o = others(name, size);
+  o.forEach((m, i) => {
+    h += '<a class="achat-m" href="' + H(m.url) + '" ' + REL + ' data-shop="' + m.shop + '" data-l="' + esc(name + " " + m.size + " pouces") +
+      '" data-bloc="' + bloc + '" data-pos="' + (i + 2) + '"><span>Voir chez ' + m.nom + "</span>" + (size ? "" : "<small>en " + m.size + " pouces</small>") + "</a>";
+  });
+  const shops = ["Partenaire Amazon"].concat([...new Set(o.map(m => m.nom))]);
+  const mention = '<p class="aff">Liens d\'affiliation (' + shops.join(", ") + ") : nous touchons une commission sur les achats, sans surcoût pour vous. Prix et disponibilité à vérifier chez le marchand.</p>";
+  return { h, mention };
+}
+// styles : reprennent les variables de chaque gabarit (fiches : or, réglages : orange)
+const CSS = "<style>.achat .buy,[data-seo=aff] .buy{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;background:#ff9900;color:#111;text-decoration:none;border-radius:999px;padding:12px 18px;font-weight:800;margin:10px 0 6px}" +
+  ".achat-m{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:10px 16px;margin:8px 0 0;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;font-weight:700;background:var(--panel,var(--surface,#fff))}" +
+  ".achat-m small{font-weight:500;color:var(--muted);font-size:13px}.achat-m:hover{border-color:var(--accent)}" +
+  ".achat .aff,[data-seo=aff] .aff{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.45}.achat h2{margin-bottom:4px}.achat>p.sub{margin:0;color:var(--muted);font-size:15px}" +
+  ".achat-bar{display:none}@media(max-width:760px){.achat-bar.on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(40,30,10,.10)}" +
+  ".achat-bar .t{flex:1;min-width:0;font-size:12px;line-height:1.3;color:var(--muted)}.achat-bar .t b{display:block;font-size:14px;color:var(--ink,var(--fg));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+  ".achat-bar .buy{flex:none;display:flex;align-items:center;min-height:44px;margin:0;padding:0 16px;background:#ff9900;color:#111;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none}" +
+  ".achat-bar button{flex:none;width:36px;height:44px;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}body.bar-on main{padding-bottom:110px}}</style>";
+
+function fiche(rel, s) {
+  const aff = s.match(/<section class="card" data-seo="aff">[\s\S]*?<\/section>/);
+  if (!aff) return null;
+  const href = aff[0].match(/href="(https:\/\/www\.amazon\.fr\/[^"]+)"/)[1];
+  const lbl = aff[0].match(/data-l="([^"]+)"/)[1].replace(/&amp;/g, "&");
+  const m = rel.match(/^fiches\/[^/]+\/(\d+)\/index\.html$/), size = m ? +m[1] : 0;
+  const name = size ? lbl.replace(new RegExp("\\s+" + size + " pouces$"), "") : lbl;
+  const top = buttons(name, size, "achat_haut", href);
+  const bar = '<div class="achat-bar" role="complementary" aria-label="Acheter"><span class="t"><b>' + esc(size ? name + " " + size + "″" : name) + "</b>Lien affilié · sans surcoût</span>" +
+    '<a class="buy" href="' + href + '" ' + REL + ' data-shop="amazon" data-l="' + esc(size ? name + " " + size + " pouces" : name) + '" data-bloc="barre_mobile" data-pos="1">Voir le prix</a>' +
+    '<button type="button" aria-label="Fermer la barre d\'achat">×</button></div>';
+  const block = B + CSS + '<section class="card achat" data-seo="achat"><h2>Où acheter le ' + esc(size ? name + " " + size + " pouces" : name) + "&nbsp;?</h2>" +
+    '<p class="sub">Comparez le prix du moment chez un marchand.</p>' + top.h + top.mention + "</section>" + bar + '<script src="/mbe-achat.js" defer></script>' + E;
+  s = s.replace(new RegExp(B + "[\\s\\S]*?" + E), "");
+  const lead = s.match(/<h1[^>]*>[\s\S]*?<\/h1>\s*<p class="lead">[\s\S]*?<\/p>/);
+  if (!lead) return null;
+  return s.replace(lead[0], lead[0] + block);
+}
+
+const REG_OLD = "<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d'acheter.</p>";
+const REG_NEW = "<p>Vous n'avez pas encore ce modèle ? Comparez son prix actuel chez un marchand avant d'acheter.</p>";
+function reglages(s) {
+  const aff = s.match(/<section class="card" data-seo="aff">[\s\S]*?<\/section>/);
+  if (!aff) return null;
+  const href = aff[0].match(/href="(https:\/\/www\.amazon\.fr\/[^"]+)"/)[1];
+  const name = aff[0].match(/data-l="([^"]+)"/)[1].replace(/&amp;/g, "&");
+  s = s.replace(aff[0], aff[0].replace(REG_OLD, REG_NEW));
+  s = s.replace(new RegExp(B2 + "[\\s\\S]*?" + E2 + "\\n?"), "");
+  const b = buttons(name, 0, "achat_fin", href);
+  const block = B2 + CSS + '<section class="card achat" data-seo="achat" id="acheter"><h2>Vous comptez acheter le ' + esc(name) + "&nbsp;?</h2>" +
+    '<p class="sub">Comparez son prix du moment chez un marchand.</p>' + b.h + b.mention + "</section>" + E2;
+  const at = s.indexOf("<!-- maillage:debut -->") >= 0 ? s.indexOf("<!-- maillage:debut -->") : s.lastIndexOf('<a class="cta" href="/">');
+  if (at < 0) return null;
+  return s.slice(0, at) + block + "\n" + s.slice(at);
+}
+
+let nF = 0, nT = 0, nR = 0, nM = 0, chg = 0;
+const canonOk = (rel, s) => { const c = s.match(/<link rel="canonical" href="https:\/\/monbonecran\.fr\/([^"]*)"/); return c && c[1] + "index.html" === rel; };
+for (const d of fs.readdirSync(path.join(root, "fiches"))) {
+  const dir = path.join(root, "fiches", d);
+  if (!fs.statSync(dir).isDirectory()) continue;
+  const pages = ["fiches/" + d + "/index.html"].concat(fs.readdirSync(dir).filter(x => /^\d+$/.test(x)).map(x => "fiches/" + d + "/" + x + "/index.html"));
+  for (const rel of pages) {
+    const f = path.join(root, rel); if (!fs.existsSync(f)) continue;
+    const s = fs.readFileSync(f, "utf8"); if (!canonOk(rel, s)) continue;
+    const out = fiche(rel, s); if (!out) continue;
+    if (/\/\d+\/index\.html$/.test(rel)) nT++; else nF++;
+    if (/class="achat-m"/.test(out.slice(out.indexOf(B), out.indexOf(E)))) nM++;
+    if (out !== s) { fs.writeFileSync(f, out); chg++; }
+  }
+}
+for (const d of fs.readdirSync(path.join(root, "reglages"))) {
+  const f = path.join(root, "reglages", d, "index.html"); if (!fs.existsSync(f)) continue;
+  const s = fs.readFileSync(f, "utf8"); const out = reglages(s); if (!out) continue;
+  nR++; if (out !== s) { fs.writeFileSync(f, out); chg++; }
+}
+console.log("fix_achat : " + nF + " fiches principales, " + nT + " fiches taille (" + nM + " pages avec ElectroDepot/Joybuy), " + nR + " pages réglages ; " + chg + " fichiers modifiés");

@@ -22,7 +22,7 @@ Le code est dans `/mbe-analytics.js`. Les réglages ci-dessous se font dans l'in
 | Modèle (identifiant) | Événement | `item_slug` | ex. lg-oled-evo-c6 (vide hors téléviseur) |
 | Taille (pouces) | Événement | `item_size` | ex. 55 ; vide si la taille n'est pas connue au moment du clic |
 | Type de page | Événement | `page_type` | accueil, assistant, classements, comparateur, guide_technologies, guide_achat, fiche, fiche_taille, reglages, regler_sa_tele, autre |
-| Bloc du bouton | Événement | `placement` | bloc_prix, carte_selection, choix_marchand, comparateur_tableau, autres_modeles, banniere_marchand, bande_partenaires, accessoires, resultat_modele, autre (un attribut `data-bloc` sur le lien ou un parent prime) |
+| Bloc du bouton | Événement | `placement` | achat_haut (bloc « Où acheter » des fiches), barre_mobile (barre fixe des fiches), achat_fin (fin des pages réglages), bloc_prix, carte_selection, choix_marchand, comparateur_tableau, autres_modeles, banniere_marchand, bande_partenaires, accessoires, resultat_modele, autre (un attribut `data-bloc` sur le lien ou un parent prime) |
 | Position du bouton | Événement | `position` | rang dans le bloc : 1, 2, 3… (top 3 = rang affiché, comparateur = colonne) |
 | Page du clic | Événement | `page_path` | adresse de la page |
 
