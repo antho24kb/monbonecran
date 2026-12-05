@@ -33,5 +33,5 @@ Règles de la méthode validée le 04/12/2026 : le prix, la commission, le nombr
 
     python3 tools/catalogue/build_comparateur.py
 
-À relancer après `build_catalogue.py`. Le comparateur le charge à l'ouverture du tableau. Une donnée absente de la fiche s'affiche « Non communiqué » ; une fonction que la fiche ne cite pas, « Non annoncé ». Seule déduction : une dalle de 60 Hz natifs ou moins = pas de 4K à 120 Hz. Luminosité, zones de gradation, contraste, input lag et consommation restent « Non communiqué » tant que les fiches ne les donnent pas.
+À relancer après `build_catalogue.py`. Le comparateur le charge à l'ouverture du tableau. Une donnée absente de la fiche s'affiche « Non communiqué » ; une fonction que la fiche ne cite pas, « Non annoncé ». Seule déduction : une dalle de 60 Hz natifs ou moins = pas de 4K à 120 Hz. Une ligne « Non communiqué » pour tous les modèles comparés est masquée (décision d'Antho, 05/12) : contraste, input lag et consommation n'apparaissent donc pas tant que les fiches ne les donnent pas.
 Le code du comparateur (`renderCmp`, `cmpSynth`, `IDEAL`) est dans `index.html` et dans les 5 pages de rubriques : les pages de rubriques n'ont pas été régénérées depuis longtemps (`gen_sections.js` y ferait entrer d'autres changements), le bloc a donc été recopié à l'identique dans chacune.
