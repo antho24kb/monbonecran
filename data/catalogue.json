@@ -8785,7 +8785,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pus8550/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -8843,9 +8843,9 @@
      "brut": "HDR10, HDR10+, HLG"
     },
     "dolby_atmos": {
-     "v": false,
-     "etat": "absente_de_la_fiche",
-     "brut": "20 W RMS · 2.0 canaux"
+     "v": true,
+     "etat": "sourcee",
+     "brut": "20 W RMS · 2.0 canaux · Dolby Atmos, DTS:X"
     },
     "wifi": {
      "v": "5",
@@ -8893,7 +8893,7 @@
     "HDR": "HDR10, HDR10+, HLG",
     "HDMI": "3 entrées HDMI · eARC sur HDMI 1 · VRR · ALLM",
     "USB": "2 × USB",
-    "Son": "20 W RMS · 2.0 canaux",
+    "Son": "20 W RMS · 2.0 canaux · Dolby Atmos, DTS:X",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2 · AirPlay",
     "Ambilight": "3 côtés",
     "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″"
@@ -9162,7 +9162,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m70h/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -9291,7 +9291,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m80h/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -9417,7 +9417,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m90h/",
-    "date": null
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -9897,7 +9897,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn70h/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -10149,7 +10149,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn80h/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -14448,7 +14448,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c6k-pro/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -14574,7 +14574,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c6l/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -14823,7 +14823,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c7l/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -15070,7 +15070,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c8l/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -15193,7 +15193,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p6l/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -15313,7 +15313,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p79l/",
-    "date": null
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -15441,7 +15441,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p7l/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -15811,7 +15811,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-rm7l/",
-    "date": null
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -15936,7 +15936,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-rm9l/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -16059,7 +16059,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-s5l/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -16181,7 +16181,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-v6d/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
@@ -16296,7 +16296,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-x11l/",
-    "date": "2026-12-04"
+    "date": "2026-12-05"
    },
    "fonctionnalites": {
     "famille": {
