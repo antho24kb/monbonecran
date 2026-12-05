@@ -1691,7 +1691,8 @@ function renderCmp() {
     h += '<table class="cmp"><thead><tr><th></th>';
     ms.forEach(function (m) { h += "<th>" + esc(m.c[0] + " " + m.c[1]) + "</th>"; });
     h += "</tr></thead><tbody>";
-    function row(label, fn) { h += "<tr><th>" + label + "</th>"; ms.forEach(function (m) { h += "<td>" + fn(m) + "</td>"; }); h += "</tr>"; }
+    /* une ligne sans aucune donnée (« Non communiqué » partout) n'est pas affichée */
+    function row(label, fn) { var v = ms.map(fn); if (v.every(function (x) { return x === NC; })) return; h += "<tr><th>" + label + "</th>" + v.map(function (x) { return "<td>" + x + "</td>"; }).join("") + "</tr>"; }
     function grp(t) { h += '<tr class="cg"><th colspan="' + (N + 1) + '">' + t + "</th></tr>"; }
     function cd(m, i) { var d = CMPD[m.c[0] + " " + m.c[1]]; return d ? esc(d[i]) : NC; }
     function f(m) { return CMPF ? CMPF[m.c[0] + " " + m.c[1] + "|" + m.c[2]] || null : null; }
