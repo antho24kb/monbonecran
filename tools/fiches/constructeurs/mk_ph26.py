@@ -29,7 +29,7 @@ build(SRC, dict(slug='philips-pus8550', name='PUS8550', brand='Philips', tech='Q
     hz='60 Hz natif', rows=[
         ('Fréquence', '60 Hz natif'), ('Plateforme', 'Titan OS'), ('Processeur', 'Pixel Precise Ultra HD'),
         ('HDR', 'HDR10, HDR10+, HLG'), ('HDMI', '3 entrées HDMI · eARC sur HDMI 1 · VRR · ALLM'),
-        ('USB', '2 × USB'), ('Son', '20 W RMS · 2.0 canaux'),
+        ('USB', '2 × USB'), ('Son', '20 W RMS · 2.0 canaux · Dolby Atmos, DTS:X'),
         ('Connectivité', 'Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2 · AirPlay'), ('Ambilight', '3 côtés')],
     sizes={'43': ('958 × 563 × 87', '958 × 625 × 243', '6,76', '7,08', '200 × 100'),
            '50': ('1 111 × 649 × 88', '1 111 × 713 × 280', '8,78', '9,19', '200 × 100'),

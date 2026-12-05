@@ -288,6 +288,14 @@ table.cmp th:first-child{text-align:left; width:26%; color:var(--muted); font-we
 table.cmp thead th{color:#3B1A8F; font-weight:800}
 table.cmp a.buy{margin-left:0; padding:7px 8px; font-size:.72rem; gap:3px; white-space:nowrap; overflow-wrap:normal; word-break:keep-all}
 table.cmp a.buy::before{width:12px; height:12px}
+table.cmp tr.cg th{padding:14px 4px 6px; text-align:left; color:#3B1A8F; font:800 .82rem/1.2 Manrope,sans-serif; border-bottom:2px solid rgba(139,77,255,.35); background:linear-gradient(90deg,rgba(255,138,31,.08),rgba(139,77,255,.08))}
+table.cmp .cmpn{display:block; color:var(--muted); font-size:.68rem; margin-top:2px}
+table.cmp .cmpnc{color:var(--muted); font-style:italic; font-size:.72rem; overflow-wrap:normal; word-break:keep-all}
+table.cmp tbody th:first-child{overflow-wrap:normal; -webkit-hyphens:auto; hyphens:auto}
+table.cmp a.cmpf{color:#5B21B6; font-weight:700}
+.cmps{margin-top:16px}
+.cmpl{margin:4px 0 10px; padding-left:18px; font-size:.86rem; line-height:1.45}
+.cmpl li{margin:4px 0}
 #stage .opt.pick{flex-wrap:wrap!important}
 .opt.pick > span:nth-child(2){flex:1 1 calc(100% - 50px); min-width:0}
 a.buy,button.buy{flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; padding:10px 20px; border-radius:999px; background:linear-gradient(135deg,#FF8A00 0%,#FF3D6E 100%); color:#fff; font-weight:800; font-size:.92rem; letter-spacing:.01em; text-decoration:none; box-shadow:0 6px 16px rgba(255,80,60,.38), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .15s ease, box-shadow .15s ease}
@@ -1730,8 +1738,8 @@ var CMPD = {
  "Samsung U8005H": ["50 Hz natif", "3 HDMI, 4K 60 Hz", "20 W", "Mode Filmmaker, nombreuses tailles", "50 Hz natif, pas de 4K 120"],
  "TCL V6D": ["60 Hz", "3 HDMI, 4K 60 Hz", "2 × 10 W", "Google TV, très abordable", "270 nits, pas de Dolby Vision"],
  "TCL P7L": ["60 Hz", "3 HDMI 2.1", "Onkyo, Atmos", "Dolby Vision, Google TV, prix", "60 Hz, peu lumineux"],
- "Hisense A7S": ["50 Hz natif", "3 HDMI 2.1", "2 × 10 W", "Dolby Vision IQ, AirPlay 2", "VRR limité à 60 Hz"],
- "Hisense E7S": ["60 Hz", "3 HDMI 2.1", "2 × 10 W", "Dolby Vision IQ, bon rapport qualité-prix", "VRR limité à 60 Hz"],
+ "Hisense A7S": ["60 Hz", "3 HDMI 2.1", "2 × 10 W, Atmos", "Dolby Vision IQ, Dolby Atmos", "VRR limité à 60 Hz"],
+ "Hisense E7S": ["60 Hz", "3 HDMI 2.1", "2 × 10 W, Atmos", "Dolby Vision IQ, du 43 au 85 pouces", "VRR limité à 60 Hz"],
  "Hisense E7S Pro": ["144 Hz", "2 HDMI en 4K 144 Hz + 2 en 60", "2 × 10 W, DTS:X", "144 Hz et VRR pour console", "Contraste de LED direct"],
  "Hisense U7SE": ["144 Hz", "2 HDMI en 4K 144 Hz + 2 en 60", "2 × 10 W + caisson", "Mini LED, 144 Hz, Dolby Vision IQ", "Seulement 2 ports en 144 Hz"],
  "Hisense U7S Pro": ["165 Hz", "4 HDMI 2.1", "Devialet + caisson 20 W", "Mini LED 165 Hz, 4 HDMI 2.1", "Halos possibles (Mini LED)"],
@@ -1753,6 +1761,60 @@ var CMPD = {
  "Samsung S92H": ["jusqu'à 165 Hz", "4 HDMI 4K 165 Hz, G-Sync", "Atmos", "OLED, 4 HDMI, 165 Hz", "Dolby Vision non mentionné"],
  "Samsung S95H": ["jusqu'à 165 Hz", "4 HDMI 2.1 (4K 165 Hz)", "Atmos, Eclipsa Audio", "QD-OLED très lumineux, 165 Hz", "Pas de Dolby Vision, prix élevé"]
 };
+var NC = '<span class="cmpnc">Non communiqué</span>';
+var CMPF = null; /* données des fiches (data/comparateur.json), chargées à l'ouverture du tableau */
+function loadCmpf() {
+  CMPF = undefined;
+  fetch("/data/comparateur.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (j) { CMPF = j; }, function () { CMPF = false; })
+    .then(function () { if (state.mode === "cmp" && state.cgo) renderCmp(); });
+}
+var IDEAL = {
+  "Hisense A7S": "Budget serré",
+  "Hisense E7S": "Meilleur rapport qualité-prix",
+  "Philips PUS8550": "Ambilight et cinéma"
+};
+function idealFor(m) { return IDEAL[m.c[0] + " " + m.c[1]] || CATINFO[catOf(m.c[3])].ideal; }
+function frDate(iso) { var p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso; }
+function cmpSynth(ms, f) {
+  function nm(m) { return m.c[0] + " " + m.c[1]; }
+  function names(a) { a = a.map(nm); return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1]; }
+  function best(fn) { var mx = -Infinity, r = []; ms.forEach(function (m) { var v = fn(m); if (v > mx) { mx = v; r = [m]; } else if (v === mx) r.push(m); }); return r; }
+  function hz(m) { var d = f(m); var x = d && d.hz && /(\d+)\s*Hz/.exec(d.hz); return x ? +x[1] : 0; }
+  function sc(m, k) { var s = SCORES[nm(m)]; return s ? s[k] : 0; }
+  function maxT(m) { var d = f(m); return d && d.tailles ? Math.max.apply(null, d.tailles) : 0; }
+  var diff = [], prof = [];
+  var sans = ms.filter(function (m) { return !f(m); });
+  if (sans.length) return '<div class="set cmps"><div class="set-name">En résumé</div><p class="note">Pas de synthèse automatique : la fiche technique de ' + esc(names(sans)) + " n'est pas encore publiée, la comparaison serait incomplète. Appuyez-vous sur les lignes du tableau.</p></div>";
+  var hzs = ms.map(hz);
+  if (Math.min.apply(null, hzs) !== Math.max.apply(null, hzs)) diff.push("Fluidité : " + names(best(hz)) + " monte" + (best(hz).length > 1 ? "nt" : "") + " à " + Math.max.apply(null, hzs) + " Hz natifs.");
+  else if (hzs[0]) diff.push("Fluidité : " + (ms.length > 2 ? "tous" : "les deux") + " ont une dalle de " + hzs[0] + " Hz" + (hzs[0] <= 60 ? ", donc pas de 4K à 120 Hz pour les consoles." : "."));
+  var dv = ms.filter(function (m) { var d = f(m); return d && d.dv === true; });
+  if (dv.length && dv.length < ms.length) diff.push("HDR : " + names(dv) + " gère" + (dv.length > 1 ? "nt" : "") + " le Dolby Vision, pas " + names(ms.filter(function (m) { return dv.indexOf(m) < 0; })) + ".");
+  var am = ms.filter(function (m) { var d = f(m); return d && d.ambi; });
+  if (am.length && am.length < ms.length) diff.push("Ambiance : " + names(am) + " ajoute" + (am.length > 1 ? "nt" : "") + " l'Ambilight (" + esc(f(am[0]).ambi) + "), un halo lumineux autour de l'écran.");
+  var ts = ms.map(maxT);
+  if (Math.min.apply(null, ts) !== Math.max.apply(null, ts) && Math.min.apply(null, ts) > 0) diff.push("Tailles : " + ms.map(function (m) { var t = f(m).tailles; return nm(m) + " " + (t.length > 2 ? "de " + t[0] + " à " + t[t.length - 1] : "en " + t.join(" et ")) + " pouces"; }).join(", ") + ".");
+  var oss = ms.map(function (m) { var d = f(m); return d && d.os; });
+  if (oss.every(Boolean) && oss.some(function (o) { return o !== oss[0]; })) diff.push("Système : " + ms.map(function (m, i) { return nm(m) + " sous " + oss[i]; }).join(", ") + ".");
+  /* profils */
+  var k120 = ms.filter(function (m) { var d = f(m); return d && d.k120 === true; });
+  var g = best(function (m) { return (k120.indexOf(m) >= 0 ? 1000 : 0) + hz(m) + sc(m, "jeu") / 100; });
+  prof.push("<b>Jeu vidéo :</b> " + (k120.length ? names(g) + (hz(g[0]) ? ", jusqu'à " + hz(g[0]) + " Hz." : ".") : "aucun n'affiche la 4K à 120 Hz. Pour une PS5 ou une Xbox Series X, mieux vaut un modèle à 120 Hz ou plus ; à défaut, " + names(g) + " (VRR et ALLM)."));
+  var fl = best(function (m) { var d = f(m); return (d && d.dv === true ? 100 : 0) + sc(m, "img"); });
+  prof.push("<b>Films et séries :</b> " + names(fl) + (fl.every(function (m) { var d = f(m); return d && d.dv === true; }) ? ", pour le Dolby Vision." : "."));
+  if (am.length && am.length < ms.length) prof.push("<b>Immersion :</b> " + names(am) + ", pour l'Ambilight.");
+  if (Math.min.apply(null, ts) !== Math.max.apply(null, ts) && Math.min.apply(null, ts) > 0) prof.push("<b>Grand écran :</b> " + names(best(maxT)) + ", jusqu'à " + Math.max.apply(null, ts) + " pouces.");
+  var so = best(function (m) { return sc(m, "son"); });
+  if (so.length < ms.length) prof.push("<b>Son :</b> " + names(so) + " (note son indicative).");
+  var ps = ms.map(function (m) { return m.p; });
+  var cheap = ms.filter(function (m) { return m.p === Math.min.apply(null, ps); });
+  prof.push("<b>Petit budget :</b> " + (cheap.length === ms.length ? (ms.length > 2 ? "les " + ms.length + " modèles sont" : "les deux sont") + " classés « " + esc(BUDGETS[cheap[0].p].h.toLowerCase()) + " » : départagez-les sur le prix du moment, qui change selon la taille et les promotions." : names(cheap) + ", classé" + (cheap.length > 1 ? "s" : "") + " dans la tranche la plus basse."));
+  var o = '<div class="set cmps"><div class="set-name">En résumé</div>';
+  if (diff.length) o += '<p class="note"><b>Ce qui les distingue</b></p><ul class="cmpl">' + diff.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+  o += '<p class="note"><b>Le meilleur choix selon votre profil</b></p><ul class="cmpl">' + prof.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+  return o + '<p class="note">Synthèse établie à partir des fiches techniques et de nos notes indicatives, sans mesure en laboratoire.</p></div>';
+}
 function renderCmp() {
   var h = "";
   var pool = poolModels();
@@ -1769,26 +1831,57 @@ function renderCmp() {
     if (sel.length >= 2) h += '<div class="cmpbar"><button class="btn" type="button" data-act="cgo">Comparer ' + sel.length + " modèles</button></div>";
   } else {
     var ms = pool.filter(function (m) { return sel.indexOf(m.k) >= 0; });
+    if (CMPF === null) { loadCmpf(); }
     h += '<button class="link" data-act="cback" type="button">‹ Retour</button><h2>Comparatif</h2>';
+    if (!CMPF) {
+      h += '<p class="note" role="status">' + (CMPF === false ? "Les caractéristiques détaillées n'ont pas pu être chargées. Réessayez dans un instant." : "Chargement des caractéristiques…") + "</p>";
+    }
+    var N = ms.length;
     h += '<table class="cmp"><thead><tr><th></th>';
     ms.forEach(function (m) { h += "<th>" + esc(m.c[0] + " " + m.c[1]) + "</th>"; });
     h += "</tr></thead><tbody>";
     function row(label, fn) { h += "<tr><th>" + label + "</th>"; ms.forEach(function (m) { h += "<td>" + fn(m) + "</td>"; }); h += "</tr>"; }
-    row("Technologie", function (m) { return esc(m.c[3]); });
-    row("Année", function (m) { return esc(m.c[2]); });
-    row("Budget", function (m) { return esc(BUDGETS[m.p].h); });
-    function cd(m, i) { var d = CMPD[m.c[0] + " " + m.c[1]]; return d ? esc(d[i]) : "—"; }
+    function grp(t) { h += '<tr class="cg"><th colspan="' + (N + 1) + '">' + t + "</th></tr>"; }
+    function cd(m, i) { var d = CMPD[m.c[0] + " " + m.c[1]]; return d ? esc(d[i]) : NC; }
+    function f(m) { return CMPF ? CMPF[m.c[0] + " " + m.c[1] + "|" + m.c[2]] || null : null; }
+    function tx(m, k, alt) { var d = f(m); return d && d[k] ? esc(d[k]) : (alt != null ? alt : NC); }
+    function yn(v, oui) { return v === true ? (oui || "Oui") : v === false ? "Non annoncé" : typeof v === "string" ? esc(v) : NC; }
+    row("Idéal pour", function (m) { return "<b>" + esc(idealFor(m)) + "</b>"; });
     row("Note", function (m) { var v = scoreOf(m.c); return v != null ? "<b>" + fr1(v) + "<span>/10</span></b>" : "—"; });
-    row("Fréquence", function (m) { return cd(m, 0); });
-    row("HDMI et jeu", function (m) { return cd(m, 1); });
-    row("Son", function (m) { return cd(m, 2); });
+    row("Année", function (m) { return esc(m.c[2]); });
+    grp("Qualité d'image");
+    row("Technologie", function (m) { return tx(m, "tech", esc(m.c[3])); });
+    row("Rétroéclairage et zones", function (m) { var d = f(m); return d && d.zones ? esc(d.zones) : NC; });
+    row("Luminosité HDR max", function (m) { var d = f(m); return d && d.lum ? esc(d.lum) + '<small class="cmpn">annoncée par le fabricant</small>' : NC; });
+    row("Contraste et noirs", function () { return NC; });
+    row("HDR10", function (m) { var d = f(m); return d ? yn(d.h10) : NC; });
+    row("HDR10+", function (m) { var d = f(m); return d ? yn(d.h10p) : NC; });
+    row("Dolby Vision", function (m) { var d = f(m); return d ? yn(d.dv, /Dolby Vision IQ/.test(d.hdr || "") ? "Oui (IQ)" : "Oui") : NC; });
+    row("Fréquence native", function (m) { return tx(m, "hz", cd(m, 0)); });
+    grp("Jeu vidéo et connectique");
+    row("Ports HDMI", function (m) { return tx(m, "hdmi", cd(m, 1)); });
+    row("4K à 120 Hz", function (m) { var d = f(m); return !d ? NC : d.k120 === "dalle" ? "Non (dalle 60 Hz)" : yn(d.k120); });
+    row("VRR", function (m) { var d = f(m); return d ? yn(d.vrr) : NC; });
+    row("ALLM", function (m) { var d = f(m); return d ? yn(d.allm) : NC; });
+    row("Input lag", function () { return NC; });
+    grp("Audio, système et rapport qualité-prix");
+    row("Son et formats audio", function (m) { return tx(m, "son", cd(m, 2)); });
+    row("Système connecté", function (m) { return tx(m, "os"); });
+    if (ms.some(function (m) { var d = f(m); return d && d.ambi; })) row("Ambilight", function (m) { var d = f(m); return d && d.ambi ? esc(d.ambi) : m.c[0] === "Philips" ? NC : "Non"; });
+    row("Consommation", function () { return NC; });
+    row("Tailles disponibles", function (m) { var d = f(m); return d && d.tailles ? esc(d.tailles.join(", ") + " pouces") : NC; });
+    row("Positionnement tarifaire", function (m) { return esc(BUDGETS[m.p].h) + '<small class="cmpn">tranche ' + esc(BUDGETS[m.p].l.toLowerCase()) + "</small>"; });
     row("Points forts", function (m) { return cd(m, 3); });
     row("Points faibles", function (m) { return cd(m, 4); });
+    row("Fiche technique", function (m) { var d = f(m); return d ? '<a class="cmpf" href="' + esc(d.f) + '">Voir la fiche</a>' : "—"; });
     row("", function (m) {
       var u = amzUrl(m.c, 55);
       return '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(m.c[0] + " " + m.c[1]) + '">Acheter</a>';
     });
     h += "</tbody></table>";
+    if (CMPF) h += cmpSynth(ms, f);
+    var dates = ms.map(function (m) { var d = f(m); return d && d.d; }).filter(Boolean).sort();
+    h += '<p class="note">Sources : fiches techniques Mon Bon Écran, établies à partir des fiches officielles des fabricants' + (dates.length ? " (dernière vérification le " + esc(frDate(dates[dates.length - 1])) + ")" : "") + ". Valeurs de la gamme : certaines (son, consommation, poids) varient selon la diagonale, voir la fiche taille par taille. « Non communiqué » : donnée absente de la fiche officielle ; « Non annoncé » : le fabricant ne mentionne pas la fonction. Aucune mesure n'est estimée. Tranche de prix indicative : vérifiez le prix du moment chez le marchand.</p>";
     h += '<p class="note">Note indicative sur 10 (image 50 %, jeu 30 %, son 20 %), pas des mesures. ' + AFF_NOTE + "</p>";
   }
   stage.innerHTML = h;
