@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-04",
+ "genere_le": "2026-12-05",
  "methode": "voir tools/catalogue/README.md ; barèmes et poids : data/methode-2026.json (à venir)",
  "etats": [
   "sourcee",
@@ -9409,6 +9409,123 @@
    }
   },
   {
+   "id": "samsung-m90h",
+   "marque": "Samsung",
+   "nom": "Samsung M90H",
+   "modele": "M90H",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/samsung-m90h/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "Mini LED",
+     "etat": "sourcee",
+     "brut": "Mini LED"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 100,
+     "etat": "sourcee",
+     "brut": "100 Hz natif · VRR jusqu'à 144 Hz · DLG 240 Hz"
+    },
+    "vrr_hz_max": {
+     "v": 144,
+     "etat": "sourcee",
+     "brut": "100 Hz natif · VRR jusqu'à 144 Hz · DLG 240 Hz"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI (4K 144 Hz sur HDMI 1, 2 et 3) · eARC · AMD FreeSync Premium · ALLM · 100 Hz natif · VRR jusqu'à 144 Hz · DLG 240 Hz"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI (4K 144 Hz sur HDMI 1, 2 et 3) · eARC · AMD FreeSync Premium · ALLM · 100 Hz natif · VRR jusqu'à 144 Hz · DLG 240 Hz"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI (4K 144 Hz sur HDMI 1, 2 et 3) · eARC · AMD FreeSync Premium · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI (4K 144 Hz sur HDMI 1, 2 et 3) · eARC · AMD FreeSync Premium · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI (4K 144 Hz sur HDMI 1, 2 et 3) · eARC · AMD FreeSync Premium · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "Mini LED HDR+ · HDR10+ · Auto HDR Remastering"
+    },
+    "hdr10_plus": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "Mini LED HDR+ · HDR10+ · Auto HDR Remastering"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W RMS · 2 canaux · OTS Lite · Q-Symphony"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet · sortie audio optique · AirPlay · Google Cast"
+    },
+    "systeme": {
+     "v": "Tizen",
+     "etat": "sourcee",
+     "brut": "Tizen"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      100
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      100
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "Mini LED",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Taille relevée": "100 pouces",
+    "Fréquence": "100 Hz natif · VRR jusqu'à 144 Hz · DLG 240 Hz",
+    "Plateforme": "Tizen",
+    "Processeur": "NQ4 AI Gen2",
+    "HDR": "Mini LED HDR+ · HDR10+ · Auto HDR Remastering",
+    "HDMI": "3 ports HDMI (4K 144 Hz sur HDMI 1, 2 et 3) · eARC · AMD FreeSync Premium · ALLM",
+    "USB": "2 × USB-A",
+    "Son": "20 W RMS · 2 canaux · OTS Lite · Q-Symphony",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet · sortie audio optique · AirPlay · Google Cast",
+    "Dimensions, poids, VESA": "Selon la taille : 100″"
+   }
+  },
+  {
    "id": "samsung-q7f",
    "marque": "Samsung",
    "nom": "Samsung Q7F",
@@ -15188,6 +15305,134 @@
    }
   },
   {
+   "id": "tcl-p79l",
+   "marque": "TCL",
+   "nom": "TCL P79L",
+   "modele": "P79L",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/tcl-p79l/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "QLED",
+     "etat": "sourcee",
+     "brut": "QLED"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif"
+    },
+    "vrr_hz_max": {
+     "v": null,
+     "etat": "non_communiquee"
+    },
+    "vrr": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDMI 2.1 · eARC · nombre de ports : — · 60 Hz natif"
+    },
+    "allm": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDMI 2.1 · eARC · nombre de ports : — · 60 Hz natif"
+    },
+    "hdmi_total": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "HDMI 2.1 · eARC · nombre de ports : —"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "HDMI 2.1 · eARC · nombre de ports : —"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "HDMI 2.1 · eARC · nombre de ports : —"
+    },
+    "dolby_vision": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "Dolby Vision, HDR10+, HLG"
+    },
+    "hdr10_plus": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "Dolby Vision, HDR10+, HLG"
+    },
+    "dolby_atmos": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "2 × 10 W, 2.0 (43 à 65″) · 2 × 15 W, 2.0 (75″) · 2 × 10 W + 20 W, 2.1 (85″) · Dolby Atmos · DTS Virtual:X"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.4"
+    },
+    "systeme": {
+     "v": "Google TV",
+     "etat": "sourcee",
+     "brut": "Google TV"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      43,
+      50,
+      55,
+      65,
+      75,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      43,
+      50,
+      55,
+      65,
+      75,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "QLED",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "43, 50, 55, 65, 75 et 85 pouces",
+    "Fréquence": "60 Hz natif",
+    "Plateforme": "Google TV",
+    "Processeur": "—",
+    "HDR": "Dolby Vision, HDR10+, HLG",
+    "HDMI": "HDMI 2.1 · eARC · nombre de ports : —",
+    "USB": "—",
+    "Son": "2 × 10 W, 2.0 (43 à 65″) · 2 × 15 W, 2.0 (75″) · 2 × 10 W + 20 W, 2.1 (85″) · Dolby Atmos · DTS Virtual:X",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.4",
+    "Luminosité": "400 nits (450 nits en 85″)",
+    "Couleurs": "93 % DCI-P3",
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″"
+   }
+  },
+  {
    "id": "tcl-p7l",
    "marque": "TCL",
    "nom": "TCL P7L",
@@ -15555,6 +15800,131 @@
     "Son": "Onkyo 2.1 · Onkyo 2.0 en 55″",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4 · Ethernet · AirPlay 2",
     "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″"
+   }
+  },
+  {
+   "id": "tcl-rm7l",
+   "marque": "TCL",
+   "nom": "TCL RM7L",
+   "modele": "RM7L",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/tcl-rm7l/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "RGB / Micro LED",
+     "etat": "sourcee",
+     "brut": "RGB Mini LED ; dalle HVA Pro"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 144,
+     "etat": "sourcee",
+     "brut": "144 Hz natif · VRR jusqu'à 288 Hz (accélérateur de jeu)"
+    },
+    "vrr_hz_max": {
+     "v": 288,
+     "etat": "sourcee",
+     "brut": "144 Hz natif · VRR jusqu'à 288 Hz (accélérateur de jeu)"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "4 entrées HDMI 2.1 · eARC · AMD FreeSync Premium Pro · 144 Hz natif · VRR jusqu'à 288 Hz (accélérateur de jeu)"
+    },
+    "allm": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "4 entrées HDMI 2.1 · eARC · AMD FreeSync Premium Pro · 144 Hz natif · VRR jusqu'à 288 Hz (accélérateur de jeu)"
+    },
+    "hdmi_total": {
+     "v": 4,
+     "etat": "sourcee",
+     "brut": "4 entrées HDMI 2.1 · eARC · AMD FreeSync Premium Pro"
+    },
+    "hdmi_2_1": {
+     "v": 4,
+     "etat": "sourcee",
+     "brut": "4 entrées HDMI 2.1 · eARC · AMD FreeSync Premium Pro"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "4 entrées HDMI 2.1 · eARC · AMD FreeSync Premium Pro"
+    },
+    "dolby_vision": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "Dolby Vision IQ, Dolby Vision, HDR10+, HDR10, HLG · IMAX Enhanced"
+    },
+    "hdr10_plus": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "Dolby Vision IQ, Dolby Vision, HDR10+, HDR10, HLG · IMAX Enhanced"
+    },
+    "dolby_atmos": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "Système Hi-Fi Onkyo · Dolby Atmos · DTS Virtual:X"
+    },
+    "wifi": {
+     "v": "6",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 6 · Bluetooth 5.4"
+    },
+    "systeme": {
+     "v": "Google TV",
+     "etat": "sourcee",
+     "brut": "Google TV"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      65,
+      75,
+      85,
+      98
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      65,
+      75,
+      85,
+      98
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "RGB Mini LED ; dalle HVA Pro",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "65, 75, 85 et 98 pouces",
+    "Fréquence": "144 Hz natif · VRR jusqu'à 288 Hz (accélérateur de jeu)",
+    "Plateforme": "Google TV",
+    "Processeur": "—",
+    "HDR": "Dolby Vision IQ, Dolby Vision, HDR10+, HDR10, HLG · IMAX Enhanced",
+    "HDMI": "4 entrées HDMI 2.1 · eARC · AMD FreeSync Premium Pro",
+    "USB": "—",
+    "Son": "Système Hi-Fi Onkyo · Dolby Atmos · DTS Virtual:X",
+    "Connectivité": "Wi-Fi 6 · Bluetooth 5.4",
+    "Luminosité": "Pic de 2 000 nits",
+    "Couleurs": "100 % BT.2020",
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 98″"
    }
   },
   {
