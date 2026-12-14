@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-05",
+ "genere_le": "2026-12-14",
  "methode": "voir tools/catalogue/README.md ; barèmes et poids : data/methode-2026.json (à venir)",
  "etats": [
   "sourcee",
@@ -4805,6 +4805,125 @@
    }
   },
   {
+   "id": "lg-qned7e-2026",
+   "marque": "LG",
+   "nom": "LG QNED7E",
+   "modele": "QNED7E",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/lg-qned7e-2026/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "Mini LED",
+     "etat": "sourcee",
+     "brut": "QNED Mini LED"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3"
+    },
+    "systeme": {
+     "v": "webOS",
+     "etat": "sourcee",
+     "brut": "webOS 26"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      75,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      75,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "QNED Mini LED",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "75 et 85 pouces",
+    "Fréquence": "60 Hz natif · VRR jusqu'à 60 Hz",
+    "Plateforme": "webOS 26",
+    "Processeur": "Alpha 7 AI 4K Gen9",
+    "HDR": "HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC · ALLM",
+    "USB": "1 × USB 2.0",
+    "Son": "20 W · 2.0 canaux",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
+    "Dimensions, poids, VESA": "Selon la taille : 75″ · 85″"
+   }
+  },
+  {
    "id": "lg-qned80-2026",
    "marque": "LG",
    "nom": "LG QNED80",
@@ -5651,6 +5770,126 @@
     "Son": "20 W",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
     "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″"
+   }
+  },
+  {
+   "id": "lg-qned8e-2026",
+   "marque": "LG",
+   "nom": "LG QNED8E",
+   "modele": "QNED8E",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/lg-qned8e-2026/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "Mini LED",
+     "etat": "sourcee",
+     "brut": "QNED Mini LED (gamme QNED evo)"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet · sortie audio optique"
+    },
+    "systeme": {
+     "v": "webOS",
+     "etat": "sourcee",
+     "brut": "webOS 26"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      75,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      75,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "QNED Mini LED (gamme QNED evo)",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "75 et 85 pouces",
+    "Fréquence": "60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120",
+    "Plateforme": "webOS 26",
+    "Processeur": "Alpha 7 AI 4K Gen9",
+    "HDR": "HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC · ALLM",
+    "USB": "1 × USB 2.0",
+    "Son": "20 W · 2.0 canaux",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet · sortie audio optique",
+    "Couleurs": "Dynamic QNED Color Pro (volume de couleur 100 % certifié)",
+    "Dimensions, poids, VESA": "Selon la taille : 75″ · 85″"
    }
   },
   {
