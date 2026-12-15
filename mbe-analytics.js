@@ -410,3 +410,19 @@
   /* petite API utile aux tests et aux futurs développements */
   window.mbeConsent = { open: function () { showBanner(true); }, get: readChoice };
 })();
+
+/* Les pages de modèle utilisent la même sélection commerciale que le guide d’achat. */
+(function () {
+  if (!/^\/(fiches|reglages)\/[^/]+\//.test(location.pathname)) return;
+  var style = document.createElement("style");
+  style.textContent = 'html:not(.mbe-tv-buy-eligible) [data-seo="aff"],' +
+    'html:not(.mbe-tv-buy-eligible) [data-seo="achat"],' +
+    'html:not(.mbe-tv-buy-eligible) .achat-bar,' +
+    'html:not(.mbe-tv-buy-eligible) a[rel~="sponsored"] {display:none!important}' +
+    'html:not(.mbe-tv-buy-eligible) body.bar-on main {padding-bottom:revert}';
+  document.head.appendChild(style);
+
+  var script = document.createElement("script");
+  script.src = "/data/selection-achat.js";
+  document.head.appendChild(script);
+})();

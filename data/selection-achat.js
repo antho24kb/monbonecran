@@ -1,0 +1,56 @@
+/* Sélection d’achat. Pour ajouter une gamme, remplacer une ligne et conserver 30 entrées.
+   Chaque ligne contient la fiche, le modèle, la tranche indicative, les diagonales
+   proposées à l’achat, la compatibilité console vérifiée et les URL de réglages. */
+(function () {
+  "use strict";
+  var entries = [
+    ["tcl-p7l", ["TCL", "P7L", "2026", "QLED", "Un QLED abordable pour les chaînes et le streaming."], 0, [55, 65], false, ["/reglages/tcl-p7l/"]],
+    ["philips-pqs8501", ["Philips", "PQS8501", "2026", "QLED", "Une TV QLED avec Ambilight."], 0, [55, 65], false],
+    ["tcl-p79l", ["TCL", "P79L", "2026", "QLED", "Un QLED abordable, aussi proposé en 65 pouces."], 0, [55, 65], false],
+    ["lg-qned70", ["LG", "QNED70", "2026", "Mini LED", "Une première option Mini LED chez LG."], 1, [55, 65], false, ["/reglages/lg-qned70/"]],
+    ["philips-pqs8601", ["Philips", "PQS8601", "2026", "QLED", "Ambilight et écran QLED."], 1, [55, 65], false],
+    ["tcl-p8l", ["TCL", "P8L", "2026", "Mini LED", "Un modèle polyvalent pour les jeux et le streaming."], 1, [55, 65], true, ["/reglages/tcl-p8l/"]],
+    ["tcl-c6l", ["TCL", "C6L", "2026", "Mini LED", "Mini LED et Google TV."], 1, [55, 65], false],
+    ["samsung-qn70h", ["Samsung", "QN70H", "2026", "Mini LED", "Une entrée dans la gamme Neo QLED."], 1, [55, 65], false, ["/reglages/samsung-qn70h/"]],
+    ["lg-qned82-2026", ["LG", "QNED82", "2026", "Mini LED", "Une option Mini LED avec VRR."], 1, [55, 65], true, ["/reglages/lg-qned82-2026/"]],
+    ["philips-the-one-pqs9001", ["Philips", "The One PQS9001", "2026", "QLED", "Ambilight avec une entrée 4K à 120 Hz."], 1, [55, 65], true, ["/reglages/philips-the-one-pqs9001/"]],
+    ["tcl-c7l", ["TCL", "C7L", "2026", "Mini LED", "Un Mini LED polyvalent pour le salon."], 2, [55, 65], true, ["/reglages/tcl-c7l/"]],
+    ["lg-qned86-2026", ["LG", "QNED86", "2026", "Mini LED", "Un Mini LED avec Dolby Vision."], 2, [55, 65], true, ["/reglages/lg-qned86-2026/"]],
+    ["samsung-qn80h", ["Samsung", "QN80H", "2026", "Mini LED", "Une option Neo QLED pour un salon lumineux."], 2, [55, 65], false, ["/reglages/samsung-qn80h/"]],
+    ["samsung-the-frame", ["Samsung", "The Frame", "2026", "QLED", "Un écran mat avec mode Art."], 2, [55, 65], true, ["/reglages/samsung-the-frame/"]],
+    ["lg-qned93-gamme-qned90", ["LG", "QNED93", "2026", "Mini LED", "Une option QNED pour le sport et les films HDR."], 2, [55, 65], true, ["/reglages/lg-qned93-gamme-qned90/"]],
+    ["tcl-c8l", ["TCL", "C8L", "2026", "Mini LED", "Un Mini LED à privilégier pour un salon lumineux."], 2, [55, 65], true, ["/reglages/tcl-c8l/"]],
+    ["lg-oled-b6", ["LG", "OLED B6", "2026", "OLED", "L’entrée de gamme OLED de LG."], 2, [55, 65], true, ["/reglages/lg-oled-b6/"]],
+    ["samsung-s85h", ["Samsung", "S85H", "2026", "OLED", "Une option OLED pour les films et les jeux."], 2, [55, 65], true, ["/reglages/samsung-s85h/"]],
+    ["philips-oled761", ["Philips", "OLED761", "2026", "OLED", "Une option OLED avec Ambilight."], 2, [55, 65], false, ["/reglages/philips-oled761/"]],
+    ["lg-oled-evo-c6", ["LG", "OLED evo C6", "2026", "OLED", "Un OLED polyvalent pour le cinéma et la console."], 3, [55, 65], true, ["/reglages/lg-oled-evo-c6/"]],
+    ["samsung-s92h", ["Samsung", "S92H", "2026", "OLED", "Un OLED polyvalent avec HDR10+."], 3, [55, 65], true, ["/reglages/samsung-s92h/"]],
+    ["philips-oled811", ["Philips", "OLED811", "2026", "OLED", "Un OLED avec Ambilight et Google TV."], 3, [55, 65], true, ["/reglages/philips-oled811/"]],
+    ["sony-bravia-6", ["Sony", "Bravia 6", "2026", "OLED", "Un OLED Sony avec Google TV."], 3, [55, 65], true, ["/reglages/sony-bravia-6/"]],
+    ["samsung-the-frame-pro", ["Samsung", "The Frame Pro", "2026", "Mini LED", "Un Mini LED mat avec mode Art."], 3, [55, 65], true, ["/reglages/samsung-the-frame-pro/"]],
+    ["tcl-rm7l", ["TCL", "RM7L", "2026", "Mini LED", "Rétroéclairage RGB Mini LED."], 3, [65], false],
+    ["sony-bravia-7-ii", ["Sony", "Bravia 7 II", "2026", "True RGB Mini LED", "Un choix Sony pour le sport et les films en journée."], 3, [55, 65], true, ["/reglages/sony-bravia-7-ii/"]],
+    ["lg-oled-evo-g6", ["LG", "OLED evo G6", "2026", "OLED", "Un OLED haut de gamme pour le cinéma."], 4, [55, 65], true, ["/reglages/lg-oled-evo-g6/"]],
+    ["samsung-s95h", ["Samsung", "S95H", "2026", "OLED", "Un OLED haut de gamme avec écran antireflet."], 4, [55, 65], true, ["/reglages/samsung-s95h/"]],
+    ["philips-oled911", ["Philips", "OLED911", "2026", "OLED", "Un OLED avec Ambilight et son Bowers & Wilkins."], 4, [55, 65], true, ["/reglages/philips-oled911/"]],
+    ["sony-bravia-9-ii", ["Sony", "Bravia 9 II", "2026", "True RGB Mini LED", "Le haut de gamme True RGB de Sony."], 4, [65], true, ["/reglages/sony-bravia-9-ii/"]]
+  ];
+  var models = entries.map(function (entry) {
+    var c = entry[1];
+    return {slug: entry[0], c: c, p: entry[2], sizes: entry[3], gaming: entry[4],
+      settings: entry[5] || [], k: c[0] + "|" + c[1]};
+  });
+  window.MBE_SELECTION = models;
+
+  var path = location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
+  var page = /^\/(fiches|reglages)\/([^/]+)(?:\/(\d+))?$/.exec(path);
+  if (!page) return;
+
+  var eligible = models.some(function (model) {
+    if (page[1] === "reglages") {
+      return model.slug === page[2] || model.settings.indexOf(path + "/") >= 0;
+    }
+    return model.slug === page[2] && (!page[3] || model.sizes.indexOf(Number(page[3])) >= 0);
+  });
+  document.documentElement.classList.toggle("mbe-tv-buy-eligible", eligible);
+})();
