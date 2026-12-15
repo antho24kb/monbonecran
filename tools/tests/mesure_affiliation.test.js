@@ -23,7 +23,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
   // 1. consentement refusé : aucun événement
   { const { ctx, page } = await newPage(browser, 'denied');
     await page.goto(BASE + '/fiches/lg-oled-evo-c6/'); await page.waitForTimeout(300);
-    await clickAff(page, 'a.buy');
+    await clickAff(page, '#prix a.fa-buy');
     const dl = await page.evaluate(() => window.dataLayer ? window.dataLayer.length : 0);
     check('Refus : rien envoyé, GA4 non chargé', dl === 0, 'dataLayer=' + dl);
     await ctx.close(); }
@@ -41,7 +41,18 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check('Accueil bande partenaires', ev && ev[1].shop === 'electrodepot' && ev[1].item_type === 'rayon' && ev[1].placement === 'bande_partenaires' && ev[1].page_type === 'accueil' && ev[1].position === 2, JSON.stringify(ev && ev[1]));
     await ctx.close(); }
   // 3. fiche + page par taille + réglages
-  for (const [path, type, size] of [['/fiches/lg-oled-evo-c6/', 'fiche', ''], ['/fiches/lg-oled-evo-c6/55/', 'fiche_taille', '55'], ['/reglages/lg-oled-evo-c6/', 'reglages', ''], ['/reglages/samsung-s95h/', 'reglages', '']]) {
+  // 3 a. fiche réorganisée d'une TV de l'accueil (15/12/2026) : bloc « Voir le prix » avec l'offre vérifiée
+  { const { ctx, page } = await newPage(browser, 'granted');
+    await page.goto(BASE + '/fiches/lg-oled-evo-c6/'); await page.waitForTimeout(300);
+    const n = await page.locator('#prix a[rel~=sponsored]').count();
+    await clickAff(page, '#prix a.fa-buy');
+    const all = await events(page, 'affiliate_click'); const ev = all.pop();
+    check('Fiche accueil : Joybuy 55 pouces = prix_fiche, position 1', n === 1 && all.length === 0 && ev && ev[1].shop === 'joybuy' && ev[1].page_type === 'fiche' && ev[1].placement === 'prix_fiche' && ev[1].position === 1 && ev[1].item_slug === 'lg-oled-evo-c6', JSON.stringify(ev && ev[1]));
+    const gen = await page.locator('a[href*="amazon.fr/s?"]').count();
+    check('Fiche accueil : aucun lien de recherche générique', gen === 0, 'liens=' + gen);
+    check('Fiche accueil sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
+    await ctx.close(); }
+  for (const [path, type, size] of [['/fiches/lg-oled-evo-c6/55/', 'fiche_taille', '55'], ['/reglages/lg-oled-evo-c6/', 'reglages', ''], ['/reglages/samsung-s95h/', 'reglages', '']]) {
     const { ctx, page } = await newPage(browser, 'granted');
     await page.goto(BASE + path); await page.waitForTimeout(300);
     await clickAff(page, '[data-seo=aff] a.buy');

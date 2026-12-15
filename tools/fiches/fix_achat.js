@@ -61,6 +61,7 @@ const CSS = "<style>.achat .buy,[data-seo=aff] .buy{display:flex;align-items:cen
   ".achat-bar button{flex:none;width:36px;height:44px;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}body.bar-on main{padding-bottom:110px}}</style>";
 
 function fiche(rel, s) {
+  if (s.indexOf("<!-- fiche-accueil:debut -->") >= 0) return null; // fiche réorganisée par fix_fiche_accueil.js
   const aff = s.match(/<section class="card" data-seo="aff">[\s\S]*?<\/section>/);
   if (!aff) return null;
   const href = aff[0].match(/href="(https:\/\/www\.amazon\.fr\/[^"]+)"/)[1];
