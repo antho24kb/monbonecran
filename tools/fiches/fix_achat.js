@@ -38,9 +38,13 @@ function others(name, size) {
   if (jy && (!size || jy.size === size)) l.push({ shop: "joybuy", nom: "Joybuy", size: jy.size, url: ctx.joyLink(jy.url) });
   return l.slice(0, 3);
 }
-function buttons(name, size, bloc, amazonHref) {
-  const lbl = size ? name + " " + size + " pouces" : name;
-  let h = '<a class="buy" href="' + amazonHref + '" ' + REL + ' data-shop="amazon" data-l="' + esc(lbl) + '" data-bloc="' + bloc + '" data-pos="1">Voir le prix sur Amazon</a>';
+function buttons(name, size, bloc, amazonHref, amazonSize = 0) {
+  const labelSize = amazonSize || size;
+  const lbl = labelSize ? name + " " + labelSize + " pouces" : name;
+  const sizeAttribute = amazonSize ? ' data-size="' + amazonSize + '"' : "";
+  const sizeText = amazonSize ? " · " + amazonSize + " pouces" : "";
+  let h = '<a class="buy" href="' + amazonHref + '" ' + REL + ' data-shop="amazon" data-l="' + esc(lbl) + '"' +
+    sizeAttribute + ' data-bloc="' + bloc + '" data-pos="1">Voir le prix sur Amazon' + sizeText + "</a>";
   const o = others(name, size);
   o.forEach((m, i) => {
     h += '<a class="achat-m" href="' + H(m.url) + '" ' + REL + ' data-shop="' + m.shop + '" data-l="' + esc(name + " " + m.size + " pouces") +
@@ -68,9 +72,13 @@ function fiche(rel, s) {
   const lbl = aff[0].match(/data-l="([^"]+)"/)[1].replace(/&amp;/g, "&");
   const m = rel.match(/^fiches\/[^/]+\/(\d+)\/index\.html$/), size = m ? +m[1] : 0;
   const name = size ? lbl.replace(new RegExp("\\s+" + size + " pouces$"), "") : lbl;
-  const top = buttons(name, size, "achat_haut", href);
-  const bar = '<div class="achat-bar" role="complementary" aria-label="Acheter"><span class="t"><b>' + esc(size ? name + " " + size + "″" : name) + "</b>Lien affilié · sans surcoût</span>" +
-    '<a class="buy" href="' + href + '" ' + REL + ' data-shop="amazon" data-l="' + esc(size ? name + " " + size + " pouces" : name) + '" data-bloc="barre_mobile" data-pos="1">Voir le prix</a>' +
+  const amazonSize = size ? 0 : Number(aff[0].match(/data-size="(\d+)"/)?.[1] || 0);
+  const displaySize = amazonSize || size;
+  const sizeAttribute = amazonSize ? ' data-size="' + amazonSize + '"' : "";
+  const top = buttons(name, size, "achat_haut", href, amazonSize);
+  const bar = '<div class="achat-bar" role="complementary" aria-label="Acheter"><span class="t"><b>' + esc(displaySize ? name + " " + displaySize + "″" : name) + "</b>Lien affilié · sans surcoût</span>" +
+    '<a class="buy" href="' + href + '" ' + REL + ' data-shop="amazon" data-l="' + esc(displaySize ? name + " " + displaySize + " pouces" : name) + '"' +
+    sizeAttribute + ' data-bloc="barre_mobile" data-pos="1">Voir le prix</a>' +
     '<button type="button" aria-label="Fermer la barre d\'achat">×</button></div>';
   const block = B + CSS + '<section class="card achat" data-seo="achat"><h2>Où acheter le ' + esc(size ? name + " " + size + " pouces" : name) + "&nbsp;?</h2>" +
     '<p class="sub">Comparez le prix du moment chez un marchand.</p>' + top.h + top.mention + "</section>" + bar + '<script src="/mbe-achat.js" defer></script>' + E;
