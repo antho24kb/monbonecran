@@ -8780,9 +8780,9 @@
    },
    "fonctionnalites": {
     "famille": {
-     "v": "LED",
+     "v": "QLED",
      "etat": "sourcee",
-     "brut": "LED"
+     "brut": "QLED"
     },
     "resolution": {
      "v": "4K",
@@ -8877,7 +8877,7 @@
     "reglages_documentes": false
    },
    "caracteristiques_brutes": {
-    "Technologie": "LED",
+    "Technologie": "QLED",
     "Résolution": "4K UHD · 3 840 × 2 160",
     "Tailles relevées": "43, 50, 55, 65 et 75 pouces",
     "Fréquence": "60 Hz natif",

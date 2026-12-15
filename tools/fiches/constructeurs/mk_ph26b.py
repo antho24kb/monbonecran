@@ -44,7 +44,7 @@ build(SRC, dict(slug='philips-the-one-pqs9001', name='The One PQS9001', brand='P
           ('Connectivité', 'Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.4 · AirPlay'), ('Ambilight', '3 côtés')],
     sizes={t: S(v) for t, v in RAW['PQS9001'].items()}))
 
-for name, tech, cpu in [('PQS8501', 'QLED', 'Pixel Precise Ultra HD'), ('PQS8601', 'LED', 'P5 Perfect Picture Engine'),
+for name, tech, cpu in [('PQS8501', 'QLED', 'Pixel Precise Ultra HD'), ('PQS8601', 'QLED', 'P5 Perfect Picture Engine'),
                         ('PQS8701', 'LED', 'P5 Perfect Picture Engine')]:
     build(SRC, dict(slug='philips-' + name.lower(), name=name, brand='Philips', tech=tech, techfull=tech, hz='60 Hz natif',
         rows=[('Fréquence', '60 Hz natif'), ('Plateforme', 'Titan OS'), ('Processeur', cpu), ('HDR', 'HDR10, HDR10+, HLG'),

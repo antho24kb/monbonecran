@@ -51,8 +51,6 @@ async function readApp(page) {
       state = freshState("rank"); state.rb = k; renderCore();
       return {
         l: b.l, h: b.h,
-        tech: ((stage.querySelector(".set-name") || {}).textContent || "").replace(/^Technologie conseillée : /, ""),
-        text: (stage.querySelector(".set .note") || {}).textContent || "",
         picks: Array.from(stage.querySelectorAll(".pick")).map(el => ({
           name: el.querySelector("b").textContent, score: (el.querySelector(".sc") || {}).textContent || "",
           line: el.querySelector("small").textContent
@@ -85,7 +83,7 @@ const fr = s => s.replace(/ /g, " ");
 const lk = (d, n) => d.fiches[n] ? `<a href="${d.fiches[n]}">${esc(n)}</a>` : esc(n);
 function seoBuy(d) {
   return `<h1>Quelle TV choisir en 2026 ? La réponse en quatre questions</h1>
-<p>Mon Bon Écran vous guide pas à pas : votre budget, la taille de l'écran, votre usage (jeu vidéo ou non) puis la technologie. À la fin, vous obtenez un top 3 de modèles de notre sélection, avec une note indicative sur 10 et un lien pour acheter.</p>
+<p>Mon Bon Écran vous guide pas à pas : votre budget, la taille de l'écran, votre usage (jeu vidéo ou non) puis la technologie. À la fin, vous obtenez jusqu’à trois modèles parmi nos 30 gammes de 2026, en 55 ou 65 pouces.</p>
 <h3>1. Votre budget</h3>
 <ul>${d.budgets.map(b => `<li><b>${esc(b.l)}</b> : ${esc(b.h.toLowerCase())}</li>`).join("")}</ul>
 <h3>2. La taille de l'écran</h3>
@@ -94,16 +92,15 @@ function seoBuy(d) {
 <h3>3. Vos usages</h3>
 <p>Si vous jouez sur console, regardez la fréquence de l'écran (120 Hz ou plus) et la présence de ports HDMI 2.1 : ils permettent la 4K à 120 images par seconde et le VRR (fréquence variable). Pour la télévision et le streaming, une entrée de gamme bien choisie suffit souvent.</p>
 <h3>4. La technologie</h3>
-<p>LED pour les petits budgets, QLED pour des couleurs plus vives, Mini LED pour un salon très lumineux et les films en HDR, OLED pour des noirs parfaits le soir. Le détail est dans notre <a href="/guide-des-technologies/">guide des technologies</a>.</p>
+<p>QLED pour les budgets serrés, Mini LED pour un salon lumineux et OLED pour les films le soir. Le détail est dans notre <a href="/guide-des-technologies/">guide des technologies</a>.</p>
 <h3>Comment nous notons les modèles</h3>
 <p>La note sur 10 est indicative : image 50 %, jeu vidéo 30 %, son 20 %. Elle est calculée d'après la fiche technique (type de dalle, formats HDR, fréquence, HDMI 2.1, audio), pas d'après des mesures en laboratoire.</p>
 <p>Pour aller plus vite, consultez nos <a href="/classements-par-budget/">classements par budget</a> ou le <a href="/comparateur/">comparateur</a>.</p>`;
 }
 function seoRank(d) {
   return `<h1>Meilleure TV qualité-prix : notre top 3 pour chaque budget</h1>
-<p>Notre top 3 pour chacune des cinq tranches de prix, avec la technologie conseillée, la note indicative sur 10 et les atouts de chaque modèle. Les prix varient selon la taille et les promotions : vérifiez toujours chez le marchand.</p>
+<p>Notre top 3 pour chacune des cinq tranches de prix, avec les atouts de chaque modèle et une note indicative lorsqu’elle est disponible. Les prix varient selon la taille et les promotions : vérifiez toujours chez le marchand.</p>
 ${d.ranks.map(r => `<h3>${esc(r.l)} (${esc(r.h.toLowerCase())})</h3>
-<p>Technologie conseillée : <b>${esc(r.tech)}</b>. ${esc(r.text)}</p>
 <ol>${r.picks.map(p => `<li><b>${lk(d, p.name)}</b>${p.score ? " (note " + esc(fr(p.score)) + ")" : ""} : ${esc(p.line)}</li>`).join("")}</ol>`).join("\n")}
 <h3>Comment lire les notes</h3>
 <p>Note indicative sur 10 : image 50 %, jeu vidéo 30 %, son 20 %, calculée d'après la fiche technique (type de dalle, formats HDR, fréquence, HDMI 2.1, audio). Ce ne sont pas des mesures en laboratoire.</p>
@@ -226,13 +223,18 @@ function sitemap() {
 
 /* ---------- exécution ---------- */
 (async () => {
-  const br = await chromium.launch();
+  const br = await chromium.launch({ executablePath: process.env.MBE_CHROMIUM });
   const page = await br.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
+  await page.route(/^https?:/, route => route.abort());
   await page.goto("file://" + path.join(root, "index.html"));
   await page.waitForFunction(() => typeof renderCore === "function" && typeof freshState === "function");
   const d = await readApp(page);
+  if (d.pool.length !== 30 || new Set(d.pool.map(m => m.k)).size !== 30) {
+    await br.close();
+    throw new Error("La sélection d’achat doit contenir 30 gammes distinctes.");
+  }
   for (const pg of APP_PAGES) {
     const pre = await prerender(page, pg.mode);
     const html = buildPage(pg, d, pre, SEO[pg.mode](d), ldFor(pg, d));
