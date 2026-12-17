@@ -25,7 +25,7 @@
     ["philips-oled761", ["Philips", "OLED761", "2026", "OLED", "Une option OLED avec Ambilight."], 2, [55, 65], false, ["/reglages/philips-oled761/"]],
     ["lg-oled-evo-c6", ["LG", "OLED evo C6", "2026", "OLED", "Un OLED polyvalent pour le cinéma et la console."], 3, [55, 65], true, ["/reglages/lg-oled-evo-c6/"]],
     ["samsung-s92h", ["Samsung", "S92H", "2026", "OLED", "Un OLED polyvalent avec HDR10+."], 3, [55, 65], true, ["/reglages/samsung-s92h/"]],
-    ["philips-oled811", ["Philips", "OLED811", "2026", "OLED", "Un OLED avec Ambilight et Google TV."], 3, [55, 65], true, ["/reglages/philips-oled811/"]],
+    ["philips-oled811", ["Philips", "OLED811", "2026", "OLED", "Un OLED avec Ambilight et Titan OS."], 3, [55, 65], true, ["/reglages/philips-oled811/"]],
     ["sony-bravia-6", ["Sony", "Bravia 6", "2026", "OLED", "Un OLED Sony avec Google TV."], 3, [55, 65], true, ["/reglages/sony-bravia-6/"]],
     ["samsung-the-frame-pro", ["Samsung", "The Frame Pro", "2026", "Mini LED", "Un Mini LED mat avec mode Art."], 3, [55, 65], true, ["/reglages/samsung-the-frame-pro/"]],
     ["tcl-rm7l", ["TCL", "RM7L", "2026", "Mini LED", "Rétroéclairage RGB Mini LED."], 3, [65], false],
