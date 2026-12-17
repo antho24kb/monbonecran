@@ -46,7 +46,7 @@ const TV = {
   },
   "philips-oled811": {
     nom: "Philips OLED811",
-    ess: ["OLED", "48, 55, 65 et 77 pouces", "120 Hz (VRR jusqu'à 165 Hz)", "Dolby Vision 2 Max, HDR10, HDR10+, HLG",
+    ess: ["OLED", "42, 48, 55, 65 et 77 pouces", "120 Hz (VRR jusqu'à 165 Hz)", "Dolby Vision 2 Max, HDR10, HDR10+, HLG",
       "4 × HDMI 2.1 (jusqu'à 4K 165 Hz)", "Titan OS"],
     reglages: true, offres: []
   },

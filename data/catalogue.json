@@ -8126,6 +8126,7 @@
    "info_hors_note": {
     "tailles": {
      "v": [
+      42,
       48,
       55,
       65,
@@ -8133,6 +8134,7 @@
      ],
      "etat": "sourcee",
      "pages_taille": [
+      42,
       48,
       55,
       65,
@@ -8145,14 +8147,14 @@
    "caracteristiques_brutes": {
     "Technologie": "OLED",
     "Résolution": "4K UHD · 3 840 × 2 160",
-    "Tailles relevées": "48, 55, 65 et 77 pouces",
+    "Tailles relevées": "42, 48, 55, 65 et 77 pouces",
     "Fréquence": "120 Hz natif · VRR jusqu'à 165 Hz",
     "Plateforme": "Titan OS",
     "Processeur": "P5 AI Perfect Picture Engine",
     "HDR": "HDR10, HDR10+ compatible, HLG, Dolby Vision 2 Max",
     "HDMI": "4 entrées HDMI 2.1 (48 Gbps, jusqu'à 4K 165 Hz) · VRR sur toutes les entrées · eARC sur HDMI 3",
     "USB": "2 × USB",
-    "Son": "70 W RMS",
+    "Son": "70 W RMS (50 W en 42 pouces)",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.4",
     "Ambilight": "3 côtés",
     "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″"
@@ -15147,13 +15149,17 @@
      "v": [
       55,
       65,
-      75
+      75,
+      85,
+      98
      ],
      "etat": "sourcee",
      "pages_taille": [
       55,
       65,
-      75
+      75,
+      85,
+      98
      ],
      "hors_note": true
     },
@@ -15162,7 +15168,7 @@
    "caracteristiques_brutes": {
     "Technologie": "Mini LED",
     "Résolution": "4K UHD · 3 840 × 2 160",
-    "Tailles relevées": "55, 65 et 75 pouces",
+    "Tailles relevées": "55, 65, 75, 85 et 98 pouces",
     "Fréquence": "144 Hz (VRR 48 à 288 Hz)",
     "Plateforme": "Google TV",
     "Processeur": "AiPQ Pro",
