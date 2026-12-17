@@ -16,7 +16,7 @@ WIFI='Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.4'
 WIFI7='Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2'
 H21='4 entrées HDMI 2.1 (48 Gbps, jusqu\'à 4K 165 Hz) · VRR sur toutes les entrées · eARC sur HDMI 3'
 model(name='OLED811',slug='philips-oled811',tech='OLED',techfull='OLED',sizeslabel='Tailles relevées',hz='120 Hz natif · VRR jusqu\'à 165 Hz',cpu='P5 AI Perfect Picture Engine',
- hdr='HDR10, HDR10+ compatible, HLG, Dolby Vision 2 Max',hdmi=H21,usb='2 × USB',snd='70 W RMS',conn=WIFI,osn='Titan OS',extra=[('Ambilight','3 côtés')],
+ hdr='HDR10, HDR10+ compatible, HLG, Dolby Vision 2 Max',hdmi=H21.replace("(48 Gbps, jusqu'à 4K 165 Hz)", "(jusqu'à 4K 165 Hz, 48 Gbit/s sur HDMI 1 et 2)"),usb='2 × USB',snd='70 W RMS',conn=WIFI,osn='Titan OS',extra=[('Ambilight','3 côtés')],
  sizes={'48':S('1069x612x51','1069x685x239','13.55','16.27','300 × 300',snd='70 W RMS (4 × 10 W + 30 W)'),
  '55':S('1225x701x40','1225x774x239','14.9','17.59','300 × 300',snd='70 W RMS (4 × 10 W + 2 × 15 W)'),
  '65':S('1444x824x40','1444x896x287','20.09','23.32','300 × 300',snd='70 W RMS (4 × 10 W + 2 × 15 W)'),
