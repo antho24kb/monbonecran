@@ -51,7 +51,7 @@ function buttons(name, size, bloc, amazonHref, amazonSize = 0) {
       '" data-bloc="' + bloc + '" data-pos="' + (i + 2) + '"><span>Voir chez ' + m.nom + "</span>" + (size ? "" : "<small>en " + m.size + " pouces</small>") + "</a>";
   });
   const shops = ["Partenaire Amazon"].concat([...new Set(o.map(m => m.nom))]);
-  const mention = '<p class="aff">Liens d\'affiliation (' + shops.join(", ") + ") : nous touchons une commission sur les achats, sans surcoût pour vous. Prix et disponibilité à vérifier chez le marchand.</p>";
+  const mention = '<p class="aff">Liens d\'affiliation (' + shops.join(", ") + ") : nous touchons une commission sur les achats, sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Prix et disponibilité à vérifier chez le marchand.</p>";
   return { h, mention };
 }
 // styles : reprennent les variables de chaque gabarit (fiches : or, réglages : orange)

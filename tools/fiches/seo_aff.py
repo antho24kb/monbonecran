@@ -11,7 +11,7 @@ def buy_block(name,title_q,compact=False):
     return ('<section class="card" data-seo="aff"><h2>Voir le prix du %s</h2>'
       '<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d\'acheter.</p>'
       '<a class="buy" href="%s" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="%s">Voir le prix sur Amazon</a>'
-      '<p class="aff">Lien d\'affiliation (Partenaire Amazon) : nous sommes rémunérés sans surcoût pour vous.</p></section>')%(esc(name),a,esc(name))
+      '<p class="aff">Lien d\'affiliation (Partenaire Amazon) : nous sommes rémunérés sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.</p></section>')%(esc(name),a,esc(name))
 def addcss(s):
     return s if '.buy{' in s else s.replace('</style></head>',CSS+'</style></head>',1)
 def setmeta(p,title,desc):
