@@ -77,5 +77,4 @@ for f in sorted(glob.glob(R+'/fiches/*/*/index.html')):
     open(f,'w',encoding='utf-8').write(s); n+=1
     report.append((rel,title,desc,lead))
 print(n)
-json.dump(report,open('/tmp/claude-0/-home-claude/e64fed84-31fd-5808-b285-0863b1d583f9/scratchpad/size_report.json','w'),ensure_ascii=False,indent=0)
 for r in report[:3]+report[150:152]+report[-2:]: print('\n',r[0],'\nT:',r[1],'(%d)'%len(r[1]),'\nD:',r[2],'(%d)'%len(r[2]),'\nL:',r[3])
