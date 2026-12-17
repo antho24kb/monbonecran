@@ -61,18 +61,23 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check(path + ' sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
     await ctx.close(); }
   // 3 bis. boutons d'achat (étape 1) : bloc du haut, marchands secondaires, barre mobile, fin des réglages
+  // Depuis le 15/12/2026 (#125) les boutons ne s'affichent que pour les TV de data/selection-achat.js : TCL C7L en fait partie, Hisense E7S non.
   { const { ctx, page } = await newPage(browser, 'granted');
     await page.goto(BASE + '/fiches/hisense-e7s/'); await page.waitForTimeout(300);
+    check('Fiche hors sélection : bloc « Où acheter » masqué', await page.locator('section.achat').isHidden());
+    await ctx.close(); }
+  { const { ctx, page } = await newPage(browser, 'granted');
+    await page.goto(BASE + '/fiches/tcl-c7l/'); await page.waitForTimeout(300);
     const box = await page.locator('section.achat').boundingBox();
     check('Fiche : bloc « Où acheter » visible sans défiler (mobile)', box && box.y + 120 < 844, 'y=' + (box && Math.round(box.y)));
     await clickAff(page, 'section.achat a.buy');
     let ev = (await events(page, 'affiliate_click')).pop();
     check('Fiche : Amazon en haut = achat_haut, position 1', ev && ev[1].placement === 'achat_haut' && ev[1].position === 1 && ev[1].shop === 'amazon' && ev[1].page_type === 'fiche', JSON.stringify(ev && ev[1]));
-    await clickAff(page, 'section.achat a[data-shop=electrodepot] >> nth=1');
+    await clickAff(page, 'section.achat a[data-shop=joybuy]');
     ev = (await events(page, 'affiliate_click')).pop();
-    check('Fiche : ElectroDepot 85 pouces = position 3', ev && ev[1].shop === 'electrodepot' && ev[1].item_size === '85' && ev[1].position === 3 && ev[1].item_slug === 'hisense-e7s', JSON.stringify(ev && ev[1]));
+    check('Fiche : Joybuy 55 pouces = position 2', ev && ev[1].shop === 'joybuy' && ev[1].item_size === '55' && ev[1].position === 2 && ev[1].item_slug === 'tcl-c7l', JSON.stringify(ev && ev[1]));
     const barHidden = await page.locator('.achat-bar').isHidden();
-    await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(400);
     const barOn = await page.locator('.achat-bar').isVisible();
     check('Barre mobile : cachée en haut, visible après le bloc', barHidden && barOn);
     const inView = await page.locator('.achat-bar').evaluate(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; });
@@ -82,14 +87,14 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check('Barre mobile : clic = barre_mobile', ev && ev[1].placement === 'barre_mobile' && ev[1].shop === 'amazon', JSON.stringify(ev && ev[1]));
     await page.locator('[data-seo=aff]').scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
     check('Barre mobile : masquée quand un autre bouton est à l\'écran', await page.locator('.achat-bar').isHidden());
-    await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(400);
     await page.locator('.achat-bar button').click(); await page.waitForTimeout(200);
-    await page.reload(); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(400);
+    await page.reload(); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(400);
     check('Barre mobile : fermée pour la session', await page.locator('.achat-bar').isHidden());
     check('Fiche : sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
-    await page.goto(BASE + '/fiches/hisense-e7s/65/'); await page.waitForTimeout(300);
+    await page.goto(BASE + '/fiches/tcl-c7l/55/'); await page.waitForTimeout(300);
     const shops = await page.locator('section.achat a[rel~=sponsored]').evaluateAll(l => l.map(a => a.dataset.shop + ':' + a.dataset.l));
-    check('Fiche taille 65 : seulement les marchands de cette taille', JSON.stringify(shops) === JSON.stringify(['amazon:Hisense E7S 65 pouces', 'electrodepot:Hisense E7S 65 pouces']), JSON.stringify(shops));
+    check('Fiche taille 55 : seulement les marchands de cette taille', JSON.stringify(shops) === JSON.stringify(['amazon:TCL C7L 55 pouces', 'joybuy:TCL C7L 55 pouces']), JSON.stringify(shops));
     await page.goto(BASE + '/reglages/tcl-c7l/'); await page.waitForTimeout(300);
     check('Réglages : pas de barre mobile', await page.locator('.achat-bar').count() === 0);
     await clickAff(page, '#acheter a[data-shop=joybuy]');
@@ -100,7 +105,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
   { const { ctx, page } = await newPage(browser, 'granted');
     await page.goto(BASE + '/choisir-sa-tele/'); await page.waitForTimeout(300);
     await page.locator('[data-act=budget]').nth(1).click(); await page.waitForTimeout(400);
-    await page.locator('[data-act=bsize]').nth(1).click(); await page.waitForTimeout(400);
+    await page.locator('[data-act=bsize]').nth(0).click(); await page.waitForTimeout(400);  // depuis #125 : 55 puis 65 pouces
     await page.locator('[data-act=bnogame]').click(); await page.waitForTimeout(400);
     await page.locator('[data-act=btech]').first().click(); await page.waitForTimeout(600);
     const url = page.url();
