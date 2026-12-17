@@ -77,7 +77,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     ev = (await events(page, 'affiliate_click')).pop();
     check('Fiche : Joybuy 55 pouces = position 2', ev && ev[1].shop === 'joybuy' && ev[1].item_size === '55' && ev[1].position === 2 && ev[1].item_slug === 'tcl-c7l', JSON.stringify(ev && ev[1]));
     const barHidden = await page.locator('.achat-bar').isHidden();
-    await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(400);
     const barOn = await page.locator('.achat-bar').isVisible();
     check('Barre mobile : cachée en haut, visible après le bloc', barHidden && barOn);
     const inView = await page.locator('.achat-bar').evaluate(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; });
@@ -87,9 +87,9 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check('Barre mobile : clic = barre_mobile', ev && ev[1].placement === 'barre_mobile' && ev[1].shop === 'amazon', JSON.stringify(ev && ev[1]));
     await page.locator('[data-seo=aff]').scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
     check('Barre mobile : masquée quand un autre bouton est à l\'écran', await page.locator('.achat-bar').isHidden());
-    await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(400);
     await page.locator('.achat-bar button').click(); await page.waitForTimeout(200);
-    await page.reload(); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForTimeout(400);
+    await page.reload(); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(400);
     check('Barre mobile : fermée pour la session', await page.locator('.achat-bar').isHidden());
     check('Fiche : sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
     await page.goto(BASE + '/fiches/tcl-c7l/55/'); await page.waitForTimeout(300);

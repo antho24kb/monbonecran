@@ -110,7 +110,7 @@ function build(slug, tv) {
         '" data-bloc="prix_fiche" data-pos="' + (i + 1) + '">Voir le prix chez ' + o.nom + "<small>" + esc(o.ref) + " · " + o.size + " pouces</small></a>";
     });
     h += '<p class="aff">Lien' + (of.length > 1 ? "s" : "") + " d'affiliation (" + of.map(o => o.nom).join(", ") +
-      ") : nous touchons une commission sur les achats, sans surcoût pour vous. Prix et disponibilité à vérifier chez le marchand.</p>";
+      ") : nous touchons une commission sur les achats, sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Prix et disponibilité à vérifier chez le marchand.</p>";
   } else {
     h += '<p class="fa-none">Aucune offre n’a encore été vérifiée pour le ' + esc(tv.nom) + " chez nos marchands partenaires (Amazon, Joybuy, Electro Dépôt).</p>";
   }

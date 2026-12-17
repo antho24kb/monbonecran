@@ -51,7 +51,7 @@ ${css}
 <p class="lead">${esc(d.tech)} · gamme ${esc(d.year)}. ${esc(d.lead)}</p>
 <p class="lvl" data-level="${d.level}"><b>Niveau ${d.level}</b> · ${esc(d.level === 2 ? LVL2 : LVL3)}</p>
 ${body}<a class="cta" href="/">Régler selon ma taille d'écran</a>
-<p class="note">Site indépendant, non affilié aux marques citées. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
+<p class="note">Site indépendant des marques citées. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
 </main><script src="/mbe-analytics.js" defer></script></body></html>`;
   fs.mkdirSync(path.join(root, "reglages", s), { recursive: true });
   fs.writeFileSync(path.join(root, "reglages", s, "index.html"), html);
