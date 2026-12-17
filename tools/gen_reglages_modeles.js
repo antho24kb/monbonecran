@@ -57,7 +57,7 @@ function ficheCta(slug, name) {
     if (existing.has(base + "-" + m.year)) { m.slug = base + "-" + m.year; m.own = true; return; }
     if (!dup && existing.has(base)) { m.slug = base; m.own = true; return; }
     m.slug = dup ? base + "-" + m.year : base; m.dup = !!dup;
-    m.own = false; gen.push(m);
+    m.own = false; m.aEcrire = process.argv.includes("--regenerer") || !fs.existsSync(path.join(root, "reglages", m.slug, "index.html")); gen.push(m); /* une page en ligne porte des blocs ajoutés après coup (achat, maillage) */
   });
 
   const head = fs.readFileSync(path.join(root, "reglages/samsung-s95h/index.html"), "utf8");
@@ -68,7 +68,7 @@ function ficheCta(slug, name) {
 
   const setRows = items => items.map(x => '<div class="set"><span>' + esc(x.name) + "</span><b>" + esc(x.num !== undefined ? x.num : x.val) + "</b></div>" + (x.num !== undefined ? '<div class="meter"><i style="width:' + Math.min(100, x.num) + '%"></i></div>' : "")).join("");
 
-  gen.forEach(m => {
+  gen.filter(m => m.aEcrire).forEach(m => {
     const name = m.brand + " " + m.model, url = "/reglages/" + m.slug + "/";
     const sib = data.list.filter(x => x.brand === m.brand && x.year === m.year && x.slug !== m.slug).slice(0, 14);
     const dname = name + (m.dup && !name.endsWith(m.year) ? " " + m.year : ""); let title = "Réglages " + dname + " : valeurs de départ | Mon Bon Écran"; if (title.length > 65) title = title.replace(" | Mon Bon Écran", ""); /* 65 caractères max. (tools/fiches/fix_meta_len.py) */
@@ -124,7 +124,7 @@ ${GUIDES}
   fs.writeFileSync(sp, sm);
   console.log("modèles", data.list.length, "pages créées", gen.length, "pages existantes rattachées", data.list.length - gen.length, "URL ajoutées au sitemap", (add.match(/<url>/g) || []).length);
   /* maillage interne (04/12/2026) : les pages régénérées retrouvent leur bloc « Fiche technique et modèles à comparer » */
-  require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_maillage.js")), { stdio: "inherit", env: process.env });
+  if (gen.some(m => m.aEcrire)) require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_maillage.js")), { stdio: "inherit", env: process.env });
   /* boutons d'achat (04/12/2026) : texte du bloc du haut et bloc « Vous comptez acheter … ? » en fin de page */
-  require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_achat.js")), { stdio: "inherit", env: process.env });
+  if (gen.some(m => m.aEcrire)) require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_achat.js")), { stdio: "inherit", env: process.env });
 })();

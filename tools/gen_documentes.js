@@ -15,7 +15,7 @@ const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
 const rows = a => a.map(x => `<div class="set"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join("");
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "documentes.json"), "utf8"));
 const out = [];
-for (const d of data) {
+for (const d of data.filter(d => process.argv.includes("--regenerer") || !fs.existsSync(path.join(root, "reglages", slug(d.brand + " " + d.model), "index.html")))) { /* page en ligne : blocs ajoutés après coup */
   const name = `${d.brand} ${d.model}`, s = slug(name), url = `${SITE}/reglages/${s}/`;
   const title = d.level === 2 ? `Réglages ${name} : SDR, HDR, jeu` : `Réglages ${name} : modes et conseils`;
   const desc = d.level === 2
