@@ -10,6 +10,7 @@
 // remplacés à chaque passage (idempotent). Suivi : data-bloc / data-pos lus par mbe-analytics.js (affiliate_click).
 // À relancer après seo_aff.py, gen_reglages_modeles.js (qui l'appelle) ou toute nouvelle fiche.
 const fs = require("fs"), path = require("path"), vm = require("vm");
+const gelee = require("./gel.js");
 const root = path.join(__dirname, "..", "..");
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const B = "<!-- achat:debut -->", E = "<!-- achat:fin -->", B2 = "<!-- achatfin:debut -->", E2 = "<!-- achatfin:fin -->";
@@ -123,6 +124,6 @@ for (const d of fs.readdirSync(path.join(root, "fiches"))) {
 for (const d of fs.readdirSync(path.join(root, "reglages"))) {
   const f = path.join(root, "reglages", d, "index.html"); if (!fs.existsSync(f)) continue;
   const s = fs.readFileSync(f, "utf8"); const out = reglages(s); if (!out) continue;
-  nR++; if (out !== s) { fs.writeFileSync(f, out); chg++; }
+  nR++; if (out !== s && !gelee(f)) { fs.writeFileSync(f, out); chg++; }
 }
 console.log("fix_achat : " + nF + " fiches principales, " + nT + " fiches taille (" + nM + " pages avec ElectroDepot/Joybuy), " + nR + " pages réglages ; " + chg + " fichiers modifiés");

@@ -17,6 +17,8 @@ Après toute nouvelle fiche ou page de réglages, relancer dans cet ordre (tous 
 10 bis. `node tools/fiches/fix_fiche_accueil.js` : fiches des 6 TV de l'accueil (15/12/2026). Photo sous le nom, « L'essentiel » (6 caractéristiques), « Réglages de cette TV », « Voir le prix » (1 ou 2 offres vérifiées au maximum, sinon « aucune offre vérifiée »), puis le tableau détaillé. Offres et valeurs dans la table `TV` du script ; `fix_achat.js` ignore ces pages. À lancer après `fix_achat.js`
 11. `python3 tools/fiches/fix_sitemap.py`    : dates de modification du sitemap (git, lots ignorés)
 
+**Pages gelées** : les pages listées dans `tools/fiches/pages-gelees.json` ne sont réécrites par aucun script jusqu'à la date indiquée (`fix_achat.js` et `fix_maillage.js` les sautent). Ne pas les modifier à la main non plus.
+
 `retrait_sources.py` (02/12/2026) : migration unique, aucune source ni nom de source affichés (liens sortants retirés). Ne jamais réintroduire de lien ou de nom de source dans une page.
 `fix_audit.py` est une migration unique (déjà appliquée) : ne pas la relancer.
 Les anciennes URL `/fiches/<marque>/<modèle>/` ne sont jamais modifiées (canonical vers l'URL actuelle, hors sitemap).
