@@ -558,7 +558,7 @@ var BRANDS = {
     modes: {cinema: "Cinéma / Filmmaker", jeu: "Jeu", sport: "Sport"},
     path: "Paramètres > Image > Mode Image",
     models: {
-      "2026": [["OLED evo W6","OLED"],["OLED evo G6","OLED"],["OLED evo C6","OLED"],["OLED B6","OLED"],["MRGB96","Micro RGB"],["MRGB9M","RGB Mini LED",1],["MRGB86","RGB Mini LED",1],["MRGB87","RGB Mini LED",1],["MRGB88","RGB Mini LED"],["QNED93 (gamme QNED90)","QNED"],["QNED87","QNED Mini LED"],["QNED86","QNED"],["QNED8E","QNED Mini LED"],["QNED82","QNED Mini LED"],["QNED81","QNED",1],["QNED80","QNED"],["QNED70","QNED"],["QNED7E","QNED Mini LED"],["NanoCell NU80","LED NanoCell"],["NanoCell NU85","LED NanoCell"],["NanoCell NU8E","LED NanoCell",1]],
+      "2026": [["OLED evo W6","OLED"],["OLED evo G6","OLED"],["OLED evo C6","OLED"],["OLED B6","OLED"],["MRGB96","Micro RGB"],["MRGB9M","RGB Mini LED",1],["MRGB86","RGB Mini LED",1],["MRGB87","RGB Mini LED",1],["MRGB88","RGB Mini LED"],["QNED93 (gamme QNED90)","QNED"],["QNED87","QNED Mini LED"],["QNED86","QNED"],["QNED8E","QNED Mini LED"],["QNED82","QNED Mini LED"],["QNED81","QNED",1],["QNED80","QNED"],["QNED70","QNED"],["QNED7E","QNED Mini LED"],["NanoCell NU80","LED NanoCell"],["NanoCell NU85","LED NanoCell"],["NanoCell NU8E","LED NanoCell"]],
       "2025": [["OLED evo M5","OLED"],["OLED evo G5","OLED"],["OLED evo C5","OLED"],["OLED B5","OLED"],["QNED9M","QNED Mini LED"],["QNED90","QNED",1],["QNED85","QNED"],["QNED86","QNED"],["QNED93","QNED"],["QNED80","QNED",1],["UHD UA80 / UA82","LED",1],["NanoCell NANO80 / NANO81","LED NanoCell",1],["QNED82","QNED"]],
       "2024": [["OLED evo M4","OLED"],["OLED evo G4","OLED"],["OLED evo C4","OLED"],["OLED B4","OLED"],["QNED99T","QNED"],["QNED90T","QNED"],["QNED85T","QNED"],["QNED80T","QNED"],["Signature OLED T","Lifestyle"],["UHD UT80 / UT81","LED",1],["NanoCell NANO80T / NANO81T / NANO82T","LED NanoCell",1],["QNED86T / QNED87T","QNED",1]],
     }
@@ -811,7 +811,8 @@ var ED_OFFERS = {
   "Hisense E8S": {75: "mini-led-hisense-75e8s"},
   "Hisense U7Q Pro": {55: "mini-led-hisense-55u7q-pro-165hz", 65: "mini-led-hisense-65u7q-pro"},
   "Hisense E7Q": {98: "qled-hisense-98e7q-144hz"},
-  "Samsung U9005H": {98: "led-samsung-98u9005h"}
+  "Samsung U9005H": {98: "led-samsung-98u9005h"},
+  "LG NanoCell NU8E": {50: "led-lg-50nu8e0b3"}
 };
 var ED_NOTE = " Nous touchons aussi une commission sur les achats faits via nos liens ElectroDepot et Joybuy, sans surcoût pour vous.";
 /* Joybuy (Awin) : un lien par modèle relevé sur joybuy.fr ; size = taille de la page liée. */
@@ -824,7 +825,9 @@ var JOY_URL = {
   "Hisense E7S Pro": {size: 55, url: "https://www.joybuy.fr/dp/hisense-55e7s-pro-tv-qled-55/102261287?requestIdentity=searchCategory"},
   "Samsung QN80H": {size: 55, url: "https://www.joybuy.fr/dp/100022485860245?requestIdentity=searchCategory&ref_sku=100022485859277"},
   "Samsung M80H": {size: 55, url: "https://www.joybuy.fr/dp/samsung-55m80h-tv-2026-55-mini/100022160154948?requestIdentity=searchCategory"},
-  "Hisense U7SE": {size: 55, url: "https://www.joybuy.fr/dp/100013075140959?requestIdentity=searchCategory&ref_sku=100013265201898"}
+  "Hisense U7SE": {size: 55, url: "https://www.joybuy.fr/dp/100013075140959?requestIdentity=searchCategory&ref_sku=100013265201898"},
+  "LG NanoCell NU80": {size: 85, url: "https://www.joybuy.fr/dp/lg%C2%A085nu800-tv-led-uhd%C2%A02026-85-215/100015730194861?requestIdentity=searchCategory"},
+  "LG NanoCell NU85": {size: 75, url: "https://www.joybuy.fr/dp/lg-75nu850-2026-75-189-cm/100021020179364?requestIdentity=searchCategory"}
 };
 function joyFor(c) { return JOY_URL[c[0] + " " + c[1]] || null; }
 function edFor(c, sz) {
