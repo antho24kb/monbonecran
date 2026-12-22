@@ -63,7 +63,9 @@ const TV = {
     nom: "Sony Bravia 6",
     ess: ["OLED", "48, 55, 65, 77 et 83 pouces", "120 Hz", "Dolby Vision, HDR10, HLG",
       "4 × HDMI 2.1 (4K 120 Hz, VRR, ALLM)", "Google TV"],
-    reglages: true, offres: []
+    reglages: true,
+    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Sony BRAVIA 6 (2026)", url: "https://www.amazon.fr/dp/B0HD8TJTZH?tag=antho24kb-21"},
+      {shop: "amazon", nom: "Amazon", size: 65, ref: "Sony BRAVIA 6 (2026)", url: "https://www.amazon.fr/dp/B0HD87B246?tag=antho24kb-21"}]
   }
 };
 const LABELS = ["Technologie", "Tailles disponibles", "Fréquence native", "Formats HDR", "Ports HDMI 2.1", "Smart TV"];
@@ -112,7 +114,7 @@ function build(slug, tv) {
       h += '<a class="fa-btn fa-buy" href="' + esc(o.url) + '" ' + REL + ' data-shop="' + o.shop + '" data-l="' + esc(tv.nom + " " + o.size + " pouces") +
         '" data-bloc="prix_fiche" data-pos="' + (i + 1) + '">Voir le prix chez ' + o.nom + "<small>" + esc(o.ref) + " · " + o.size + " pouces</small></a>";
     });
-    h += '<p class="aff">Lien' + (of.length > 1 ? "s" : "") + " d'affiliation (" + of.map(o => o.nom).join(", ") +
+    h += '<p class="aff">Lien' + (of.length > 1 ? "s" : "") + " d'affiliation (" + [...new Set(of.map(o => o.nom))].join(", ") +
       ") : nous touchons une commission sur les achats, sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Prix et disponibilité à vérifier chez le marchand.</p>";
   } else {
     h += '<p class="fa-none">Aucune offre n’a encore été vérifiée pour le ' + esc(tv.nom) + " chez nos marchands partenaires (Amazon, Joybuy, Electro Dépôt).</p>";
