@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-21",
+ "genere_le": "2026-12-22",
  "methode": "voir tools/catalogue/README.md ; barèmes et poids : data/methode-2026.json (à venir)",
  "etats": [
   "sourcee",
@@ -18,7 +18,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a4q/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -135,7 +135,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a5q/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -252,7 +252,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a6q/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -375,7 +375,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a6s/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -496,7 +496,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a7nq/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -738,7 +738,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a7s/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -1444,7 +1444,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e7q/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -1565,7 +1565,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e7s-pro/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -1682,7 +1682,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e7s/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -1803,7 +1803,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e8s/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -1920,7 +1920,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u6n/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -2039,7 +2039,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7n/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -2158,7 +2158,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7q-pro/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -2281,7 +2281,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7q/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -2404,7 +2404,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7s-pro/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -2523,7 +2523,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7se/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -2646,7 +2646,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u8n/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -2763,7 +2763,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u8q/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -2886,7 +2886,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-ur8s/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3010,7 +3010,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-ur9s/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3130,7 +3130,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb86/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3250,7 +3250,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb87/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3370,7 +3370,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb88/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3488,7 +3488,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb96/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3607,7 +3607,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb9m/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3728,7 +3728,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-nanocell-nu80-2026/",
-    "date": null
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3852,7 +3852,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-nanocell-nu85-2026/",
-    "date": null
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -3974,7 +3974,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-nanocell-nu8e-2026/",
-    "date": null
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -4220,7 +4220,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-b6/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -4470,7 +4470,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-evo-c6/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -5063,7 +5063,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned70/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -5185,7 +5185,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned7e-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -5672,7 +5672,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned82-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -5907,7 +5907,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned86-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -6032,7 +6032,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned87-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -6153,7 +6153,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned8e-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -6512,7 +6512,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-s40c/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -6628,7 +6628,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-s45c/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -6744,7 +6744,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-s65c/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -6862,7 +6862,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w60c/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -6986,7 +6986,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w80c/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -7111,7 +7111,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w83c/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -7236,7 +7236,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w85b-2025/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -7358,7 +7358,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w92c/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -7480,7 +7480,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w95c/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -7690,7 +7690,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-mled910/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -7814,7 +7814,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-mled950/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -7934,7 +7934,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-mled981/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -8171,7 +8171,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled761/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -8415,7 +8415,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled811/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -9025,7 +9025,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pqs8501/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -9150,7 +9150,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pqs8601/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -9275,7 +9275,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pqs8701/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -9398,7 +9398,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pus8550/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -9521,7 +9521,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-the-one-pqs9001/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -9775,7 +9775,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m70h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -9904,7 +9904,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m80h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -10030,7 +10030,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m90h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -10391,7 +10391,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn70f/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -10510,7 +10510,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn70h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -10639,7 +10639,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn80f/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -10762,7 +10762,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn80h/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -10892,7 +10892,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn90d/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -11008,7 +11008,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn90f/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -11135,7 +11135,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn990h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -11248,7 +11248,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-r85h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -11374,7 +11374,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-r95h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -11735,7 +11735,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s85h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -12723,7 +12723,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-the-frame-pro/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -12849,7 +12849,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-the-frame/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -12973,7 +12973,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-u7005h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -13102,7 +13102,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-u8005h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -13235,7 +13235,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-u9005h/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -13355,7 +13355,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-2-ii/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -13479,7 +13479,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-3-ii/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -13607,7 +13607,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-3/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -13733,7 +13733,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-5/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -13855,7 +13855,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-6/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -13978,7 +13978,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-7-ii/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -14104,7 +14104,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-7/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -14462,7 +14462,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-9-ii/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -14584,7 +14584,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-9/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -14704,7 +14704,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-a400-pro/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -14826,7 +14826,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-a400/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -14943,7 +14943,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-a400u/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -15061,7 +15061,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c6k-pro/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -15187,7 +15187,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c6l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -15310,7 +15310,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c79l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -15436,7 +15436,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c7l/",
-    "date": "2026-12-17"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -15561,7 +15561,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c89l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -15687,7 +15687,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c8l/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -15810,7 +15810,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p6l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -15930,7 +15930,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p79l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -16058,7 +16058,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p7l/",
-    "date": "2026-12-15"
+    "date": "2026-12-22"
    },
    "fonctionnalites": {
     "famille": {
@@ -16118,7 +16118,7 @@
     "dolby_atmos": {
      "v": false,
      "etat": "absente_de_la_fiche",
-     "brut": "2 × 10 W"
+     "brut": "2 × 10 W (85 pouces : système ONKYO 2.1)"
     },
     "wifi": {
      "v": "5",
@@ -16142,7 +16142,10 @@
      "v": [
       43,
       50,
-      55
+      55,
+      65,
+      75,
+      85
      ],
      "etat": "sourcee",
      "pages_taille": [
@@ -16157,14 +16160,14 @@
    "caracteristiques_brutes": {
     "Technologie": "QLED (rétroéclairage DLED)",
     "Résolution": "4K UHD · 3 840 × 2 160",
-    "Tailles relevées": "43, 50 et 55 pouces",
+    "Tailles relevées": "43, 50, 55, 65, 75 et 85 pouces",
     "Plateforme": "Google TV",
     "Fréquence": "60 Hz",
     "Processeur": "AiPQ Pro",
     "HDR": "HDR10+, Dolby Vision, HLG",
     "HDMI": "1 × HDMI 2.1 · 2 × HDMI 2.0",
     "USB": "1 × USB 3.0",
-    "Son": "2 × 10 W",
+    "Son": "2 × 10 W (85 pouces : système ONKYO 2.1)",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4",
     "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″"
    }
@@ -16178,7 +16181,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p89l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -16304,7 +16307,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p8l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -16428,7 +16431,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-rm7l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -16553,7 +16556,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-rm9l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -16676,7 +16679,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-s5l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -16798,7 +16801,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-v6d/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -16913,7 +16916,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-x11l/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -17037,7 +17040,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-a-pro-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -17162,7 +17165,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-f-2026-fire-tv/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -17280,7 +17283,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-f-pro-2026-fire-tv/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -17402,7 +17405,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-fx-mini-led-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -17525,7 +17528,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-s-mini-led-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {
@@ -17650,7 +17653,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-s-pro-mini-led-2026/",
-    "date": "2026-12-17"
+    "date": "2026-12-21"
    },
    "fonctionnalites": {
     "famille": {

@@ -35,9 +35,10 @@ const TV = {
   },
   "tcl-p7l": {
     nom: "TCL P7L",
-    ess: ["QLED (rétroéclairage DLED)", "43, 50 et 55 pouces", "60 Hz", "Dolby Vision, HDR10+, HLG",
+    ess: ["QLED (rétroéclairage DLED)", "43, 50, 55, 65, 75 et 85 pouces", "60 Hz", "Dolby Vision, HDR10+, HLG",
       "1 × HDMI 2.1 (+ 2 × HDMI 2.0)", "Google TV"],
-    reglages: false, offres: []
+    reglages: false,
+    offres: [{shop: "amazon", nom: "Amazon", size: 65, ref: "TCL 65P7L (2026)", url: "https://www.amazon.fr/dp/B0HW1LBBQZ?tag=antho24kb-21"}]
   },
   "tcl-c8l": {
     nom: "TCL C8L",
