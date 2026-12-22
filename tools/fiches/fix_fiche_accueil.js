@@ -30,7 +30,8 @@ const TV = {
       "4 entrées 4K 120 Hz (VRR, ALLM, eARC)", "webOS 26"],
     reglages: true,
     offres: [{shop: "joybuy", nom: "Joybuy", size: 55, ref: "LG 55C6 (2026)",
-      url: joy("https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory")}]
+      url: joy("https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory")},
+      {shop: "amazon", nom: "Amazon", size: 55, ref: "LG 55C6 (2026)", url: "https://www.amazon.fr/dp/B0H3M9CQC2?tag=antho24kb-21"}]
   },
   "tcl-p7l": {
     nom: "TCL P7L",
