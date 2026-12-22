@@ -915,6 +915,7 @@ function renderBuy() {
     h += buyBack() + "<h2>Quel est votre budget ?</h2>";
     h += '<div class="list">';
     BUDGETS.forEach(function (b, k) {
+      if (!k) return; /* plus aucune TV sous 500 € : tranche non proposée (22/12/2026) */
       h += '<button class="opt usage" type="button" data-act="budget" data-v="' + k + '"><b>' + b.l + "</b><small>" + b.h + "</small></button>";
     });
     h += "</div>";
@@ -1650,6 +1651,7 @@ function renderRank() {
     h += homeBack() + "<h2>Classements par budget</h2>";
     h += '<p class="note">Choisissez une tranche pour voir notre top 3.</p><div class="list">';
     BUDGETS.forEach(function (b, k) {
+      if (!k) return; /* plus aucune TV sous 500 € : tranche non proposée (22/12/2026) */
       h += '<button class="opt usage" type="button" data-act="rbud" data-v="' + k + '"><b>' + b.l + "</b><small>" + b.h + "</small></button>";
     });
     h += "</div>";

@@ -29,7 +29,7 @@ const APP_PAGES = [
     desc: "Quelle TV acheter en 2026 ? Répondez à 4 questions (budget, taille, jeu vidéo PS5/Xbox, technologie) et obtenez un top 3 noté sur 10, avec les prix à comparer." },
   { path: "/classements-par-budget/", mode: "rank", name: "Classements par budget",
     title: "Meilleure TV 2026 par budget : top 3 qualité-prix | Mon Bon Écran",
-    desc: "Meilleure TV qualité-prix 2026 pour chaque budget, de moins de 500 € à plus de 2 500 € : top 3, notes sur 10, technologie conseillée et points forts." },
+    desc: "Meilleure TV qualité-prix 2026 pour chaque budget, de 500 € à plus de 2 500 € : top 3, notes sur 10, technologie conseillée et points forts." },
   { path: "/comparateur/", mode: "cmp", name: "Comparateur",
     title: "Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte",
     desc: "Comparatif de téléviseurs : mettez 2 ou 3 TV face à face (OLED, Mini LED, QLED) : note sur 10, fréquence, HDMI 2.1, son, points forts et faibles." },
@@ -187,7 +187,7 @@ function buildPage(pg, d, pre, seoHtml, ld) {
     '<div class="bm" role="link" tabindex="0" aria-label="Retour à l\'accueil"><span>Mon Bon</span> <span class="tv">Écran</span></div>');
   h = must(h, 'e.target.closest("h1, .mark")', 'e.target.closest(".bm, .mark")');
   /* Le titre ramène à la vraie page d'accueil du site (et non à l'accueil de l'application). */
-  h = must(h, '  navDir = "back";\n  state = {mode: null, step: 0, brand: null, tech: null, model: null, year: null, size: null, help: null};\n  render();\n  window.scrollTo(0, 0);\n});\ndocument.querySelector("#top h1")',
+  h = must(h, '  navDir = "back";\n  state = {mode: null, step: 0, brand: null, tech: null, model: null, year: null, size: null, help: null};\n  render();\n});\ndocument.querySelector("#top h1")',
     '  /* Le titre ramène à la vraie page d\'accueil du site. */\n  window.location.href = "/";\n});\ndocument.querySelector("#top h1")');
   h = must(h, 'document.querySelector("#top h1")', 'document.querySelector("#top .bm")');
   if (/<h1[\s>]/.test(h.replace(/<script[\s\S]*?<\/script>/g, ""))) throw new Error("Il reste un <h1> issu de index.html");
