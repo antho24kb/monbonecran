@@ -1,6 +1,14 @@
 /* Barre d'achat mobile des fiches techniques (04/12/2026).
    Visible une fois le bloc « Où acheter » dépassé, masquée dès qu'un autre bouton d'achat est à l'écran,
    refermable (mémorisé pour la session). Le clic est suivi par mbe-analytics.js (placement barre_mobile). */
+/* Barre d'achat : contenu centré et remonté du bord bas. Ici pour éviter de régénérer les fiches. */
+(function () {
+  var st = document.createElement("style");
+  st.textContent = "@media(max-width:760px){body .achat-bar.on{justify-content:center;gap:12px;padding:12px 16px calc(24px + env(safe-area-inset-bottom))}" +
+    "body .achat-bar .t{flex:0 1 auto}body .achat-bar .t b{white-space:normal}body.bar-on main{padding-bottom:130px}}";
+  document.head.appendChild(st);
+})();
+
 /* Transition fondu zoom entre les pages (fiches, accueil et rubriques). */
 (function () {
   var vt = document.createElement("style");
