@@ -67,7 +67,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check('Fiche hors sélection : bloc « Où acheter » masqué', await page.locator('section.achat').isHidden());
     await ctx.close(); }
   { const { ctx, page } = await newPage(browser, 'granted');
-    await page.goto(BASE + '/fiches/tcl-c7l/'); await page.waitForTimeout(300);
+    await page.goto(BASE + '/fiches/samsung-the-frame/'); await page.waitForTimeout(300);
     const box = await page.locator('section.achat').boundingBox();
     check('Fiche : bloc « Où acheter » visible sans défiler (mobile)', box && box.y + 120 < 844, 'y=' + (box && Math.round(box.y)));
     await clickAff(page, 'section.achat a.buy');
@@ -75,9 +75,9 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check('Fiche : Amazon en haut = achat_haut, position 1', ev && ev[1].placement === 'achat_haut' && ev[1].position === 1 && ev[1].shop === 'amazon' && ev[1].page_type === 'fiche', JSON.stringify(ev && ev[1]));
     await clickAff(page, 'section.achat a[data-shop=joybuy]');
     ev = (await events(page, 'affiliate_click')).pop();
-    check('Fiche : Joybuy 55 pouces = position 2', ev && ev[1].shop === 'joybuy' && ev[1].item_size === '55' && ev[1].position === 2 && ev[1].item_slug === 'tcl-c7l', JSON.stringify(ev && ev[1]));
+    check('Fiche : Joybuy 55 pouces = position 2', ev && ev[1].shop === 'joybuy' && ev[1].item_size === '55' && ev[1].position === 2 && ev[1].item_slug === 'samsung-the-frame', JSON.stringify(ev && ev[1]));
     const barHidden = await page.locator('.achat-bar').isHidden();
-    await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(400);
     const barOn = await page.locator('.achat-bar').isVisible();
     check('Barre mobile : cachée en haut, visible après le bloc', barHidden && barOn);
     const inView = await page.locator('.achat-bar').evaluate(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; });
@@ -87,19 +87,30 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check('Barre mobile : clic = barre_mobile', ev && ev[1].placement === 'barre_mobile' && ev[1].shop === 'amazon', JSON.stringify(ev && ev[1]));
     await page.locator('[data-seo=aff]').scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
     check('Barre mobile : masquée quand un autre bouton est à l\'écran', await page.locator('.achat-bar').isHidden());
-    await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(400);
     await page.locator('.achat-bar button').click(); await page.waitForTimeout(200);
-    await page.reload(); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(400);
+    await page.reload(); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(400);
     check('Barre mobile : fermée pour la session', await page.locator('.achat-bar').isHidden());
     check('Fiche : sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
-    await page.goto(BASE + '/fiches/tcl-c7l/55/'); await page.waitForTimeout(300);
+    await page.goto(BASE + '/fiches/samsung-the-frame/55/'); await page.waitForTimeout(300);
     const shops = await page.locator('section.achat a[rel~=sponsored]').evaluateAll(l => l.map(a => a.dataset.shop + ':' + a.dataset.l));
-    check('Fiche taille 55 : seulement les marchands de cette taille', JSON.stringify(shops) === JSON.stringify(['amazon:TCL C7L 55 pouces', 'joybuy:TCL C7L 55 pouces']), JSON.stringify(shops));
-    await page.goto(BASE + '/reglages/tcl-c7l/'); await page.waitForTimeout(300);
+    check('Fiche taille 55 : seulement les marchands de cette taille', JSON.stringify(shops) === JSON.stringify(['amazon:Samsung The Frame 55 pouces', 'joybuy:Samsung The Frame 55 pouces']), JSON.stringify(shops));
+    await page.goto(BASE + '/reglages/samsung-the-frame/'); await page.waitForTimeout(300);
     check('Réglages : pas de barre mobile', await page.locator('.achat-bar').count() === 0);
     await clickAff(page, '#acheter a[data-shop=joybuy]');
     ev = (await events(page, 'affiliate_click')).pop();
     check('Réglages : fin de page = achat_fin, Joybuy position 2', ev && ev[1].placement === 'achat_fin' && ev[1].shop === 'joybuy' && ev[1].position === 2 && ev[1].item_size === '55' && ev[1].page_type === 'reglages', JSON.stringify(ev && ev[1]));
+    await ctx.close(); }
+  // 3 ter. modèle absent d'Amazon (SANS_AMAZON) : aucun lien Amazon, Joybuy en position 1, aucun bouton sans offre
+  { const { ctx, page } = await newPage(browser, 'granted');
+    for (const [path, n] of [['/fiches/tcl-c7l/', 3], ['/fiches/tcl-c7l/55/', 3], ['/fiches/tcl-c7l/65/', 0]]) {
+      await page.goto(BASE + path);
+      const shops = await page.locator('a[rel~=sponsored]').evaluateAll(l => l.map(a => a.dataset.shop));
+      check('Sans Amazon ' + path, shops.length === n && shops.every(x => x === 'joybuy'), JSON.stringify(shops)); }
+    for (const path of ['/', '/comparateur/', '/choisir-sa-tele/', '/classements-par-budget/', '/guide-des-technologies/', '/regler-sa-tele/']) {
+      await page.goto(BASE + path);
+      const r = await page.evaluate(() => { const c = ['TCL', 'C7L', '2026', 'Mini LED', '']; return [amzUrl(c, 55), /amazon/i.test(pickCard(c, 0, 55)), /joybuy/.test(pickCard(c, 0, 55)), /class="(buy|shop)"/.test(pickCard(c, 0, 65)), /amazon/.test(pickCard(['TCL', 'C8L', '2026', 'Mini LED', ''], 0, 55))]; });
+      check('Sans Amazon : cartes ' + path, JSON.stringify(r) === '["",false,true,false,true]', JSON.stringify(r)); }
     await ctx.close(); }
   // 4. assistant : budget 500-900, 55", pas de jeu, je ne sais pas
   { const { ctx, page } = await newPage(browser, 'granted');
