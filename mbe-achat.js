@@ -1,6 +1,24 @@
 /* Barre d'achat mobile des fiches techniques (04/12/2026).
    Visible une fois le bloc « Où acheter » dépassé, masquée dès qu'un autre bouton d'achat est à l'écran,
    refermable (mémorisé pour la session). Le clic est suivi par mbe-analytics.js (placement barre_mobile). */
+/* Transition fondu zoom entre les pages (fiches, accueil et rubriques). */
+(function () {
+  var vt = document.createElement("style");
+  vt.textContent = "::view-transition-old(root){animation:mbeOut .65s cubic-bezier(.4,0,.2,1) both}" +
+    "::view-transition-new(root){animation:mbeIn .65s cubic-bezier(.4,0,.2,1) both}" +
+    "@keyframes mbeOut{to{opacity:0;transform:scale(1.12);filter:blur(10px)}}" +
+    "@keyframes mbeIn{from{opacity:0;transform:scale(.9);filter:blur(10px)}}";
+  document.head.appendChild(vt);
+  function entree() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate) return;
+    document.body.animate([{opacity: 0, transform: "scale(.9)", filter: "blur(10px)"}, {opacity: 1, transform: "scale(1)", filter: "blur(0px)"}],
+      {duration: 650, easing: "cubic-bezier(.4,0,.2,1)", id: "mbeEntree"});
+  }
+  var nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+  if (nav === "back_forward" || document.referrer.indexOf(location.origin + "/") === 0) entree();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) entree(); });
+})();
+
 (function () {
   var bar = document.querySelector(".achat-bar"), top = document.querySelector(".achat");
   if (!bar || !top || !("IntersectionObserver" in window)) return;
