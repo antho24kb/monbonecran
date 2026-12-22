@@ -77,3 +77,26 @@
     try { sessionStorage.setItem("mbe_bar_off", "1"); } catch (e) {}
   });
 })();
+
+/* Prix marchands (data/prix.json, mis à jour chaque jour). Un prix de plus de 48 h n'est pas affiché. */
+(function () {
+  if (!window.fetch) return;
+  fetch("/data/prix.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (prix) {
+    function poser() {
+      Array.prototype.forEach.call(document.querySelectorAll('a[rel~="sponsored"]:not([data-prix])'), function (a) {
+        a.setAttribute("data-prix", "");
+        var q = new URL(a.href, location.href).searchParams, dest = q.get("url") || q.get("ued");
+        var e = dest && prix[dest.split("?")[0]];
+        if (!e || !(Date.now() - Date.parse(e.releve) < 48 * 3600e3)) return;
+        var s = document.createElement("small");
+        s.style.cssText = "display:block;width:100%;font-size:12px;font-weight:600;line-height:1.3";
+        s.textContent = e.prix.toLocaleString("fr-FR", {style: "currency", currency: "EUR"}) + " en " + e.taille + "″ · relevé le " +
+          new Date(e.releve).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit", timeZone: "Europe/Paris"}) + ", hors livraison";
+        a.style.flexWrap = "wrap";
+        a.appendChild(s);
+      });
+    }
+    poser();
+    new MutationObserver(poser).observe(document.body, {childList: true, subtree: true});
+  }).catch(function () {});
+})();
