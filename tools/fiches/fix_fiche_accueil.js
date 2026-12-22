@@ -59,7 +59,8 @@ const TV = {
     nom: "Samsung QN80H",
     ess: ["Neo QLED (Quantum Mini LED)", "50, 55, 65, 75, 85 et 100 pouces", "Non précisé (VRR jusqu'à 144 Hz)",
       "HDR10+ (Adaptive, Advanced)", "Non précisé (4 ports HDMI annoncés en 4K 60 Hz)", "Tizen"],
-    reglages: true, offres: []
+    reglages: true,
+    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Samsung QN80H (2026)", url: "https://www.amazon.fr/dp/B0GKGL31MC?tag=antho24kb-21"}]
   },
   "sony-bravia-6": {
     nom: "Sony Bravia 6",
