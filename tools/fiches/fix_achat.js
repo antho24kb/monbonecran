@@ -36,7 +36,9 @@ function others(name, size) {
     if (size && s !== size) return;
     l.push({ shop: "electrodepot", nom: "ElectroDepot", size: s, url: ctx.edLink("https://www.electrodepot.fr/" + ed[s] + ".html") });
   });
-  if (jy && (!size || jy.size === size)) l.push({ shop: "joybuy", nom: "Joybuy", size: jy.size, url: ctx.joyLink(jy.url) });
+  [].concat(jy || []).forEach(j => {
+    if (!size || j.size === size) l.push({ shop: "joybuy", nom: "Joybuy", size: j.size, url: ctx.joyLink(j.url) });
+  });
   return l.slice(0, 3);
 }
 function buttons(name, size, bloc, amazonHref, amazonSize = 0) {

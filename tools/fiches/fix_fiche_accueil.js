@@ -22,7 +22,7 @@ const joy = u => "https://www.awin1.com/cread.php?awinmid=123928&awinaffid=31312
 
 // Offres : ajouter une ligne seulement après vérification sur la page du marchand (référence exacte, diagonale,
 // produit en vente). Date de vérification affichée sous les boutons. Deux offres au maximum par modèle.
-const VERIF = "15/12/2026";
+const VERIF = "22/12/2026";
 const TV = {
   "lg-oled-evo-c6": {
     nom: "LG OLED evo C6",

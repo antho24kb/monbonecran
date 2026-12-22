@@ -798,32 +798,30 @@ var BTECHS = [
 var AFF_TAG = "antho24kb-21";
 var ED_ID = "23326676";
 function edLink(dest) { return "https://track.effiliation.com/servlet/effi.redir?id_compteur=" + ED_ID + "&url=" + encodeURIComponent(dest); }
-/* Correspondances exactes (même marque, même référence) relevées sur electrodepot.fr le 26/10/2026. */
+/* Correspondances exactes (même marque, même référence) contrôlées sur electrodepot.fr le 22/12/2026. */
 var ED_OFFERS = {
   "Hisense E7S": {65: "qled-hisense-65e7s", 85: "qled-hisense-85e7s"},
-  "Hisense U7SE": {65: "mini-led-hisense-65u7se-144hz"},
+  "Hisense U7SE": {65: "mini-led-hisense-65uled7s-144hz"},
   "Hisense E8S": {75: "mini-led-hisense-75e8s"},
-  "Hisense U7Q Pro": {55: "mini-led-hisense-55u7q-pro-165hz", 65: "mini-led-hisense-65u7q-pro"},
-  "Hisense E7Q": {98: "qled-hisense-98e7q-144hz"},
+  "Philips OLED761": {55: "oled-philips-55oled761-ambilight"},
   "Samsung U9005H": {98: "led-samsung-98u9005h"},
   "LG NanoCell NU8E": {50: "led-lg-50nu8e0b3"}
 };
 var ED_NOTE = " Nous touchons aussi une commission sur les achats faits via nos liens ElectroDepot et Joybuy, sans surcoût pour vous.";
-/* Joybuy (Awin) : un lien par modèle relevé sur joybuy.fr ; size = taille de la page liée. */
+/* Joybuy (Awin) : un lien par modèle et par taille, contrôlé sur joybuy.fr ; plusieurs tailles = liste. */
 var JOY_MID = "123928", JOY_AFF = "3131233";
 function joyLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + JOY_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
 var JOY_URL = {
   "TCL C7L": {size: 55, url: "https://www.joybuy.fr/dp/tcl-55c7l-tv-mini-led-4k/100010190035406?requestIdentity=searchCategory"},
   "LG OLED evo C6": {size: 55, url: "https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory"},
-  "Hisense E7S": {size: 55, url: "https://www.joybuy.fr/dp/100021675602870?requestIdentity=searchCategory&ref_sku=100013085103971"},
-  "Hisense E7S Pro": {size: 55, url: "https://www.joybuy.fr/dp/hisense-55e7s-pro-tv-qled-55/102261287?requestIdentity=searchCategory"},
-  "Samsung QN80H": {size: 55, url: "https://www.joybuy.fr/dp/100022485860245?requestIdentity=searchCategory&ref_sku=100022485859277"},
   "Samsung M80H": {size: 55, url: "https://www.joybuy.fr/dp/samsung-55m80h-tv-2026-55-mini/100022160154948?requestIdentity=searchCategory"},
-  "Hisense U7SE": {size: 55, url: "https://www.joybuy.fr/dp/100013075140959?requestIdentity=searchCategory&ref_sku=100013265201898"},
+  "Hisense U7SE": {size: 65, url: "https://www.joybuy.fr/dp/hisense-65u7se-65-pouces-miniled-smart/100013265201898"},
+  "Samsung The Frame": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03h-tv-the-frame-2026/100016240002460"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03ha-2026-tv-the-frame/100028081129555"}],
+  "Samsung The Frame Pro": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03hw-tv-the-frame-pro/100022180043394"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03hw-the-frame-pro-2026/100028071478292"}],
   "LG NanoCell NU80": {size: 85, url: "https://www.joybuy.fr/dp/lg%C2%A085nu800-tv-led-uhd%C2%A02026-85-215/100015730194861?requestIdentity=searchCategory"},
   "LG NanoCell NU85": {size: 75, url: "https://www.joybuy.fr/dp/lg-75nu850-2026-75-189-cm/100021020179364?requestIdentity=searchCategory"}
 };
-function joyFor(c) { return JOY_URL[c[0] + " " + c[1]] || null; }
+function joyFor(c, sz) { return [].concat(JOY_URL[c[0] + " " + c[1]] || []).filter(function (o) { return o.size === sz; })[0] || null; }
 function edFor(c, sz) {
   var o = ED_OFFERS[c[0] + " " + c[1]];
   if (!o) return null;
@@ -1432,8 +1430,7 @@ function fr1(n) { return String(n.toFixed(1)).replace(".", ","); }
 var SCORE_NOTE = "Note indicative sur 10 : image 50 %, jeu vidéo 30 %, son 20 %, calculée d'après la fiche technique (type de dalle, formats HDR, fréquence et HDMI 2.1, audio). Ce ne sont pas des mesures en laboratoire.";
 function pickCard(c, n, sz) {
   var u = amzUrl(c, sz);
-  var ed = edFor(c, sz), jy = joyFor(c), nm = esc(c[0] + " " + c[1]);
-  if (jy && jy.size !== sz) jy = null;
+  var ed = edFor(c, sz), jy = joyFor(c, sz), nm = esc(c[0] + " " + c[1]);
   var buyBtn = (ed || jy)
     ? '<button class="buy" type="button" data-act="shops" aria-expanded="false">Acheter</button>'
     : '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + nm + '">Acheter</a>';
