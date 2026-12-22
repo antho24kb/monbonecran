@@ -1824,18 +1824,26 @@ function syncUrl(replace) {
   if (normPath(location.pathname) === p && !replace) return;
   try { if (replace || normPath(location.pathname) === p) history.replaceState(null, "", p + location.search); else history.pushState(null, "", p + location.search); } catch (e) {}
 }
-window.addEventListener("popstate", function () {
+window.addEventListener("popstate", function (e) {
   state = freshState(ROUTE_MODE[normPath(location.pathname)] || null);
   navDir = "back";
+  uaTransition = e.hasUAVisualTransition;
   render();
-  window.scrollTo(0, 0);
+  uaTransition = false;
 });
+var uaTransition = false, calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 function render() {
+  if (firstRender || keepScroll) return draw(false);
+  var vt = document.startViewTransition;
+  if (!vt || uaTransition || calm.matches) { draw(!vt); window.scrollTo(0, 0); return; }
+  document.startViewTransition(function () { draw(false); window.scrollTo(0, 0); });
+}
+function draw(slide) {
   renderCore();
   syncUrl(firstRender);
   if (firstRender) { firstRender = false; stage.classList.remove("go-fwd", "go-back"); return; }
-  if (keepScroll) { stage.classList.remove("go-fwd", "go-back"); return; }
   stage.classList.remove("go-fwd", "go-back");
+  if (!slide) return;
   void stage.offsetWidth;
   stage.classList.add(navDir === "back" ? "go-back" : "go-fwd");
 }
@@ -1884,7 +1892,7 @@ stage.addEventListener("click", function (e) {
   else if (act === "model") { state.model = v; state.year = t.getAttribute("data-y") || null; state.step = 3; }
   else if (act === "size") { state.size = parseInt(v, 10); state.step = 4; }
   else if (act === "back") {
-    if (state.step === 0) { state.mode = null; render(); window.scrollTo(0, 0); return; }
+    if (state.step === 0) { state.mode = null; render(); return; }
     state.step -= 1;
     if (state.step < 4) state.size = null;
     if (state.step < 3) { state.model = null; state.year = null; }
@@ -1900,7 +1908,6 @@ stage.addEventListener("click", function (e) {
     return;
   }
   render();
-  window.scrollTo(0, 0);
 });
 
 if (CAN_ROUTE && ROUTE_MODE[normPath(location.pathname)]) state = freshState(ROUTE_MODE[normPath(location.pathname)]);
@@ -1922,6 +1929,7 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 <script src="/mbe-analytics.js" defer></script>
+<script src="/mbe-achat.js" defer></script>
 <footer style="max-width:760px;margin:28px auto 0;padding:18px 20px 36px;text-align:center;font:14px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:#6e6287"><a href="/methodologie.html" style="color:#7137c8;font-weight:700;text-decoration:none">Notre méthode éditoriale · Sources, vérifications et limites des guides</a></footer>
 </body>
 </html>
