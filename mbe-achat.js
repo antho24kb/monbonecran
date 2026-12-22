@@ -1,6 +1,26 @@
 /* Barre d'achat mobile des fiches techniques (04/12/2026).
    Visible une fois le bloc « Où acheter » dépassé, masquée dès qu'un autre bouton d'achat est à l'écran,
    refermable (mémorisé pour la session). Le clic est suivi par mbe-analytics.js (placement barre_mobile). */
+/* Couleurs des fiches techniques (accord avec l'accueil). Ici pour éviter de régénérer les 600 fiches. */
+(function () {
+  if (location.pathname.indexOf("/fiches/") !== 0) return;
+  var st = document.createElement("style");
+  st.textContent = ":root{--bg:#F3EBFF;--line:rgba(109,40,217,.22);--gold:#6D28D9;--gold2:#5B21B6;--accent:#6D28D9;--ink:#24143F;--muted:#5E5276}" +
+    "html{background:#F3EBFF}" +
+    "body{background:linear-gradient(180deg,#FFD9BF 0,#EADBFF 420px,#F6E4F4 60%,#FFE1CC 100%);color:var(--ink)}" +
+    "h1{color:#2A1070}h1::before{color:#C2410C}" +
+    "h2{color:#3B1A8F}h2::after{content:'';display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,#FF8A1F,#8B4DFF)}" +
+    ".card{background:linear-gradient(160deg,#fff 0,#FBF8FF 45%,#F1E8FF 100%);border-color:var(--line);box-shadow:0 14px 34px rgba(76,29,149,.14)}" +
+    "body .tv-photo{border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#FF8A1F,#8B4DFF) border-box;box-shadow:0 14px 34px rgba(76,29,149,.18)}" +
+    "th,body .ess dt{color:#6D28D9}th,td,body .ess>div{border-bottom-color:rgba(109,40,217,.14)}" +
+    ".card li a,.lk,.btn,body .fa-reg{background:#fff;border-color:var(--line)}" +
+    "body .fa-none{background:#F1E8FF}" +
+    "body main .buy,body main .fa-buy,body .achat-bar .buy{background:linear-gradient(135deg,#C2410C,#6D28D9);color:#fff;box-shadow:0 10px 24px rgba(109,40,217,.32)}" +
+    "body main .fa-buy small{color:#fff}" +
+    "body .achat-bar.on{background:rgba(249,245,255,.97)}";
+  document.head.appendChild(st);
+})();
+
 /* Barre d'achat : contenu centré et remonté du bord bas. Ici pour éviter de régénérer les fiches. */
 (function () {
   var st = document.createElement("style");
