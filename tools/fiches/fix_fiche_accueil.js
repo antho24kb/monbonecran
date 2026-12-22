@@ -43,7 +43,9 @@ const TV = {
     nom: "TCL C8L",
     ess: ["SQD-Mini LED (Super QLED)", "55, 65, 75, 85 et 98 pouces", "144 Hz", "Dolby Vision, HDR10+",
       "4 × HDMI 2.1", "Google TV"],
-    reglages: true, offres: []
+    reglages: true,
+    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "TCL C8L (2026)", url: "https://www.amazon.fr/dp/B0GTZS35X6?tag=antho24kb-21"},
+      {shop: "amazon", nom: "Amazon", size: 65, ref: "TCL C8L (2026)", url: "https://www.amazon.fr/dp/B0GTZLF677?tag=antho24kb-21"}]
   },
   "philips-oled811": {
     nom: "Philips OLED811",
