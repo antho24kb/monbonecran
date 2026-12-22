@@ -5,7 +5,7 @@
 (function () {
   var st = document.createElement("style");
   st.textContent = "@media(max-width:760px){body .achat-bar.on{justify-content:center;gap:12px;padding:12px 16px calc(24px + env(safe-area-inset-bottom))}" +
-    "body .achat-bar .t{flex:0 1 auto}body .achat-bar .t b{white-space:normal}body.bar-on main{padding-bottom:130px}}";
+    "body .achat-bar .t{flex:1;text-align:center}body .achat-bar .t b{white-space:normal}body.bar-on main{padding-bottom:130px}}";
   document.head.appendChild(st);
 })();
 
