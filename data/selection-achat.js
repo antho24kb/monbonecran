@@ -4,9 +4,6 @@
 (function () {
   "use strict";
   var entries = [
-    ["tcl-p7l", ["TCL", "P7L", "2026", "QLED", "Un QLED abordable pour les chaînes et le streaming."], 0, [55, 65], false, ["/reglages/tcl-p7l/"]],
-    ["philips-pqs8501", ["Philips", "PQS8501", "2026", "QLED", "Une TV QLED avec Ambilight."], 0, [55, 65], false],
-    ["tcl-p79l", ["TCL", "P79L", "2026", "QLED", "Un QLED abordable, aussi proposé en 65 pouces."], 0, [55, 65], false],
     ["lg-qned70", ["LG", "QNED70", "2026", "Mini LED", "Une première option Mini LED chez LG."], 1, [55, 65], false, ["/reglages/lg-qned70/"]],
     ["philips-pqs8601", ["Philips", "PQS8601", "2026", "QLED", "Ambilight et écran QLED."], 1, [55, 65], false],
     ["tcl-p8l", ["TCL", "P8L", "2026", "Mini LED", "Un modèle polyvalent pour les jeux et le streaming."], 1, [55, 65], true, ["/reglages/tcl-p8l/"]],
@@ -14,6 +11,9 @@
     ["samsung-qn70h", ["Samsung", "QN70H", "2026", "Mini LED", "Une entrée dans la gamme Neo QLED."], 1, [55, 65], false, ["/reglages/samsung-qn70h/"]],
     ["lg-qned82-2026", ["LG", "QNED82", "2026", "Mini LED", "Une option Mini LED avec VRR."], 1, [55, 65], true, ["/reglages/lg-qned82-2026/"]],
     ["philips-the-one-pqs9001", ["Philips", "The One PQS9001", "2026", "QLED", "Ambilight avec une entrée 4K à 120 Hz."], 1, [55, 65], true, ["/reglages/philips-the-one-pqs9001/"]],
+    ["tcl-p7l", ["TCL", "P7L", "2026", "QLED", "Un QLED abordable pour les chaînes et le streaming."], 1, [55, 65], false, ["/reglages/tcl-p7l/"]],
+    ["philips-pqs8501", ["Philips", "PQS8501", "2026", "QLED", "Une TV QLED avec Ambilight."], 1, [55, 65], false],
+    ["tcl-p79l", ["TCL", "P79L", "2026", "QLED", "Un QLED abordable, aussi proposé en 65 pouces."], 1, [55, 65], false],
     ["tcl-c7l", ["TCL", "C7L", "2026", "Mini LED", "Un Mini LED polyvalent pour le salon."], 2, [55, 65], true, ["/reglages/tcl-c7l/"]],
     ["lg-qned86-2026", ["LG", "QNED86", "2026", "Mini LED", "Un Mini LED avec Dolby Vision."], 2, [55, 65], true, ["/reglages/lg-qned86-2026/"]],
     ["samsung-qn80h", ["Samsung", "QN80H", "2026", "Mini LED", "Une option Neo QLED pour un salon lumineux."], 2, [55, 65], false, ["/reglages/samsung-qn80h/"]],

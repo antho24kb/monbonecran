@@ -503,14 +503,14 @@ body.is-flow footer{padding:0 12px 6px!important; font-size:.68rem!important}
   <div class="panel">
   <div class="progress" id="progress" hidden aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="crumbs" id="crumbs"></div>
-  <main id="stage" class="list"><button class="link" data-act="bback" type="button">‹ Retour</button><h2>Quel est votre budget ?</h2><div class="list"><button class="opt usage" type="button" data-act="budget" data-v="0"><b>Moins de 500 €</b><small>Entrée de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="1"><b>De 500 à 900 €</b><small>Milieu de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="2"><b>De 900 à 1 500 €</b><small>Bon rapport qualité/prix</small></button><button class="opt usage" type="button" data-act="budget" data-v="3"><b>De 1 500 à 2 500 €</b><small>Haut de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="4"><b>Plus de 2 500 €</b><small>Très haut de gamme</small></button></div><section class="card" data-seo="fiches-hub"><h2>Fiches techniques des TV</h2><p>Technologie, HDMI 2.1, HDR, dimensions et VESA, taille par taille : <a href="/fiches/">toutes les fiches techniques TV</a>.</p></section></main>
+  <main id="stage" class="list"><button class="link" data-act="bback" type="button">‹ Retour</button><h2>Quel est votre budget ?</h2><div class="list"><button class="opt usage" type="button" data-act="budget" data-v="1"><b>De 500 à 900 €</b><small>Milieu de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="2"><b>De 900 à 1 500 €</b><small>Bon rapport qualité/prix</small></button><button class="opt usage" type="button" data-act="budget" data-v="3"><b>De 1 500 à 2 500 €</b><small>Haut de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="4"><b>Plus de 2 500 €</b><small>Très haut de gamme</small></button></div><section class="card" data-seo="fiches-hub"><h2>Fiches techniques des TV</h2><p>Technologie, HDMI 2.1, HDR, dimensions et VESA, taille par taille : <a href="/fiches/">toutes les fiches techniques TV</a>.</p></section></main>
   <aside class="ad" aria-label="Espace publicitaire">Espace publicité (bannière)</aside>
   </div>
   <section class="seo" id="seo">
 <h1>Quelle TV choisir en 2026 ? La réponse en quatre questions</h1>
 <p>Mon Bon Écran vous guide pas à pas : votre budget, la taille de l'écran, votre usage (jeu vidéo ou non) puis la technologie. À la fin, vous obtenez jusqu’à trois modèles parmi nos 30 gammes de 2026, en 55 ou 65 pouces.</p>
 <h3>1. Votre budget</h3>
-<ul><li><b>Moins de 500 €</b> : entrée de gamme</li><li><b>De 500 à 900 €</b> : milieu de gamme</li><li><b>De 900 à 1 500 €</b> : bon rapport qualité/prix</li><li><b>De 1 500 à 2 500 €</b> : haut de gamme</li><li><b>Plus de 2 500 €</b> : très haut de gamme</li></ul>
+<ul><li><b>De 500 à 900 €</b> : milieu de gamme</li><li><b>De 900 à 1 500 €</b> : bon rapport qualité/prix</li><li><b>De 1 500 à 2 500 €</b> : haut de gamme</li><li><b>Plus de 2 500 €</b> : très haut de gamme</li></ul>
 <h3>2. La taille de l'écran</h3>
 <p>Plus on est loin de l'écran, plus la diagonale peut être grande. Nos repères :</p>
 <ul><li><b>55 pouces</b> : diagonale de 140 cm, environ 2 à 2,5 m du canapé</li><li><b>65 pouces</b> : diagonale de 165 cm, environ 2,5 à 3 m du canapé</li></ul>
@@ -895,6 +895,7 @@ function renderBuy() {
     h += buyBack() + "<h2>Quel est votre budget ?</h2>";
     h += '<div class="list">';
     BUDGETS.forEach(function (b, k) {
+      if (!k) return; /* plus aucune TV sous 500 € : tranche non proposée (22/12/2026) */
       h += '<button class="opt usage" type="button" data-act="budget" data-v="' + k + '"><b>' + b.l + "</b><small>" + b.h + "</small></button>";
     });
     h += "</div>";
@@ -1474,6 +1475,7 @@ function renderRank() {
     h += homeBack() + "<h2>Classements par budget</h2>";
     h += '<p class="note">Choisissez une tranche pour voir notre top 3.</p><div class="list">';
     BUDGETS.forEach(function (b, k) {
+      if (!k) return; /* plus aucune TV sous 500 € : tranche non proposée (22/12/2026) */
       h += '<button class="opt usage" type="button" data-act="rbud" data-v="' + k + '"><b>' + b.l + "</b><small>" + b.h + "</small></button>";
     });
     h += "</div>";

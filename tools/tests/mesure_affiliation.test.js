@@ -115,7 +115,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
   // 4. assistant : budget 500-900, 55", pas de jeu, je ne sais pas
   { const { ctx, page } = await newPage(browser, 'granted');
     await page.goto(BASE + '/choisir-sa-tele/'); await page.waitForTimeout(300);
-    await page.locator('[data-act=budget]').nth(1).click(); await page.waitForTimeout(400);
+    await page.locator('[data-act=budget]').nth(0).click(); await page.waitForTimeout(400);
     await page.locator('[data-act=bsize]').nth(0).click(); await page.waitForTimeout(400);  // depuis #125 : 55 puis 65 pouces
     await page.locator('[data-act=bnogame]').click(); await page.waitForTimeout(400);
     await page.locator('[data-act=btech]').first().click(); await page.waitForTimeout(600);
@@ -150,7 +150,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
   // 6. classements
   { const { ctx, page } = await newPage(browser, 'granted');
     await page.goto(BASE + '/classements-par-budget/'); await page.waitForTimeout(300);
-    await page.locator('[data-act=rbud]').nth(2).click(); await page.waitForTimeout(400);
+    await page.locator('[data-act=rbud]').nth(1).click(); await page.waitForTimeout(400);
     const b = page.locator('.pick a.buy');
     if (await b.count()) await clickAff(page, '.pick a.buy');
     else { await page.locator('.pick button[data-act=shops]').first().click(); await page.waitForTimeout(200); await clickAff(page, '.pick .shops:not([hidden]) a.shop'); }
