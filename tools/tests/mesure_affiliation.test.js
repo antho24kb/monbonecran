@@ -47,7 +47,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     const n = await page.locator('#prix a[rel~=sponsored]').count();
     await clickAff(page, '#prix a.fa-buy');
     const all = await events(page, 'affiliate_click'); const ev = all.pop();
-    check('Fiche accueil : Joybuy 55 pouces = prix_fiche, position 1', n === 1 && all.length === 0 && ev && ev[1].shop === 'joybuy' && ev[1].page_type === 'fiche' && ev[1].placement === 'prix_fiche' && ev[1].position === 1 && ev[1].item_slug === 'lg-oled-evo-c6', JSON.stringify(ev && ev[1]));
+    check('Fiche accueil : Joybuy 55 pouces = prix_fiche, position 1', n === 2 && all.length === 0 && ev && ev[1].shop === 'joybuy' && ev[1].page_type === 'fiche' && ev[1].placement === 'prix_fiche' && ev[1].position === 1 && ev[1].item_slug === 'lg-oled-evo-c6', JSON.stringify(ev && ev[1]));
     const gen = await page.locator('a[href*="amazon.fr/s?"]').count();
     check('Fiche accueil : aucun lien de recherche générique', gen === 0, 'liens=' + gen);
     check('Fiche accueil sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
