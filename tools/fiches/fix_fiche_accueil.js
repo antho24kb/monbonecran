@@ -48,7 +48,9 @@ const TV = {
     nom: "Philips OLED811",
     ess: ["OLED", "42, 48, 55, 65 et 77 pouces", "120 Hz (VRR jusqu'à 165 Hz)", "Dolby Vision 2 Max, HDR10, HDR10+, HLG",
       "4 × HDMI 2.1 (jusqu'à 4K 165 Hz)", "Titan OS"],
-    reglages: true, offres: []
+    reglages: true,
+    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Philips 55OLED811 (2026)",
+      url: "https://www.amazon.fr/dp/B0H346SZ5J?tag=antho24kb-21"}]
   },
   "samsung-qn80h": {
     nom: "Samsung QN80H",

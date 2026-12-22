@@ -25,6 +25,7 @@ vm.runInNewContext([
   grab(/var ED_OFFERS = \{[\s\S]*?\n\};/),
   grab(/var JOY_MID = [^\n]*/), grab(/function joyLink[^\n]*/),
   grab(/var JOY_URL = \{[\s\S]*?\n\};/),
+  grab(/var SANS_AMAZON = [^\n]*/), "this.SANS_AMAZON=SANS_AMAZON;",
   "this.ED_OFFERS=ED_OFFERS;this.JOY_URL=JOY_URL;this.edLink=edLink;this.joyLink=joyLink;"
 ].join("\n"), ctx);
 const H = u => u.replace(/&/g, "&amp;");
@@ -67,10 +68,33 @@ const CSS = "<style>.achat .buy,[data-seo=aff] .buy{display:flex;align-items:cen
   ".achat-bar .buy{flex:none;display:flex;align-items:center;min-height:44px;margin:0;padding:0 16px;background:#ff9900;color:#111;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none}" +
   ".achat-bar button{flex:none;width:36px;height:44px;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}body.bar-on main{padding-bottom:110px}}</style>";
 
+// modèle absent d'Amazon (SANS_AMAZON) : le premier marchand vérifié prend la place du bouton Amazon ; sans offre, aucun bouton
+function ficheSansAmazon(s, aff, nom, name, size) {
+  const o = others(name, size), m = o[0];
+  const lien = (x, i, bloc, cls, txt) => '<a class="' + cls + '" href="' + H(x.url) + '" ' + REL + ' data-shop="' + x.shop + '" data-l="' + esc(name + " " + x.size + " pouces") +
+    '"' + (bloc ? ' data-bloc="' + bloc + '" data-pos="' + (i + 1) + '"' : "") + ">" + txt + "</a>";
+  const mention = '<p class="aff">Liens d\'affiliation (' + [...new Set(o.map(x => x.nom))].join(", ") + ") : nous touchons une commission sur les achats, sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Prix et disponibilité à vérifier chez le marchand.</p>";
+  const txt = x => "Voir le prix chez " + x.nom + " · " + x.size + " pouces";
+  s = s.replace(aff, '<section class="card" data-seo="aff"><h2>Voir le prix du ' + esc(nom) + "</h2>" + (m
+    ? "<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d'acheter.</p>" + lien(m, 0, "", "buy", txt(m)) + mention
+    : "<p>Aucune offre vérifiée pour le " + esc(nom) + " chez nos marchands partenaires.</p>") + "</section>");
+  s = s.replace(new RegExp(B + "[\\s\\S]*?" + E), "");
+  if (!m) return s;
+  const lead = s.match(/<h1[^>]*>[\s\S]*?<\/h1>\s*<p class="lead">[\s\S]*?<\/p>/);
+  if (!lead) return null;
+  return s.replace(lead[0], lead[0] + B + CSS + '<section class="card achat" data-seo="achat"><h2>Où acheter le ' + esc(nom) + "&nbsp;?</h2>" +
+    '<p class="sub">Comparez le prix du moment chez un marchand.</p>' + o.map((x, i) => lien(x, i, "achat_haut", "buy", txt(x))).join("") + mention + "</section>" +
+    '<div class="achat-bar" role="complementary" aria-label="Acheter"><span class="t"><b>' + esc(name) + " " + m.size + "″</b>Lien affilié · sans surcoût</span>" +
+    lien(m, 0, "barre_mobile", "buy", "Voir le prix") + '<button type="button" aria-label="Fermer la barre d\'achat">×</button></div><script src="/mbe-achat.js" defer></script>' + E);
+}
+
 function fiche(rel, s) {
   if (s.indexOf("<!-- fiche-accueil:debut -->") >= 0) return null; // fiche réorganisée par fix_fiche_accueil.js
   const aff = s.match(/<section class="card" data-seo="aff">[\s\S]*?<\/section>/);
   if (!aff) return null;
+  const nom = (aff[0].match(/<h2>Voir le prix du ([^<]+)<\/h2>/) || [])[1], taille = rel.match(/^fiches\/[^/]+\/(\d+)\//);
+  const base = nom && (taille ? nom.replace(" " + taille[1] + " pouces", "") : nom);
+  if (ctx.SANS_AMAZON.includes(base)) return ficheSansAmazon(s, aff[0], nom, base, taille ? +taille[1] : 0);
   const href = aff[0].match(/href="(https:\/\/www\.amazon\.fr\/[^"]+)"/)[1];
   const lbl = aff[0].match(/data-l="([^"]+)"/)[1].replace(/&amp;/g, "&");
   const m = rel.match(/^fiches\/[^/]+\/(\d+)\/index\.html$/), size = m ? +m[1] : 0;

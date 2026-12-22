@@ -4,7 +4,8 @@ TAG='antho24kb-21'
 def rd(p): return open(os.path.join(R,p),encoding='utf-8').read()
 def wr(p,s): open(os.path.join(R,p),'w',encoding='utf-8').write(s)
 def esc(s): return html.escape(s,quote=True)
-def amazon(q): return 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(q)+'&amp;tag='+TAG
+DIRECT={'Philips OLED811 55 pouces TV':'B0H346SZ5J'} # pages produit fournies par Antho
+def amazon(q): return 'https://www.amazon.fr/dp/'+DIRECT[q]+'?tag='+TAG if q in DIRECT else 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(q)+'&amp;tag='+TAG
 CSS='.buy{display:block;text-align:center;background:#ff9900;color:#111;text-decoration:none;border-radius:999px;padding:13px 18px;font-weight:800;margin:10px 0 6px}.aff{font-size:12px;color:var(--muted);margin:0}'
 def buy_block(name,title_q,compact=False):
     a=amazon(title_q)

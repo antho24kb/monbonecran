@@ -3581,13 +3581,17 @@ var AMZ_ASIN = {
   "Hisense U7SE": "B0GKPTBTNP",
   "LG OLED evo C6": "B0GYQ4CYGZ",
   "LG OLED evo G6": "B0H374GQDY",
+  "Philips OLED811": {55: "B0H346SZ5J"},
   "Panasonic W95C": {55: "B0H8SBRRSB", 65: "B0H8SH5KNN", 75: "B0H8SGS77R", 86: "B0H8SQFG1F"},
   "Sony Bravia 7 II": {55: "B0H2JXW744", 65: "B0H2JSJ8QM", 75: "B0H2JZD8HX", 85: "B0H2K25NJ4"},
   "Samsung M80H": "B0H335S6NL",
   "Samsung QN80H": "B0GKGG7P9B",
   "Samsung S95H": "B0GKB89PMD"
 };
+/* Modèles absents d'Amazon : aucun bouton Amazon. */
+var SANS_AMAZON = ["TCL C7L"];
 function amzUrl(c, sz) {
+  if (SANS_AMAZON.indexOf(c[0] + " " + c[1]) >= 0) return "";
   var a = AMZ_ASIN[c[0] + " " + c[1]];
   if (a && typeof a === "object") a = a[sz]; /* un lien par taille quand on les a ; sinon recherche */
   var u = a ? "https://www.amazon.fr/dp/" + a : "https://www.amazon.fr/s?k=" + encodeURIComponent(c[0] + " " + c[1] + " " + sz + " pouces");
@@ -3595,7 +3599,9 @@ function amzUrl(c, sz) {
 }
 function buyLink(c) {
   var sz = BSIZES[state.bsize] ? BSIZES[state.bsize].rep : 55;
-  var u = amzUrl(c, sz);
+  var u = amzUrl(c, sz), j = joyFor(c, sz);
+  if (!u && j) u = joyLink(j.url);
+  if (!u) return "";
   return '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(c[0] + " " + c[1]) + '">Acheter</a>';
 }
 var CONSOLES = [
@@ -3888,9 +3894,9 @@ function pickCard(c, n, sz) {
   var ed = edFor(c, sz), jy = joyFor(c, sz), nm = esc(c[0] + " " + c[1]);
   var buyBtn = (ed || jy)
     ? '<button class="buy" type="button" data-act="shops" aria-expanded="false">Acheter</button>'
-    : '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + nm + '">Acheter</a>';
+    : u ? '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + nm + '">Acheter</a>' : "";
   var shops = (ed || jy)
-    ? '<div class="shops" hidden><a class="shop" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + nm + '"><span class="lg"><span class="lgt">Amazon</span></span><span class="info"><b>Amazon</b>Livraison rapide</span><span class="go">Voir</span></a>' +
+    ? '<div class="shops" hidden>' + (u ? '<a class="shop" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + nm + '"><span class="lg"><span class="lgt">Amazon</span></span><span class="info"><b>Amazon</b>Livraison rapide</span><span class="go">Voir</span></a>' : "") +
       (ed ? '<a class="shop" href="' + edLink(ed.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="' + nm + '"><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="96" height="27" loading="lazy"></span><span class="info"><b>' + (ed.size === sz ? "Ce modèle" : "Ce modèle en " + ed.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") +
       (jy ? '<a class="shop" href="' + joyLink(jy.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="' + nm + '"><span class="lg"><img src="/joybuy-logo.png" alt="Joybuy" width="74" height="20" loading="lazy"></span><span class="info"><b>' + (jy.size === sz ? "Ce modèle" : "Ce modèle en " + jy.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") + "</div>"
     : "";
@@ -4106,7 +4112,9 @@ function renderCmp() {
     row("Points faibles", function (m) { return cd(m, 4); });
     row("Fiche technique", function (m) { var d = f(m); return d ? '<a class="cmpf" href="' + esc(d.f) + '">Voir la fiche</a>' : "—"; });
     row("", function (m) {
-      var u = amzUrl(m.c, 55);
+      var u = amzUrl(m.c, 55), j = joyFor(m.c, 55);
+      if (!u && j) u = joyLink(j.url);
+      if (!u) return "—";
       return '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(m.c[0] + " " + m.c[1]) + '">Acheter</a>';
     });
     h += "</tbody></table>";
