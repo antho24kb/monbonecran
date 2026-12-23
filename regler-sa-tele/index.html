@@ -505,7 +505,7 @@ body.is-flow footer{padding:0 12px 6px!important; font-size:.68rem!important}
 </ul>
 <p>Pour le jeu vidéo, activez le mode Jeu de la télé : il réduit le retard à l'affichage. Ce sont des points de départ, pas une calibration à la sonde : ajustez selon votre pièce et vos goûts.</p>
 <h2>Réglages par marque</h2>
-<ul><li><a href="/reglages/samsung/">Réglage TV Samsung</a> : les menus de la marque et les 17 modèles détaillés</li><li><a href="/reglages/lg/">Réglage TV LG</a> : les menus de la marque et les 5 modèles détaillés</li><li><a href="/reglages/tcl/">Réglage TV TCL</a> : les menus de la marque et les modèles détaillés</li><li><a href="/reglages/philips/">Réglage TV Philips</a> : les modes d'image, l'Ambilight et les 29 modèles détaillés</li><li><a href="/reglages/hisense/">Réglage TV Hisense</a> : les modes d'image, les ports HDMI et les 25 modèles détaillés</li></ul>
+<ul><li><a href="/reglages/samsung/">Réglage TV Samsung</a> : les menus de la marque et les 17 modèles détaillés</li><li><a href="/reglages/lg/">Réglage TV LG</a> : les menus de la marque et les 5 modèles détaillés</li><li><a href="/reglages/tcl/">Réglage TV TCL</a> : les menus de la marque et les modèles détaillés</li><li><a href="/reglages/philips/">Réglage TV Philips</a> : les modes d'image, l'Ambilight et les 29 modèles détaillés</li><li><a href="/reglages/hisense/">Réglage TV Hisense</a> : les modes d'image, les ports HDMI et les 25 modèles détaillés</li><li><a href="/reglages/sony/">Réglage TV Sony</a> : les modes d'image, les ports HDMI et les 18 modèles détaillés</li><li><a href="/reglages/panasonic/">Réglage TV Panasonic</a> : les modes d'image, les options à couper et les 31 modèles détaillés</li><li><a href="/reglages/xiaomi/">Réglage TV Xiaomi</a> : les modes d'image, les tailles en 144 Hz et les 13 modèles détaillés</li></ul>
 <h2>Trois usages, trois jeux de réglages</h2>
 <ul><li><b>Cinéma</b> : films et séries, pièce plutôt sombre</li><li><b>Jeu vidéo</b> : console ou PC, réactivité maximale</li><li><b>Sport en direct</b> : mouvements rapides, pièce éclairée</li></ul>
 <h2>Console de jeu ou box</h2>
@@ -2027,22 +2027,22 @@ var VERIFIED = {
     unverified: true,
     path: "Réglages rapides > Paramètres > Affichage et son > Image",
     items: [
-      {name: "Mode de l'image", val: "Expert"},
+      {name: "Mode de l'image", val: "Professionnel (mode de référence)"},
       {name: "Mode d'image automatique", val: "Non"},
       {name: "Capteur de lumière", val: "Non"},
-      {name: "Luminosité (SDR)", val: "45"},
+      {name: "Luminosité (SDR)", val: "Minimum pour environ 200 nits sur le modèle mesuré, à adapter à la pièce"},
       {name: "Luminosité (HDR / Dolby Vision)", val: "Maximum"},
       {name: "Contraste", val: "90"},
-      {name: "Gamma", val: "-1"},
+      {name: "Gamma", val: "0 en pièce modérée, -2 en pièce sombre"},
       {name: "Niveau de noir", val: "50"},
-      {name: "Réglage des noirs", val: "Bas"},
+      {name: "Réglage des noirs", val: "Désactivé"},
       {name: "Amélioration avancée des contrastes", val: "Non"},
-      {name: "Luminosité maximale", val: "Moyen"},
+      {name: "Luminosité maximale", val: "Élevé"},
       {name: "Couleurs", val: "50"},
       {name: "Teinte", val: "0"},
-      {name: "Temp. couleur", val: "Chaud"},
+      {name: "Temp. couleur", val: "Expert 1 en SDR / Expert 2 en HDR"},
       {name: "Couleur naturelle", val: "Non"},
-      {name: "Netteté", val: "Min (0)"},
+      {name: "Netteté", val: "50 (valeur neutre), 60 pour une source basse résolution"},
       {name: "Réduction du bruit aléatoire", val: "Non"},
       {name: "Réduction du bruit numérique", val: "Non"},
       {name: "Dégradé lissé", val: "Bas"},
@@ -2070,7 +2070,7 @@ var VERIFIED = {
     items: [
       {name: "Mode d'image", val: "Professionnel (Dolby Vision : « Dolby Vision sombre » en pièce noire, « lumineux » en journée)"},
       {name: "Capteur de lumière ambiante", val: "Non / Désactivé"},
-      {name: "Luminosité", val: "SDR : 7 à 9 en pièce noire (≈100 nits), 18 (≈200 nits) en pièce éclairée, jusqu'à 100 en journée / HDR : Max"},
+      {name: "Luminosité", val: "SDR : 4 pour environ 200 nits sur le modèle mesuré, à adapter à la pièce / HDR : Maximum"},
       {name: "Contraste", val: "90"},
       {name: "Gamma", val: "0 (SDR, proche de 2.2) ou -2 (pièce noire, proche de 2.4) / 0 (HDR)"},
       {name: "Niveau de noir", val: "50"},
@@ -2079,9 +2079,9 @@ var VERIFIED = {
       {name: "Luminosité maximale", val: "Élevé"},
       {name: "Couleur", val: "50"},
       {name: "Teinte", val: "0"},
-      {name: "Température de couleur", val: "Expert 1 (SDR) / Expert 1 ou 2 (HDR)"},
+      {name: "Température de couleur", val: "Expert 1 (SDR) / Expert 2 (HDR)"},
       {name: "Couleur vive", val: "Non"},
-      {name: "Netteté", val: "60 (valeur par défaut)"},
+      {name: "Netteté", val: "50 (valeur neutre), 60 pour une source basse résolution"},
       {name: "Reality Creation", val: "Non (utile seulement pour du contenu basse résolution)"},
       {name: "Réduction du bruit aléatoire / numérique", val: "Non"},
       {name: "Dégradé lisse", val: "Bas"},
@@ -2089,7 +2089,7 @@ var VERIFIED = {
       {name: "Fluidité", val: "1 (ou Non)"},
       {name: "Clarté (mouvement)", val: "Non / Min"},
       {name: "Mappage des tons HDR", val: "Gradation préférée (ou Luminosité préférée pour une image plus lumineuse)"},
-      {name: "Mode Film", val: "Haut"},
+      {name: "Mode Film", val: "Auto"},
       {name: "Gradation locale (Local Dimming)", val: "Élevé (Bravia 7 et 9 de 2024) / Moyen (modèles RGB Mini LED : Bravia 7 II et 9 II)"}
     ]
   },
@@ -3110,7 +3110,7 @@ function guideFor(brand, model, year) {
   return GUIDES[k] || GUIDE_ONLY[k] || "";
 }
 /* Navigation depuis une fiche « non documentée » : jamais d'impasse (page de la marque, modèles documentés de la marque). */
-var HUB_PAGES = {"Samsung": "/reglages/samsung/", "LG": "/reglages/lg/", "TCL": "/reglages/tcl/", "Philips": "/reglages/philips/", "Hisense": "/reglages/hisense/"};
+var HUB_PAGES = {"Samsung": "/reglages/samsung/", "LG": "/reglages/lg/", "TCL": "/reglages/tcl/", "Philips": "/reglages/philips/", "Hisense": "/reglages/hisense/", "Sony": "/reglages/sony/", "Panasonic": "/reglages/panasonic/", "Xiaomi": "/reglages/xiaomi/"};
 function documentedModels(brand, exceptModel) {
   var out = [], seen = {}, ms = (BRANDS[brand] && BRANDS[brand].models) || {};
   Object.keys(ms).sort().reverse().forEach(function (y) {
