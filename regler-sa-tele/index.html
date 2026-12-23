@@ -4358,28 +4358,21 @@ var navDir = "fwd", firstRender = true, keepScroll = false;
 var ROUTES = {buy: "/choisir-sa-tele/", set: "/regler-sa-tele/", rank: "/classements-par-budget/", cmp: "/comparateur/", tech: "/guide-des-technologies/"};
 var ROUTE_TITLES = {
   "/": "Mon Bon Écran – Choisir et régler sa télé",
-  "/choisir-sa-tele/": "Quelle TV choisir en 2026 ? 4 questions | Mon Bon Écran",
-  "/regler-sa-tele/": "Meilleur réglage image TV : guide par modèle | Mon Bon Écran",
-  "/classements-par-budget/": "Meilleure TV qualité-prix par budget : top 3 | Mon Bon Écran",
-  "/comparateur/": "Comparateur de téléviseurs : 2 à 3 modèles | Mon Bon Écran",
-  "/guide-des-technologies/": "Guide TV : LED, QLED, Mini LED, OLED | Mon Bon Écran"
+  "/choisir-sa-tele/": "Quelle TV choisir en 2026 ? Guide d'achat en 4 questions",
+  "/regler-sa-tele/": "Meilleur réglage image TV : Samsung, LG, TCL, Hisense, Sony",
+  "/classements-par-budget/": "Meilleure TV 2026 par budget : top 3 qualité-prix | Mon Bon Écran",
+  "/comparateur/": "Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte",
+  "/guide-des-technologies/": "OLED, QLED, Mini LED ou LED : quelle TV acheter ? | Mon Bon Écran"
 };
 var ROUTE_MODE = {};
 Object.keys(ROUTES).forEach(function (k) { ROUTE_MODE[ROUTES[k]] = k; });
 var CAN_ROUTE = /^https?:$/.test(location.protocol) && /^(www\.)?monbonecran\.fr$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 function normPath(p) { p = p.replace(/index\.html$/, ""); return p.slice(-1) === "/" ? p : p + "/"; }
-/* Dès qu'un modèle est choisi, l'adresse devient celle de sa page dédiée : /reglages/<marque>-<modèle>/ */
+/* L'outil garde sa seule vraie adresse à toutes les étapes : les chemins /reglages/<marque>/… n'existent pas tous. */
 function pathFor(s) {
-  if (s.mode === "set") return "/reglages/";
-  if (s.mode === "tv") {
-    var p = "/reglages/";
-    if (s.brand) p += ficheSlug(s.brand) + "/";
-    if (s.model && s.model !== "Autre modèle") p += ficheSlug(s.model) + "/";
-    if (s.usage) p += ficheSlug(s.usage) + "/";
-    return p;
-  }
-  var m = s.mode; if (!m) return "/";
-  if (m === "dev") return "/reglages/";
+  var m = s.mode;
+  if (!m) return "/";
+  if (m === "set" || m === "tv" || m === "dev") return "/regler-sa-tele/";
   return ROUTES[m] || "/";
 }
 function ficheSlug(v) { return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
