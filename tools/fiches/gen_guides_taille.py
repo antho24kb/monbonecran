@@ -113,7 +113,8 @@ def fiche(slug, t):
 
 def lignes(slug, t):
     """Caractéristiques de la page de la taille (tableau th/td)."""
-    return {k: v for k, v in re.findall(r'<tr><th[^>]*>(.*?)</th><td[^>]*>(.*?)</td></tr>', lire(fiche(slug, t) + 'index.html'), re.S)}
+    page = re.sub(r'<!-- conseils:comparer -->.*?<!-- conseils:comparer-fin -->', '', lire(fiche(slug, t) + 'index.html'), flags=re.S)
+    return {k: v for k, v in re.findall(r'<tr><th[^>]*>(.*?)</th><td[^>]*>(.*?)</td></tr>', page, re.S)}
 
 
 def offres(slug, t):
