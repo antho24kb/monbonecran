@@ -30,7 +30,7 @@ choix=[
      "Pas de HDR10+. En plein jour, une Mini LED est mieux adaptée."),
     ('philips-oled761', "L'OLED le plus accessible", 'oled-accessible',
      "Des noirs OLED, un Ambilight sur trois côtés, Dolby Vision et HDR10+. Un bon choix pour des films en soirée sans viser le haut de gamme.",
-     "Son de 20 W. La fiche ne précise pas la 4K à 120 Hz : pour une console récente, préférez le LG C6."),
+     "Son de 20 W. Philips ne précise pas la 4K à 120 Hz sur sa fiche, mais un test publié du modèle mentionne ce mode."),
     ('tcl-c7l', 'Salon lumineux et sport', 'salon-lumineux',
      "Le rétroéclairage Mini LED convient mieux à une pièce claire qu'un OLED. Dalle 144 Hz, Dolby Vision, HDR10+ et Google TV.",
      "Un léger halo peut apparaître autour des objets clairs sur fond noir, comme sur les autres Mini LED."),
