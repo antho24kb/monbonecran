@@ -5,10 +5,12 @@ Pages /reglages/ et guide PS5 : ligne « Par Mon Bon Écran · Mis à jour le �
 Fiches (principales et par taille) : « Caractéristiques mises à jour le … » dans la note de bas de page.
 Données structurées TechArticle : auteur (Mon Bon Écran), dateModified = date affichée,
 mainEntityOfPage = canonique de la page.
+Fiches : le sujet (« about ») est un Thing « Marque Modèle », comme sur /reglages/. Jamais de type Product : sans offre ni
+avis, Google le signale en erreur critique (« Il faut indiquer "offers", "review", ou "aggregateRating" »).
 
 La date est celle du dernier changement de CONTENU lu dans l'historique git : réglages (noms et valeurs) ou
 tableau de caractéristiques. Retouches de forme, liens, boutons d'achat et maillage ne comptent pas.
-Pages gelées (pages-gelees.json) et anciennes URL /fiches/<marque>/<modèle>/ jamais modifiées. Idempotent.
+Pages gelées (pages-gelees.json) jamais modifiées ; anciennes URL /fiches/<marque>/<modèle>/ : sujet seulement. Idempotent.
 Usage : python3 tools/fiches/fix_signature.py
 """
 import collections, datetime, glob, html, json, os, re, subprocess
@@ -85,6 +87,14 @@ def ld(s, date):
     return re.sub(r'(<script type="application/ld\+json"[^>]*>)(.*?)</script>', f, s, flags=re.S)
 
 
+def sujet(s):
+    def f(m):
+        ma, mo = json.loads(m.group(1)), json.loads(m.group(2))
+        nom = mo if mo.lower().startswith(ma.lower() + ' ') else ma + ' ' + mo
+        return '"about":' + json.dumps({"@type": "Thing", "name": nom}, ensure_ascii=False, separators=(',', ':'))
+    return re.sub(r'"about":\{"@type":"Product","brand":\{"@type":"Brand","name":("(?:[^"\\]|\\.)*")\},"name":("(?:[^"\\]|\\.)*")\}', f, s)
+
+
 def main():
     P = [os.path.relpath(f, R) for f in glob.glob(R + '/reglages/*/index.html') + glob.glob(R + '/fiches/*/index.html') + glob.glob(R + '/fiches/*/*/index.html') + [R + '/regler-sa-tv-pour-la-ps5/index.html']]
     P = [p for p in sorted(P) if '/' + p[:-10] not in GELEES and not (p.count('/') == 3 and not p.split('/')[2].isdigit())]
@@ -100,9 +110,14 @@ def main():
         else:
             a = 'Fiche vérifiée à partir de la source officielle du fabricant.'
             s = re.sub(re.escape(a) + r'( Caractéristiques mises à jour le <time.*?</time>\.)?', lambda _: a + ' Caractéristiques mises à jour le <time datetime="%s">%s</time>.' % (d, fr(d)), s, count=1)
-            if 'Caractéristiques mises à jour le <time' not in s: sans.append(p); continue
-        s = ld(s, d)
+            s = sujet(s)
+            if 'Caractéristiques mises à jour le <time' not in s: sans.append(p); d = None
+        if d: s = ld(s, d)
         if s != o: open(R + '/' + p, 'w', encoding='utf-8', newline='').write(s); n += 1
+    for f in glob.glob(R + '/fiches/*/*/index.html'):  # anciennes URL : seul le sujet est corrigé
+        if os.path.relpath(f, R) in D: continue
+        o = open(f, encoding='utf-8', newline='').read(); s = sujet(o)
+        if s != o: open(f, 'w', encoding='utf-8', newline='').write(s); n += 1
     print('pages', len(P), '| modifiées', n, '| sans emplacement', len(sans), sans[:8])
     print('réglages', sorted(collections.Counter(D[p] for p in P if not p.startswith('fiches/')).items()))
     print('fiches', sorted(collections.Counter(D[p] for p in P if p.startswith('fiches/')).items()))
