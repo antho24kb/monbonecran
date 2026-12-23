@@ -99,7 +99,7 @@ function seoBuy(d) {
 }
 function seoRank(d) {
   return `<h1>Meilleure TV qualité-prix : notre top 3 pour chaque budget</h1>
-<p>Notre top 3 pour chacune des cinq tranches de prix, avec les atouts de chaque modèle et une note indicative lorsqu’elle est disponible. Les prix varient selon la taille et les promotions : vérifiez toujours chez le marchand.</p>
+<p>Notre top 3 pour chacune des quatre tranches de prix, avec les atouts de chaque modèle et une note indicative lorsqu’elle est disponible. Les prix varient selon la taille et les promotions : vérifiez toujours chez le marchand.</p>
 ${d.ranks.map(r => `<h3>${esc(r.l)} (${esc(r.h.toLowerCase())})</h3>
 <ol>${r.picks.map(p => `<li><b>${lk(d, p.name)}</b>${p.score ? " (note " + esc(fr(p.score)) + ")" : ""} : ${esc(p.line)}</li>`).join("")}</ol>`).join("\n")}
 <h3>Comment lire les notes</h3>
