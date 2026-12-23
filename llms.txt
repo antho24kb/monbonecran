@@ -15,6 +15,7 @@ Le site est indépendant et n'est pas affilié aux fabricants de téléviseurs c
 - [Accueil](https://monbonecran.fr/) : accès à « Trouver sa télé » et à « Identifier mon modèle ».
 - [Trouver sa télé](https://monbonecran.fr/choisir-sa-tele/) : quatre questions (budget, taille, jeu vidéo, technologie) pour obtenir un top 3.
 - [Classements par budget](https://monbonecran.fr/classements-par-budget/) : repères pour choisir selon son budget.
+- [Meilleure TV 55 pouces](https://monbonecran.fr/meilleures-tv/55-pouces/) : 7 modèles de 2026 selon l'usage, et le tableau des TV 55 pouces de la sélection.
 - [Comparateur](https://monbonecran.fr/comparateur/) : comparer les caractéristiques de deux ou trois téléviseurs.
 - [Guide des technologies](https://monbonecran.fr/guide-des-technologies/) : LED, QLED, Mini LED et OLED expliqués.
 
