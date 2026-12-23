@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pages marque /reglages/samsung/, /reglages/lg/, /reglages/tcl/ (04/12/2026), /reglages/philips/ (23/12/2026).
+"""Pages marque /reglages/samsung/, /reglages/lg/, /reglages/tcl/ (04/12/2026), /reglages/philips/ et /reglages/hisense/ (23/12/2026).
 
 Le tableau « Réglages <marque> par modèle » ne listait qu'une partie des pages /reglages/<marque>-*/
 (TCL : seulement le C8K). Ce script ajoute une ligne pour chaque page de réglages existante de la marque
@@ -10,7 +10,7 @@ Aucune page créée ni supprimée, aucune URL changée. Idempotent.
 import os, re, sys, html
 
 R = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-BRANDS = {'samsung': 'Samsung', 'lg': 'LG', 'tcl': 'TCL', 'philips': 'Philips'}
+BRANDS = {'samsung': 'Samsung', 'lg': 'LG', 'tcl': 'TCL', 'philips': 'Philips', 'hisense': 'Hisense'}
 
 
 def rd(p): return open(os.path.join(R, p), encoding='utf-8').read()
