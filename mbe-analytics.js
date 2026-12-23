@@ -418,11 +418,18 @@
   style.textContent = 'html:not(.mbe-tv-buy-eligible) [data-seo="aff"],' +
     'html:not(.mbe-tv-buy-eligible) [data-seo="achat"],' +
     'html:not(.mbe-tv-buy-eligible) .achat-bar,' +
-    'html:not(.mbe-tv-buy-eligible) a[rel~="sponsored"] {display:none!important}' +
+    'html:not(.mbe-tv-buy-eligible) a[rel~="sponsored"]:not(.accgo) {display:none!important}' +
     'html:not(.mbe-tv-buy-eligible) body.bar-on main {padding-bottom:revert}';
   document.head.appendChild(style);
 
   var script = document.createElement("script");
   script.src = "/data/selection-achat.js";
   document.head.appendChild(script);
+
+  /* Accessoires : seulement sur les pages de réglages d'un modèle (pas les pages de marque). */
+  if (/^\/reglages\/[^/]+-[^/]+\//.test(location.pathname)) {
+    var acc = document.createElement("script");
+    acc.src = "/mbe-accessoires.js";
+    document.head.appendChild(acc);
+  }
 })();

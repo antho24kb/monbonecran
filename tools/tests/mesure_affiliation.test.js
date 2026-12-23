@@ -184,6 +184,25 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check('Amazon recherche + taille 77', r[2].shop === 'amazon' && r[2].item_size === '77' && r[2].item_label === 'Samsung S95H 77 pouces', JSON.stringify(r[2]));
     check('Amazon ASIN, taille inconnue', r[3].shop === 'amazon' && r[3].item_size === '' && r[3].item_slug === 'lg-oled-evo-c6', JSON.stringify(r[3]));
     await ctx.close(); }
+  // 9. accessoires des pages de réglages (mbe-accessoires.js)
+  { const { ctx, page } = await newPage(browser, 'granted');
+    const etat = () => page.evaluate(() => {
+      const vu = s => [...document.querySelectorAll(s)].filter(a => a.getClientRects().length).length;
+      return { bloc: document.querySelectorAll('#accessoires').length, noms: [...document.querySelectorAll('#accessoires .acct b')].map(b => b.textContent).join(', '), acc: vu('#accessoires a.accgo'), tele: vu('a[rel~=sponsored]:not(.accgo)') };
+    });
+    await page.goto(BASE + '/reglages/tcl-c89l/'); await page.waitForTimeout(500);
+    let r = await etat();
+    check('Réglages hors sélection : 3 accessoires, aucun bouton télé', r.bloc === 1 && r.acc === 3 && r.tele === 0 && /^Câble HDMI 2\.1/.test(r.noms), JSON.stringify(r));
+    await clickAff(page, '#accessoires a.accgo');
+    const ev = (await events(page, 'affiliate_click')).map(x => x[1]);
+    check('Clic accessoire mesuré', ev.length === 1 && ev[0].item_type === 'accessoire' && ev[0].placement === 'accessoires' && ev[0].position === 1 && ev[0].item_size === '' && ev[0].page_type === 'reglages', JSON.stringify(ev[0]));
+    await page.goto(BASE + '/reglages/samsung-s95h/'); await page.waitForTimeout(500); r = await etat();
+    check('Réglages dans la sélection : boutons télé conservés', r.bloc === 1 && r.acc === 3 && r.tele >= 2, JSON.stringify(r));
+    await page.goto(BASE + '/reglages/samsung-cu700c/'); await page.waitForTimeout(500); r = await etat();
+    check('Télé sans HDMI 2.1 : pas de câble conseillé', r.bloc === 1 && /^Multiprise/.test(r.noms), JSON.stringify(r));
+    for (const u of ['/reglages/samsung/', '/fiches/tcl-c89l/', '/regler-sa-tele/']) { await page.goto(BASE + u); await page.waitForTimeout(400); r = await etat(); check('Pas de bloc accessoires sur ' + u, r.bloc === 0, JSON.stringify(r)); }
+    check('Accessoires : aucune erreur JS', page.errors.length === 0, page.errors.join(' | '));
+    await ctx.close(); }
   await browser.close();
   console.log(results.join('\n')); console.log(fail ? fail + ' échec(s)' : 'Tous les tests passent');
   process.exit(fail ? 1 : 0);
