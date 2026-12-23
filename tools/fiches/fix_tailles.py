@@ -11,7 +11,7 @@ import glob, html, os, re
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 txt = lambda s: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s))).strip()
 lire = lambda p: open(os.path.join(R, p), encoding='utf-8', newline='').read()
-STYLE = '<style>#tailles .tw{overflow-x:auto}#tailles th,#tailles td{width:auto;padding:11px 6px 11px 0;font-size:15px}#tailles thead th{font-size:13px;vertical-align:bottom}#tailles tbody th{white-space:nowrap;font-size:15px}#tailles tbody a{display:inline-block;padding:6px 10px 6px 0;margin:-6px 0}</style>'
+STYLE = '<style>#tailles .tw{overflow-x:auto}#tailles th,#tailles td{width:auto;padding:11px 6px 11px 0;font-size:15px}#tailles thead th{font-size:13px;vertical-align:bottom}#tailles tbody th{white-space:nowrap;font-size:15px}#tailles tbody a{display:inline-block;padding:6px 0;margin:-6px 0}</style>'
 
 
 def lignes(s):
@@ -40,7 +40,7 @@ def main():
                 r = lignes(lire('fiches/%s/%s/index.html' % (m, t)))
                 d = avec_pied(r.get('Dimensions'), 'mm'); p = avec_pied(r.get('Poids'), 'kg'); v = r.get('VESA', ''); v = v[:-2].strip() if v.endswith('mm') else ''
                 ok = ok or bool(d or p or v); mur = mur or bool(v); pied2 = pied2 or '/' in d or ' ou ' in d; vides += (not d) + (not p) + (not v)
-                L.append('<tr><th scope="row"><a href="/fiches/%s/%s/">%s″</a></th><td>%s</td><td>%s</td><td>%s</td></tr>' % (m, t, t, html.escape(d).replace(' × ', ' ×&nbsp;') or '—', html.escape(p) + '&nbsp;kg' if p else '—', html.escape(v).replace(' × ', '&nbsp;×&nbsp;') or '—'))
+                L.append('<tr><th scope="row"><a href="/fiches/%s/%s/">%s″</a></th><td>%s</td><td>%s</td><td>%s</td></tr>' % (m, t, t, re.sub(r'(?<=\d) (?=\d{3})', '&nbsp;', html.escape(d)).replace(' × ', ' ×&nbsp;') or '—', html.escape(p) + '&nbsp;kg' if p else '—', html.escape(v).replace(' × ', '&nbsp;×&nbsp;') or '—'))
             if ok:
                 b = ('<!-- tailles:debut -->' + STYLE + '<section class="card" id="tailles"><h2>Dimensions, poids et VESA par taille</h2><div class="tw"><table><thead><tr><th scope="col">Taille</th><th scope="col">Dimensions (mm)</th><th scope="col">Poids</th><th scope="col">VESA (mm)</th></tr></thead><tbody>'
                      + ''.join(L) + '</tbody></table></div><p class="note">Largeur × hauteur × profondeur, avec le pied.' + (' Deux hauteurs : le pied se règle.' if pied2 else '') + (' «\u00a0—\u00a0»\u00a0: valeur non précisée.' if any('—' in x for x in L) else '')
