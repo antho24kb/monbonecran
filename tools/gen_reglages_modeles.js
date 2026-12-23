@@ -9,7 +9,7 @@ const SITE = "https://monbonecran.fr";
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slugify = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const MARK = "<!-- page générée : tools/gen_reglages_modeles.js -->";
-const HUBS = { Samsung: "samsung", LG: "lg", TCL: "tcl", Philips: "philips", Hisense: "hisense" };
+const HUBS = { Samsung: "samsung", LG: "lg", TCL: "tcl", Philips: "philips", Hisense: "hisense", Sony: "sony", Panasonic: "panasonic", Xiaomi: "xiaomi" };
 const today = new Date().toISOString().slice(0, 10);
 /* Bloc « Voir le prix » (lien d'affiliation Amazon, signalé) et lien vers la fiche technique : conservés à chaque régénération. */
 const AMAZON_TAG = "antho24kb-21";
