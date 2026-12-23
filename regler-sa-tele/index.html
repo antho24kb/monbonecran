@@ -505,7 +505,7 @@ body.is-flow footer{padding:0 12px 6px!important; font-size:.68rem!important}
 </ul>
 <p>Pour le jeu vidéo, activez le mode Jeu de la télé : il réduit le retard à l'affichage. Ce sont des points de départ, pas une calibration à la sonde : ajustez selon votre pièce et vos goûts.</p>
 <h2>Réglages par marque</h2>
-<ul><li><a href="/reglages/samsung/">Réglage TV Samsung</a> : les menus de la marque et les 17 modèles détaillés</li><li><a href="/reglages/lg/">Réglage TV LG</a> : les menus de la marque et les 5 modèles détaillés</li><li><a href="/reglages/tcl/">Réglage TV TCL</a> : les menus de la marque et les modèles détaillés</li><li><a href="/reglages/philips/">Réglage TV Philips</a> : les modes d'image, l'Ambilight et les 29 modèles détaillés</li></ul>
+<ul><li><a href="/reglages/samsung/">Réglage TV Samsung</a> : les menus de la marque et les 17 modèles détaillés</li><li><a href="/reglages/lg/">Réglage TV LG</a> : les menus de la marque et les 5 modèles détaillés</li><li><a href="/reglages/tcl/">Réglage TV TCL</a> : les menus de la marque et les modèles détaillés</li><li><a href="/reglages/philips/">Réglage TV Philips</a> : les modes d'image, l'Ambilight et les 29 modèles détaillés</li><li><a href="/reglages/hisense/">Réglage TV Hisense</a> : les modes d'image, les ports HDMI et les 25 modèles détaillés</li></ul>
 <h2>Trois usages, trois jeux de réglages</h2>
 <ul><li><b>Cinéma</b> : films et séries, pièce plutôt sombre</li><li><b>Jeu vidéo</b> : console ou PC, réactivité maximale</li><li><b>Sport en direct</b> : mouvements rapides, pièce éclairée</li></ul>
 <h2>Console de jeu ou box</h2>
@@ -3110,7 +3110,7 @@ function guideFor(brand, model, year) {
   return GUIDES[k] || GUIDE_ONLY[k] || "";
 }
 /* Navigation depuis une fiche « non documentée » : jamais d'impasse (page de la marque, modèles documentés de la marque). */
-var HUB_PAGES = {"Samsung": "/reglages/samsung/", "LG": "/reglages/lg/", "TCL": "/reglages/tcl/", "Philips": "/reglages/philips/"};
+var HUB_PAGES = {"Samsung": "/reglages/samsung/", "LG": "/reglages/lg/", "TCL": "/reglages/tcl/", "Philips": "/reglages/philips/", "Hisense": "/reglages/hisense/"};
 function documentedModels(brand, exceptModel) {
   var out = [], seen = {}, ms = (BRANDS[brand] && BRANDS[brand].models) || {};
   Object.keys(ms).sort().reverse().forEach(function (y) {
