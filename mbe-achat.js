@@ -82,19 +82,33 @@
 (function () {
   if (!window.fetch) return;
   fetch("/data/prix.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (prix) {
+    function frais(a) {
+      var q = new URL(a.href, location.href).searchParams, dest = q.get("url") || q.get("ued");
+      var e = dest && prix[dest.split("?")[0]];
+      return e && Date.now() - Date.parse(e.releve) < 48 * 3600e3 ? e : null;
+    }
+    function texte(montant) {
+      return "À partir de " + Math.round(montant).toLocaleString("fr-FR", {style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 0});
+    }
     function poser() {
+      /* encart LG de l'accueil : un seul prix par modèle (le plus bas), au-dessus des boutons de taille */
+      Array.prototype.forEach.call(document.querySelectorAll(".lgp-b:not([data-prix])"), function (bloc) {
+        bloc.setAttribute("data-prix", "");
+        var tous = Array.prototype.map.call(bloc.querySelectorAll("a"), frais).filter(Boolean);
+        if (!tous.length) return;
+        var p = document.createElement("p");
+        p.className = "lgp-prix";
+        p.style.cssText = "margin:10px 0 0;font-weight:800;font-size:1.1rem;color:#A50034";
+        p.textContent = texte(Math.min.apply(null, tous.map(function (e) { return e.prix; })));
+        bloc.parentNode.insertBefore(p, bloc);
+      });
       Array.prototype.forEach.call(document.querySelectorAll('a[rel~="sponsored"]:not([data-prix])'), function (a) {
         a.setAttribute("data-prix", "");
-        var q = new URL(a.href, location.href).searchParams, dest = q.get("url") || q.get("ued");
-        var e = dest && prix[dest.split("?")[0]];
-        if (!e || !(Date.now() - Date.parse(e.releve) < 48 * 3600e3)) return;
+        var e = !a.closest(".lgp-b") && frais(a);
+        if (!e) return;
         var s = document.createElement("small");
         s.style.cssText = "display:block;width:100%;font-size:12px;font-weight:600;line-height:1.3";
-        var montant = e.prix.toLocaleString("fr-FR", {style: "currency", currency: "EUR"}),
-          jour = new Date(e.releve).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit", timeZone: "Europe/Paris"});
-        /* boutons de taille de l'encart LG de l'accueil : trop étroits pour la mention complète */
-        s.textContent = a.closest(".lgp-b") ? montant + " · " + jour : montant + " en " + e.taille + "″ · relevé le " + jour + ", hors livraison";
-        if (a.closest(".lgp-b")) { s.style.color = "#fff"; s.style.fontSize = "11px"; }
+        s.textContent = texte(e.prix);
         a.style.flexWrap = "wrap";
         a.appendChild(s);
       });
