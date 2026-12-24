@@ -90,8 +90,11 @@
         if (!e || !(Date.now() - Date.parse(e.releve) < 48 * 3600e3)) return;
         var s = document.createElement("small");
         s.style.cssText = "display:block;width:100%;font-size:12px;font-weight:600;line-height:1.3";
-        s.textContent = e.prix.toLocaleString("fr-FR", {style: "currency", currency: "EUR"}) + " en " + e.taille + "″ · relevé le " +
-          new Date(e.releve).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit", timeZone: "Europe/Paris"}) + ", hors livraison";
+        var montant = e.prix.toLocaleString("fr-FR", {style: "currency", currency: "EUR"}),
+          jour = new Date(e.releve).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit", timeZone: "Europe/Paris"});
+        /* boutons de taille de l'encart LG de l'accueil : trop étroits pour la mention complète */
+        s.textContent = a.closest(".lgp-b") ? montant + " · " + jour : montant + " en " + e.taille + "″ · relevé le " + jour + ", hors livraison";
+        if (a.closest(".lgp-b")) { s.style.color = "#fff"; s.style.fontSize = "11px"; }
         a.style.flexWrap = "wrap";
         a.appendChild(s);
       });
