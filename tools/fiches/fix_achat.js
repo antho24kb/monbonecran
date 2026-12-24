@@ -9,6 +9,7 @@
 // de index.html (source unique). Blocs encadrés par <!-- achat:debut --> / <!-- achat:fin --> (et achatfin:…) :
 // remplacés à chaque passage (idempotent). Suivi : data-bloc / data-pos lus par mbe-analytics.js (affiliate_click).
 // À relancer après seo_aff.py, gen_reglages_modeles.js (qui l'appelle) ou toute nouvelle fiche.
+// LG (23/12/2026) : bouton LG en premier pour la sélection, bloc LG seul (<!-- lg:debut -->) pour toutes les autres TV LG.
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const gelee = require("./gel.js");
 const root = path.join(__dirname, "..", "..");
@@ -25,6 +26,7 @@ vm.runInNewContext([
   grab(/var ED_OFFERS = \{[\s\S]*?\n\};/),
   grab(/var JOY_MID = [^\n]*/), grab(/function joyLink[^\n]*/),
   grab(/var JOY_URL = \{[\s\S]*?\n\};/),
+  grab(/var LG_MID = [^\n]*/), grab(/function lgLink[^\n]*/), "this.lgLink=lgLink;",
   grab(/var SANS_AMAZON = [^\n]*/), "this.SANS_AMAZON=SANS_AMAZON;",
   "this.ED_OFFERS=ED_OFFERS;this.JOY_URL=JOY_URL;this.edLink=edLink;this.joyLink=joyLink;"
 ].join("\n"), ctx);
@@ -42,19 +44,52 @@ function others(name, size) {
   });
   return l.slice(0, 3);
 }
+// LG France (Awin 29611) : toutes les pages produit lg.com/fr des modèles du site, dans tools/data/liens-lg.json.
+// vente = true : bouton « Acheter » actif sur lg.com (« Voir le prix chez LG ») ; sinon la page présente le produit (« Voir sur LG.com »).
+const LG = JSON.parse(fs.readFileSync(path.join(root, "tools", "data", "liens-lg.json"), "utf8")).modeles;
+const selCtx = { window: {}, location: { pathname: "/" }, document: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, "data", "selection-achat.js"), "utf8"), selCtx);
+const SEL = Object.fromEntries(selCtx.window.MBE_SELECTION.map(m => [m.slug, m.sizes]));
+let slug = ""; // modèle de la page en cours
+const selected = size => !!SEL[slug] && (!size || SEL[slug].includes(size));
+function lgOffers(size) {
+  const m = LG[slug] || {}, only = !size && SEL[slug];
+  return Object.keys(m).map(Number).sort((a, b) => a - b).filter(s => size ? s === size : !only || only.includes(s))
+    .map(s => ({ size: s, vente: m[s].vente, url: ctx.lgLink("https://www.lg.com/fr/tv-barres-de-son/" + m[s].page) }));
+}
+const lgText = o => (o.vente ? "Voir le prix chez LG" : "Voir sur LG.com") + " · " + o.size + " pouces";
+const lgA = (o, i, bloc, cls, name) => '<a class="' + cls + '" href="' + H(o.url) + '" ' + REL + ' data-shop="lg" data-size="' + o.size + '" data-l="' + esc(name + " " + o.size + " pouces") +
+  '" data-bloc="' + bloc + '" data-pos="' + (i + 1) + '">' + lgText(o) + "</a>";
+// modèle ou taille hors sélection d'achat : bloc LG seul (les autres marchands y restent masqués par mbe-analytics.js)
+const LGCSS = "<style>.achat-lg h2{margin-bottom:4px}.achat-lg>p.sub{margin:0;color:var(--muted);font-size:15px}.lg-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:12px}" +
+  ".lg-t .buy{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;color:#fff;background:#6D28D9;text-decoration:none;border-radius:999px;padding:10px 14px;font-weight:800;margin:0}" +
+  ".achat-lg .aff{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.45}</style>";
+const LGB = "<!-- lg:debut -->", LGE = "<!-- lg:fin -->";
+function lgSection(name, size, bloc) {
+  const l = lgOffers(size);
+  if (!l.length || selected(size)) return "";
+  const vend = l.some(o => o.vente);
+  return LGB + LGCSS + '<section class="card achat-lg" data-seo="lg"><h2>' + (vend ? "Acheter le " : "Le ") + esc(name + (size ? " " + size + " pouces" : "")) + (vend ? " chez LG" : " sur LG.com") + "</h2>" +
+    '<p class="sub">' + (vend ? "Commandez sur le site officiel de la marque." : "Retrouvez ce téléviseur sur le site officiel de la marque. LG ne le vend pas en direct en ce moment.") + "</p>" +
+    '<div class="lg-t">' + l.map((o, i) => lgA(o, i, bloc, "buy", name)).join("") + "</div>" +
+    '<p class="aff">Liens d\'affiliation (LG) : nous touchons une commission sur les achats, sans surcoût pour vous. Prix et disponibilité à vérifier chez LG.</p></section>' + LGE;
+}
+const sansLg = s => s.replace(new RegExp(LGB + "[\\s\\S]*?" + LGE, "g"), "");
 function buttons(name, size, bloc, amazonHref, amazonSize = 0) {
   const labelSize = amazonSize || size;
   const lbl = labelSize ? name + " " + labelSize + " pouces" : name;
   const sizeAttribute = amazonSize ? ' data-size="' + amazonSize + '"' : "";
   const sizeText = amazonSize ? " · " + amazonSize + " pouces" : "";
-  let h = '<a class="buy" href="' + amazonHref + '" ' + REL + ' data-shop="amazon" data-l="' + esc(lbl) + '"' +
-    sizeAttribute + ' data-bloc="' + bloc + '" data-pos="1">Voir le prix sur Amazon' + sizeText + "</a>";
+  const lg = selected(size) ? lgOffers(size) : [], n = lg.length;
+  let h = lg.map((m, i) => lgA(m, i, bloc, i ? "achat-m" : "buy", name)).join("");
+  h += '<a class="' + (n ? "achat-m" : "buy") + '" href="' + amazonHref + '" ' + REL + ' data-shop="amazon" data-l="' + esc(lbl) + '"' +
+    sizeAttribute + ' data-bloc="' + bloc + '" data-pos="' + (n + 1) + '">' + (n ? "<span>Voir chez Amazon</span>" : "Voir le prix sur Amazon") + sizeText + "</a>";
   const o = others(name, size);
   o.forEach((m, i) => {
     h += '<a class="achat-m" href="' + H(m.url) + '" ' + REL + ' data-shop="' + m.shop + '" data-l="' + esc(name + " " + m.size + " pouces") +
-      '" data-bloc="' + bloc + '" data-pos="' + (i + 2) + '"><span>Voir chez ' + m.nom + "</span>" + (size ? "" : "<small>en " + m.size + " pouces</small>") + "</a>";
+      '" data-bloc="' + bloc + '" data-pos="' + (i + n + 2) + '"><span>Voir chez ' + m.nom + "</span>" + (size ? "" : "<small>en " + m.size + " pouces</small>") + "</a>";
   });
-  const shops = ["Partenaire Amazon"].concat([...new Set(o.map(m => m.nom))]);
+  const shops = ["Partenaire Amazon"].concat(n ? ["LG"] : [], [...new Set(o.map(m => m.nom))]);
   const mention = '<p class="aff">Liens d\'affiliation (' + shops.join(", ") + ") : nous touchons une commission sur les achats, sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Prix et disponibilité à vérifier chez le marchand.</p>";
   return { h, mention };
 }
@@ -89,6 +124,7 @@ function ficheSansAmazon(s, aff, nom, name, size) {
 }
 
 function fiche(rel, s) {
+  s = sansLg(s);
   if (s.indexOf("<!-- fiche-accueil:debut -->") >= 0) return null; // fiche réorganisée par fix_fiche_accueil.js
   const aff = s.match(/<section class="card" data-seo="aff">[\s\S]*?<\/section>/);
   if (!aff) return null;
@@ -103,7 +139,10 @@ function fiche(rel, s) {
   const displaySize = amazonSize || size;
   const sizeAttribute = amazonSize ? ' data-size="' + amazonSize + '"' : "";
   const top = buttons(name, size, "achat_haut", href, amazonSize);
-  const bar = '<div class="achat-bar" role="complementary" aria-label="Acheter"><span class="t"><b>' + esc(displaySize ? name + " " + displaySize + "″" : name) + "</b>Lien affilié · sans surcoût</span>" +
+  const lg0 = selected(size) && lgOffers(size).find(o => o.vente);
+  const bar = lg0 ? '<div class="achat-bar" role="complementary" aria-label="Acheter"><span class="t"><b>' + esc(name + " " + lg0.size + "″") + "</b>Chez LG · lien affilié</span>" +
+    '<a class="buy" href="' + H(lg0.url) + '" ' + REL + ' data-shop="lg" data-l="' + esc(name + " " + lg0.size + " pouces") + '" data-bloc="barre_mobile" data-pos="1">Voir le prix</a>' +
+    '<button type="button" aria-label="Fermer la barre d\'achat">×</button></div>' : '<div class="achat-bar" role="complementary" aria-label="Acheter"><span class="t"><b>' + esc(displaySize ? name + " " + displaySize + "″" : name) + "</b>Lien affilié · sans surcoût</span>" +
     '<a class="buy" href="' + href + '" ' + REL + ' data-shop="amazon" data-l="' + esc(displaySize ? name + " " + displaySize + " pouces" : name) + '"' +
     sizeAttribute + ' data-bloc="barre_mobile" data-pos="1">Voir le prix</a>' +
     '<button type="button" aria-label="Fermer la barre d\'achat">×</button></div>';
@@ -112,12 +151,13 @@ function fiche(rel, s) {
   s = s.replace(new RegExp(B + "[\\s\\S]*?" + E), "");
   const lead = s.match(/<h1[^>]*>[\s\S]*?<\/h1>\s*<p class="lead">[\s\S]*?<\/p>/);
   if (!lead) return null;
-  return s.replace(lead[0], lead[0] + block);
+  return s.replace(lead[0], lead[0] + lgSection(name, size, "achat_lg") + block);
 }
 
 const REG_OLD = "<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d'acheter.</p>";
 const REG_NEW = "<p>Vous n'avez pas encore ce modèle ? Comparez son prix actuel chez un marchand avant d'acheter.</p>";
 function reglages(s) {
+  s = sansLg(s);
   const aff = s.match(/<section class="card" data-seo="aff">[\s\S]*?<\/section>/);
   if (!aff) return null;
   const href = aff[0].match(/href="(https:\/\/www\.amazon\.fr\/[^"]+)"/)[1];
@@ -127,9 +167,10 @@ function reglages(s) {
   const b = buttons(name, 0, "achat_fin", href);
   const block = B2 + CSS + '<section class="card achat" data-seo="achat" id="acheter"><h2>Vous comptez acheter le ' + esc(name) + "&nbsp;?</h2>" +
     '<p class="sub">Comparez son prix du moment chez un marchand.</p>' + b.h + b.mention + "</section>" + E2;
+  const lgs = lgSection(name.replace(/ \(\d{4}\)$/, ""), 0, "achat_lg");
   const at = s.indexOf("<!-- maillage:debut -->") >= 0 ? s.indexOf("<!-- maillage:debut -->") : s.lastIndexOf('<a class="cta" href="/">');
   if (at < 0) return null;
-  return s.slice(0, at) + block + "\n" + s.slice(at);
+  return s.slice(0, at) + lgs + block + "\n" + s.slice(at);
 }
 
 let nF = 0, nT = 0, nR = 0, nM = 0, chg = 0;
@@ -141,7 +182,7 @@ for (const d of fs.readdirSync(path.join(root, "fiches"))) {
   for (const rel of pages) {
     const f = path.join(root, rel); if (!fs.existsSync(f)) continue;
     const s = fs.readFileSync(f, "utf8"); if (!canonOk(rel, s)) continue;
-    const out = fiche(rel, s); if (!out) continue;
+    slug = d; const out = fiche(rel, s); if (!out) continue;
     if (/\/\d+\/index\.html$/.test(rel)) nT++; else nF++;
     if (/class="achat-m"/.test(out.slice(out.indexOf(B), out.indexOf(E)))) nM++;
     if (out !== s) { fs.writeFileSync(f, out); chg++; }
@@ -149,7 +190,7 @@ for (const d of fs.readdirSync(path.join(root, "fiches"))) {
 }
 for (const d of fs.readdirSync(path.join(root, "reglages"))) {
   const f = path.join(root, "reglages", d, "index.html"); if (!fs.existsSync(f)) continue;
-  const s = fs.readFileSync(f, "utf8"); const out = reglages(s); if (!out) continue;
+  const s = fs.readFileSync(f, "utf8"); slug = d; const out = reglages(s); if (!out) continue;
   nR++; if (out !== s && !gelee(f)) { fs.writeFileSync(f, out); chg++; }
 }
 console.log("fix_achat : " + nF + " fiches principales, " + nT + " fiches taille (" + nM + " pages avec ElectroDepot/Joybuy), " + nR + " pages réglages ; " + chg + " fichiers modifiés");
