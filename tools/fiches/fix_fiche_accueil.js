@@ -18,6 +18,7 @@ const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const REL = 'target="_blank" rel="sponsored nofollow noopener noreferrer"';
 const B1 = "<!-- fiche-accueil:photo -->", E1 = "<!-- fiche-accueil:photo-fin -->";
 const B2 = "<!-- fiche-accueil:debut -->", E2 = "<!-- fiche-accueil:fin -->";
+const lg = u => "https://www.awin1.com/cread.php?awinmid=29611&awinaffid=3131233&ued=" + encodeURIComponent("https://www.lg.com/fr/tv-barres-de-son/" + u);
 const joy = u => "https://www.awin1.com/cread.php?awinmid=123928&awinaffid=3131233&ued=" + encodeURIComponent(u);
 
 // Offres : ajouter une ligne seulement après vérification sur la page du marchand (référence exacte, diagonale,
@@ -29,7 +30,10 @@ const TV = {
     ess: ["OLED evo", "42, 48, 55, 65, 77 et 83 pouces", "120 Hz (VRR jusqu'à 165 Hz)", "Dolby Vision, HDR10, HLG",
       "4 entrées 4K 120 Hz (VRR, ALLM, eARC)", "webOS 26"],
     reglages: true,
-    offres: [{shop: "joybuy", nom: "Joybuy", size: 55, ref: "LG 55C6 (2026)",
+    max: 4, verif: "22 et 23/12/2026", // LG en vente directe (lg.com/fr, 23/12), en premier
+    offres: [{shop: "lg", nom: "LG", size: 55, ref: "LG OLED55C66LB (2026)", url: lg("oled-evo/lg-oled55c66lb/")},
+      {shop: "lg", nom: "LG", size: 65, ref: "LG OLED65C66LB (2026)", url: lg("oled-evo/lg-oled65c66lb/")},
+      {shop: "joybuy", nom: "Joybuy", size: 55, ref: "LG 55C6 (2026)",
       url: joy("https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory")},
       {shop: "amazon", nom: "Amazon", size: 55, ref: "LG 55C6 (2026)", url: "https://www.amazon.fr/dp/B0H3M9CQC2?tag=antho24kb-21"}]
   },
@@ -110,13 +114,13 @@ function build(slug, tv) {
       '<a class="fa-btn fa-reg" href="/reglages/' + slug + '/">Voir les valeurs de départ</a>';
   }
   h += "</section>";
-  const of = tv.offres.slice(0, 2);
+  const of = tv.offres.slice(0, tv.max || 2);
   h += '<section class="card achat" data-seo="aff" id="prix"><h2>Voir le prix</h2>';
   if (of.length) {
-    h += '<p class="fa-sub">Offre' + (of.length > 1 ? "s vérifiées" : " vérifiée") + " le " + VERIF + " pour la référence exacte et la diagonale indiquée.</p>";
+    h += '<p class="fa-sub">Offre' + (of.length > 1 ? "s vérifiées" : " vérifiée") + (tv.verif ? " les " + tv.verif : " le " + VERIF) + " pour la référence exacte et la diagonale indiquée.</p>";
     of.forEach((o, i) => {
       h += '<a class="fa-btn fa-buy" href="' + esc(o.url) + '" ' + REL + ' data-shop="' + o.shop + '" data-l="' + esc(tv.nom + " " + o.size + " pouces") +
-        '" data-bloc="prix_fiche" data-pos="' + (i + 1) + '">Voir le prix chez ' + o.nom + "<small>" + esc(o.ref) + " · " + o.size + " pouces</small></a>";
+        (o.shop === "lg" ? '" data-size="' + o.size : "") + '" data-bloc="prix_fiche" data-pos="' + (i + 1) + '">Voir le prix chez ' + o.nom + "<small>" + esc(o.ref) + " · " + o.size + " pouces</small></a>";
     });
     h += '<p class="aff">Lien' + (of.length > 1 ? "s" : "") + " d'affiliation (" + [...new Set(of.map(o => o.nom))].join(", ") +
       ") : nous touchons une commission sur les achats, sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Prix et disponibilité à vérifier chez le marchand.</p>";

@@ -45,9 +45,12 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
   { const { ctx, page } = await newPage(browser, 'granted');
     await page.goto(BASE + '/fiches/lg-oled-evo-c6/'); await page.waitForTimeout(300);
     const n = await page.locator('#prix a[rel~=sponsored]').count();
-    await clickAff(page, '#prix a.fa-buy');
-    const all = await events(page, 'affiliate_click'); const ev = all.pop();
-    check('Fiche accueil : Joybuy 55 pouces = prix_fiche, position 1', n === 2 && all.length === 0 && ev && ev[1].shop === 'joybuy' && ev[1].page_type === 'fiche' && ev[1].placement === 'prix_fiche' && ev[1].position === 1 && ev[1].item_slug === 'lg-oled-evo-c6', JSON.stringify(ev && ev[1]));
+    await clickAff(page, '#prix a[data-shop=lg]');
+    let all = await events(page, 'affiliate_click'); let ev = all.pop();
+    check('Fiche accueil : LG 55 pouces = prix_fiche, position 1', n === 4 && all.length === 0 && ev && ev[1].shop === 'lg' && ev[1].item_size === '55' && ev[1].placement === 'prix_fiche' && ev[1].position === 1, JSON.stringify(ev && ev[1]));
+    await clickAff(page, '#prix a[data-shop=joybuy]');
+    ev = (await events(page, 'affiliate_click')).pop();
+    check('Fiche accueil : Joybuy 55 pouces = prix_fiche, position 3', ev && ev[1].shop === 'joybuy' && ev[1].page_type === 'fiche' && ev[1].placement === 'prix_fiche' && ev[1].position === 3 && ev[1].item_slug === 'lg-oled-evo-c6', JSON.stringify(ev && ev[1]));
     const gen = await page.locator('a[href*="amazon.fr/s?"]').count();
     check('Fiche accueil : aucun lien de recherche générique', gen === 0, 'liens=' + gen);
     check('Fiche accueil sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
@@ -100,6 +103,18 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     await clickAff(page, '#acheter a[data-shop=joybuy]');
     ev = (await events(page, 'affiliate_click')).pop();
     check('Réglages : fin de page = achat_fin, Joybuy position 2', ev && ev[1].placement === 'achat_fin' && ev[1].shop === 'joybuy' && ev[1].position === 2 && ev[1].item_size === '55' && ev[1].page_type === 'reglages', JSON.stringify(ev && ev[1]));
+    await ctx.close(); }
+  // 3 bis b. TV LG hors sélection d'achat : seul le bloc LG est visible ; sélection : bouton LG en premier
+  { const { ctx, page } = await newPage(browser, 'granted');
+    for (const path of ['/fiches/lg-mrgb88/', '/fiches/lg-qned81-2026/43/', '/fiches/lg-oled-b6/77/', '/reglages/lg-mrgb88/']) {
+      await page.goto(BASE + path); await page.waitForTimeout(300);
+      const vis = await page.locator('main a[rel~=sponsored]:not(.accgo)').evaluateAll(l => l.filter(a => a.offsetParent).map(a => a.dataset.shop));
+      check('LG hors sélection ' + path, vis.length > 0 && vis.every(x => x === 'lg'), JSON.stringify(vis)); }
+    for (const path of ['/fiches/lg-oled-b6/', '/fiches/lg-qned82-2026/65/', '/fiches/lg-oled-evo-g6/']) {
+      await page.goto(BASE + path); await page.waitForTimeout(300);
+      check('LG en premier ' + path, await page.locator('section.achat a[rel~=sponsored]').first().getAttribute('data-shop') === 'lg'); }
+    await page.goto(BASE + '/'); await page.waitForTimeout(300);
+    check('Accueil : encart LG, 6 liens', await page.locator('.lgp-b a[data-shop=lg]').count() === 6);
     await ctx.close(); }
   // 3 ter. modèle absent d'Amazon (SANS_AMAZON) : aucun lien Amazon, Joybuy en position 1, aucun bouton sans offre
   { const { ctx, page } = await newPage(browser, 'granted');

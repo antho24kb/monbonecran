@@ -11,7 +11,7 @@ import html, json, os, re
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 DATE, DATE_FR = '2026-12-23', '23 décembre 2026'
 TRANCHES = {1: '500 à 900\u00a0€', 2: '900 à 1\u00a0500\u00a0€', 3: '1\u00a0500 à 2\u00a0500\u00a0€', 4: 'Plus de 2\u00a0500\u00a0€'}
-MARCHANDS = {'amazon': 'Voir le prix sur Amazon', 'joybuy': 'Voir le prix chez Joybuy',
+MARCHANDS = {'lg': 'Voir le prix chez LG', 'amazon': 'Voir le prix sur Amazon', 'joybuy': 'Voir le prix chez Joybuy',
              'electrodepot': 'Voir le prix chez ElectroDepot'}
 
 # la photo du C8L affiche « 55 » : pas dans le guide 65 pouces
@@ -124,7 +124,7 @@ def offres(slug, t):
         if g('data-bloc') in ('achat_haut', 'prix_fiche') and '%d pouces' % t in g('data-l'):
             res.append((g('data-shop'), g('href'), g('data-l')))
     # le marchand au prix relevé en premier, pour montrer un prix daté quand il existe
-    return sorted(res, key=lambda o: o[0] == 'amazon')[:2]
+    return sorted(res, key=lambda o: o[0] == 'amazon')[:3 if any(o[0] == 'lg' for o in res) else 2]
 
 
 def dolby(m, k):

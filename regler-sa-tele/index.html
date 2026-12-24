@@ -484,7 +484,7 @@ body.is-flow footer{padding:0 12px 6px!important; font-size:.68rem!important}
     <p class="tagline">Les meilleurs réglages pour votre TV</p>
     <p class="sub">Trouvez en quelques secondes les réglages adaptés à votre modèle et à votre usage.</p>
     <span class="pill">Cinéma · Jeu · Sport</span>
-    <div class="partners"><span class="pl">Partenaires</span><a class="pa" href="https://www.amazon.fr/s?k=t%C3%A9l%C3%A9viseur&amp;tag=antho24kb-21" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="bande partenaires">Amazon</a><a class="pe" href="https://track.effiliation.com/servlet/effi.redir?id_compteur=23326676&amp;url=https%3A%2F%2Fwww.electrodepot.fr%2Farrivages%2Ftv-image-son%2Ftelevision.html" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="bande partenaires" aria-label="ElectroDepot"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="84" height="23"></a><a class="pj" href="https://www.awin1.com/cread.php?awinmid=123928&amp;awinaffid=3131233&amp;ued=https%3A%2F%2Fwww.joybuy.fr%2F" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="bande partenaires" aria-label="Joybuy"><img src="/joybuy-logo.png" alt="Joybuy" width="70" height="19"></a></div>
+    <div class="partners"><span class="pl">Partenaires</span><a class="pa" href="https://www.amazon.fr/s?k=t%C3%A9l%C3%A9viseur&amp;tag=antho24kb-21" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="bande partenaires">Amazon</a><a class="pe" href="https://track.effiliation.com/servlet/effi.redir?id_compteur=23326676&amp;url=https%3A%2F%2Fwww.electrodepot.fr%2Farrivages%2Ftv-image-son%2Ftelevision.html" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="bande partenaires" aria-label="ElectroDepot"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="84" height="23"></a><a class="pj" href="https://www.awin1.com/cread.php?awinmid=123928&amp;awinaffid=3131233&amp;ued=https%3A%2F%2Fwww.joybuy.fr%2F" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="bande partenaires" aria-label="Joybuy"><img src="/joybuy-logo.png" alt="Joybuy" width="70" height="19"></a><a class="pa" href="https://www.awin1.com/cread.php?awinmid=29611&amp;awinaffid=3131233&amp;ued=https%3A%2F%2Fwww.lg.com%2Ffr%2Ftv-barres-de-son%2F" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-l="bande partenaires">LG</a></div>
   </header>
   <div class="panel">
   <div class="progress" id="progress" hidden aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -3341,7 +3341,7 @@ function homeHtml() {
   h += '<p class="chips-t">Régler pour :</p><div class="chips"><a href="/regler-sa-tele/" data-act="mode" data-v="set">Films et séries</a><a href="/regler-sa-tele/" data-act="mode" data-v="set">Sport</a><a href="/regler-sa-tv-pour-la-ps5/">PS5</a></div>';
   h += "</div>";
   h += '<div class="more"><a class="link" href="/classements-par-budget/" data-act="mode" data-v="rank">Classements par budget</a><a class="link" href="/comparateur/" data-act="mode" data-v="cmp">Comparateur</a><a class="link" href="/guide-des-technologies/" data-act="mode" data-v="tech">Guide des technologies</a></div>';
-  h += '<p class="note" style="text-align:center">Nos conseils sont indépendants : aucun constructeur ne les finance. Certains liens sont des liens d\'affiliation (Partenaire Amazon, ElectroDepot, Joybuy) : ils nous rémunèrent sans surcoût pour vous.</p>';
+  h += '<p class="note" style="text-align:center">Nos conseils sont indépendants : aucune marque ne choisit les modèles recommandés. Certains liens sont des liens d\'affiliation (Partenaire Amazon, LG, ElectroDepot, Joybuy) : ils nous rémunèrent sans surcoût pour vous.</p>';
   return h;
 }
 
@@ -3536,7 +3536,7 @@ var ED_OFFERS = {
   "Samsung U9005H": {98: "led-samsung-98u9005h"},
   "LG NanoCell NU8E": {50: "led-lg-50nu8e0b3"}
 };
-var ED_NOTE = " Nous touchons aussi une commission sur les achats faits via nos liens ElectroDepot et Joybuy, sans surcoût pour vous.";
+var ED_NOTE = " Nous touchons aussi une commission sur les achats faits via nos liens LG, ElectroDepot et Joybuy, sans surcoût pour vous.";
 /* Joybuy (Awin) : un lien par modèle et par taille, contrôlé sur joybuy.fr ; plusieurs tailles = liste. */
 var JOY_MID = "123928", JOY_AFF = "3131233";
 function joyLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + JOY_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
@@ -3550,6 +3550,20 @@ var JOY_URL = {
   "LG NanoCell NU80": {size: 85, url: "https://www.joybuy.fr/dp/lg%C2%A085nu800-tv-led-uhd%C2%A02026-85-215/100015730194861?requestIdentity=searchCategory"},
   "LG NanoCell NU85": {size: 75, url: "https://www.joybuy.fr/dp/lg-75nu850-2026-75-189-cm/100021020179364?requestIdentity=searchCategory"}
 };
+/* LG France (Awin, annonceur 29611) : pages produit lg.com/fr contrôlées le 23/12/2026. vente = LG vend la référence en direct ;
+   sinon la page présente le produit. Liste complète des TV LG du site : tools/data/liens-lg.json. */
+var LG_MID = "29611";
+function lgLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + LG_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
+var LG_URL = {
+  "LG OLED B6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled55b65la/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled65b65la/", vente: true}],
+  "LG OLED evo C6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled55c66lb/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled65c66lb/", vente: true}],
+  "LG OLED evo G6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled55g66ls/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled65g66ls/", vente: true}],
+  "LG QNED70": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-55qned70b6c/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-65qned70b6c/"}],
+  "LG QNED82": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned82b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned82b6b/"}],
+  "LG QNED86": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned86b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned86b6b/"}],
+  "LG QNED93": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned93b6a/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned93b6a/"}]
+};
+function lgFor(c, sz) { return (LG_URL[c[0] + " " + c[1]] || []).filter(function (o) { return o.size === sz; })[0] || null; }
 function joyFor(c, sz) { return [].concat(JOY_URL[c[0] + " " + c[1]] || []).filter(function (o) { return o.size === sz; })[0] || null; }
 function edFor(c, sz) {
   var o = ED_OFFERS[c[0] + " " + c[1]];
@@ -3925,12 +3939,13 @@ function fr1(n) { return String(n.toFixed(1)).replace(".", ","); }
 var SCORE_NOTE = "Note indicative sur 10 : image 50 %, jeu vidéo 30 %, son 20 %, calculée d'après la fiche technique (type de dalle, formats HDR, fréquence et HDMI 2.1, audio). Ce ne sont pas des mesures en laboratoire.";
 function pickCard(c, n, sz) {
   var u = amzUrl(c, sz);
-  var ed = edFor(c, sz), jy = joyFor(c, sz), nm = esc(c[0] + " " + c[1]);
-  var buyBtn = (ed || jy)
+  var ed = edFor(c, sz), jy = joyFor(c, sz), lg = lgFor(c, sz), nm = esc(c[0] + " " + c[1]);
+  var buyBtn = (ed || jy || lg)
     ? '<button class="buy" type="button" data-act="shops" aria-expanded="false">Acheter</button>'
     : u ? '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + nm + '">Acheter</a>' : "";
-  var shops = (ed || jy)
-    ? '<div class="shops" hidden>' + (u ? '<a class="shop" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + nm + '"><span class="lg"><span class="lgt">Amazon</span></span><span class="info"><b>Amazon</b>Livraison rapide</span><span class="go">Voir</span></a>' : "") +
+  var shops = (ed || jy || lg)
+    ? '<div class="shops" hidden>' + (lg ? '<a class="shop" href="' + lgLink(lg.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-l="' + nm + '"><span class="lg"><span class="lgt">LG</span></span><span class="info"><b>LG, site officiel</b>' + (lg.vente ? "Vérifiez la dispo et le prix" : "Présentation du modèle") + '</span><span class="go">Voir</span></a>' : "") +
+      (u ? '<a class="shop" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + nm + '"><span class="lg"><span class="lgt">Amazon</span></span><span class="info"><b>Amazon</b>Livraison rapide</span><span class="go">Voir</span></a>' : "") +
       (ed ? '<a class="shop" href="' + edLink(ed.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="' + nm + '"><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="96" height="27" loading="lazy"></span><span class="info"><b>' + (ed.size === sz ? "Ce modèle" : "Ce modèle en " + ed.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") +
       (jy ? '<a class="shop" href="' + joyLink(jy.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="' + nm + '"><span class="lg"><img src="/joybuy-logo.png" alt="Joybuy" width="74" height="20" loading="lazy"></span><span class="info"><b>' + (jy.size === sz ? "Ce modèle" : "Ce modèle en " + jy.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") + "</div>"
     : "";
@@ -4147,8 +4162,9 @@ function renderCmp() {
     row("Points faibles", function (m) { return cd(m, 4); });
     row("Fiche technique", function (m) { var d = f(m); return d ? '<a class="cmpf" href="' + esc(d.f) + '">Voir la fiche</a>' : "—"; });
     row("", function (m) {
-      var u = amzUrl(m.c, 55), j = joyFor(m.c, 55);
-      if (!u && j) u = joyLink(j.url);
+      var u = amzUrl(m.c, 55), j = joyFor(m.c, 55), l = lgFor(m.c, 55);
+      if (l && l.vente) u = lgLink(l.url);
+      else if (!u && j) u = joyLink(j.url);
       if (!u) return "—";
       return '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(m.c[0] + " " + m.c[1]) + '">Acheter</a>';
     });
