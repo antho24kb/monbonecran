@@ -58,9 +58,9 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
   for (const [path, type, size] of [['/fiches/lg-oled-evo-c6/55/', 'fiche_taille', '55'], ['/reglages/lg-oled-evo-c6/', 'reglages', ''], ['/reglages/samsung-s95h/', 'reglages', '']]) {
     const { ctx, page } = await newPage(browser, 'granted');
     await page.goto(BASE + path); await page.waitForTimeout(300);
-    await clickAff(page, '[data-seo=aff] a.buy');
+    await clickAff(page, '[data-seo=aff] a.buy[data-shop=amazon]');
     const all = await events(page, 'affiliate_click'); const ev = all.pop();
-    check(path, all.length === 0 && ev && ev[1].shop === 'amazon' && ev[1].page_type === type && ev[1].placement === 'bloc_prix' && ev[1].position === 1 && ev[1].item_size === size && ev[1].item_slug === 'lg-oled-evo-c6' || path.includes('s95h') && ev[1].item_slug === 'samsung-s95h' && ev[1].link_text, JSON.stringify(ev && ev[1]));
+    check(path, all.length === 0 && ev && ev[1].shop === 'amazon' && ev[1].page_type === type && ev[1].placement === 'bloc_prix' && ev[1].position === (path === '/reglages/lg-oled-evo-c6/' ? 3 : 1) && ev[1].item_size === size && ev[1].item_slug === 'lg-oled-evo-c6' || path.includes('s95h') && ev[1].item_slug === 'samsung-s95h' && ev[1].link_text, JSON.stringify(ev && ev[1]));
     check(path + ' sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
     await ctx.close(); }
   // 3 bis. boutons d'achat (étape 1) : bloc du haut, marchands secondaires, barre mobile, fin des réglages

@@ -156,13 +156,18 @@ function fiche(rel, s) {
 
 const REG_OLD = "<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d'acheter.</p>";
 const REG_NEW = "<p>Vous n'avez pas encore ce modèle ? Comparez son prix actuel chez un marchand avant d'acheter.</p>";
+const LGT = "<!-- lgtop:debut -->", LGTE = "<!-- lgtop:fin -->";
 function reglages(s) {
-  s = sansLg(s);
+  s = sansLg(s).replace(new RegExp(LGT + "[\\s\\S]*?" + LGTE, "g"), "");
   const aff = s.match(/<section class="card" data-seo="aff">[\s\S]*?<\/section>/);
   if (!aff) return null;
   const href = aff[0].match(/href="(https:\/\/www\.amazon\.fr\/[^"]+)"/)[1];
   const name = aff[0].match(/data-l="([^"]+)"/)[1].replace(/&amp;/g, "&");
-  s = s.replace(aff[0], aff[0].replace(REG_OLD, REG_NEW));
+  // LG en vente directe : ses boutons passent avant celui d'Amazon dans le bloc du haut (2 tailles au plus)
+  const lgHaut = lgOffers(0).filter(o => o.vente).slice(0, 2);
+  const haut = lgHaut.length ? LGT + lgHaut.map((o, i) => lgA(o, i, "bloc_prix", "buy", name.replace(/ \(\d{4}\)$/, ""))).join(" ") + " " + LGTE : "";
+  s = s.replace(aff[0], aff[0].replace(REG_OLD, REG_NEW).replace(/<a [^>]*href="https:\/\/www\.amazon\.fr\//, m => haut + m)
+    .replace(/\(Partenaire Amazon(?:, LG)?\) : nous sommes/, "(Partenaire Amazon" + (haut ? ", LG" : "") + ") : nous sommes"));
   s = s.replace(new RegExp(B2 + "[\\s\\S]*?" + E2 + "\\n?"), "");
   const b = buttons(name, 0, "achat_fin", href);
   const block = B2 + CSS + '<section class="card achat" data-seo="achat" id="acheter"><h2>Vous comptez acheter le ' + esc(name) + "&nbsp;?</h2>" +
