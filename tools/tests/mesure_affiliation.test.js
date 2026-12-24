@@ -114,7 +114,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
       await page.goto(BASE + path); await page.waitForTimeout(300);
       check('LG en premier ' + path, await page.locator('section.achat a[rel~=sponsored]').first().getAttribute('data-shop') === 'lg'); }
     await page.goto(BASE + '/'); await page.waitForTimeout(300);
-    check('Accueil : encart LG, 6 liens', await page.locator('.lgp-b a[data-shop=lg]').count() === 6);
+    check('Accueil : encart LG, 13 liens (toutes les tailles en vente)', await page.locator('.lgp-b a[data-shop=lg]').count() === 13);
     await ctx.close(); }
   // 3 ter. modèle absent d'Amazon (SANS_AMAZON) : aucun lien Amazon, Joybuy en position 1, aucun bouton sans offre
   { const { ctx, page } = await newPage(browser, 'granted');

@@ -103,7 +103,7 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .lgp-c img{display:block; width:100%; max-width:300px; height:auto; margin:0 auto 8px}
 .lgp-c small{display:block; color:#5E5276; line-height:1.4; margin-top:2px}
 .lgp-n{display:inline-flex; align-items:center; min-height:32px; font-weight:800; font-size:1.05rem; color:#24143F}
-.lgp-b{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.lgp-b{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px}
 .lgp-b a{display:flex; align-items:center; justify-content:center; min-height:46px; padding:8px; border-radius:999px; background:#A50034; color:#fff; font-weight:800; font-size:.9rem; text-align:center; text-decoration:none}
 .lgp-t{display:flex; align-items:center; justify-content:center; min-height:46px; margin-top:12px; border:1px solid rgba(255,255,255,.7); border-radius:999px; color:#fff; font-weight:800; text-decoration:none}
 .lgp-a{margin:12px 0 0; font-size:.78rem; line-height:1.45; color:#F1E8FF}
@@ -749,16 +749,16 @@ function homeHtml() {
   h += '<a class="opt usage" href="/regler-sa-tele/"><b>Sublimez votre image</b><small>Des réglages précis pour profiter pleinement de chaque scène.</small></a>';
   h += '<button class="opt usage" type="button" data-act="mode" data-v="tv"><b>Découvrez votre écran</b><small>Les caractéristiques essentielles de votre téléviseur, réunies au même endroit.</small></button>';
   h += "</div>";
-  h += '<section class="lgp" aria-labelledby="lgp-t"><p class="lgp-k">Partenaire affilié LG France</p><h2 id="lgp-t">Les TV OLED LG, en vente chez LG</h2><p class="lgp-s">Commandez directement sur le site officiel de la marque, en 55 ou 65 pouces.</p>';
+  h += '<section class="lgp" aria-labelledby="lgp-t"><p class="lgp-k">Partenaire affilié LG France</p><h2 id="lgp-t">Les TV OLED LG, en vente chez LG</h2><p class="lgp-s"><b>LG, nos OLED les mieux classés</b> (C6 et G6). Commandez directement sur le site officiel de la marque.</p>';
   ["lg-oled-evo-c6", "lg-oled-b6", "lg-oled-evo-g6"].forEach(function (slug, i) {
     var m = poolModels().find(function (model) { return model.slug === slug; });
     if (!m) return;
     var nm = esc(m.c[0] + " " + m.c[1]);
     h += '<div class="lgp-c">' + (i ? "" : '<img src="/images/tv/' + slug + '.webp" width="384" height="240" alt="" loading="lazy" decoding="async">') +
       '<a class="lgp-n" href="' + selectionFiche(m) + '">' + nm + '</a><small>' + esc(m.c[4]) + '</small><div class="lgp-b">';
-    m.sizes.forEach(function (sz, k) {
-      var o = lgFor(m.c, sz);
-      if (o) h += '<a href="' + lgLink(o.url).replace(/&/g, "&amp;") + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-size="' + sz + '" data-l="' + nm + " " + sz + ' pouces" data-bloc="accueil_lg" data-pos="' + (i * 2 + k + 1) + '">' + sz + '″ chez LG</a>';
+    (LG_URL[m.c[0] + " " + m.c[1]] || []).filter(function (o) { return o.vente; }).forEach(function (o, k) {
+      var sz = o.size;
+      h += '<a href="' + lgLink(o.url).replace(/&/g, "&amp;") + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-size="' + sz + '" data-l="' + nm + " " + sz + ' pouces" data-bloc="accueil_lg" data-pos="' + (i * 10 + k + 1) + '">' + sz + '″</a>';
     });
     h += "</div></div>";
   });
@@ -876,8 +876,8 @@ var JOY_URL = {
 var LG_MID = "29611";
 function lgLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + LG_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
 var LG_URL = {
-  "LG OLED B6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled55b65la/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled65b65la/", vente: true}],
-  "LG OLED evo C6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled55c66lb/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled65c66lb/", vente: true}],
+  "LG OLED B6": [{size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled48b65la/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled55b65la/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled65b65la/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled77b65la/", vente: true}, {size: 83, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled83b65la/", vente: true}],
+  "LG OLED evo C6": [{size: 42, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled42c66lb/", vente: true}, {size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled48c66lb/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled55c66lb/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled65c66lb/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77c66lb/", vente: true}, {size: 83, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled83c66lb/", vente: true}],
   "LG OLED evo G6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled55g66ls/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled65g66ls/", vente: true}],
   "LG QNED70": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-55qned70b6c/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-65qned70b6c/"}],
   "LG QNED82": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned82b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned82b6b/"}],
