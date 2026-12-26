@@ -43,7 +43,21 @@
     ["samsung-m70h", ["Samsung", "M70H", "2026", "Mini LED", "Le Mini LED Samsung à petit prix."], 0, [43, 50, 55, 65], false, ["/reglages/samsung-m70h/"], {65: 1}],
     ["samsung-m80h", ["Samsung", "M80H", "2026", "Mini LED", "Un Mini LED 100 Hz pour le sport et la console."], 1, [55, 65], true, ["/reglages/samsung-m80h/"]],
     ["hisense-u7se", ["Hisense", "U7SE", "2026", "Mini LED", "Un Mini LED 144 Hz pour jouer."], 1, [55, 65], true, []],
-    ["hisense-e7s", ["Hisense", "E7S", "2026", "QLED", "Un QLED abordable aux couleurs vives."], 1, [65, 75, 85], false, [], {85: 2}]
+    ["hisense-e7s", ["Hisense", "E7S", "2026", "QLED", "Un QLED abordable aux couleurs vives."], 1, [65, 75, 85], false, [], {85: 2}],
+    ["samsung-q7f", ["Samsung", "Q7F", "2025", "QLED", "Un QLED Samsung à petit prix."], 0, [65], false, ["/reglages/samsung-q7f/"]],
+    ["sony-bravia-3", ["Sony", "Bravia 3", "2025", "LED", "Une 4K Sony simple avec Google TV."], 0, [43, 55, 65, 75, 85], false, ["/reglages/sony-bravia-3/"], {55: 1, 65: 1, 75: 1, 85: 2}],
+    ["sony-bravia-5", ["Sony", "Bravia 5", "2025", "Mini LED", "Un Mini LED Sony à 120 Hz."], 1, [55, 65, 75], true, ["/reglages/sony-bravia-5/"], {65: 2, 75: 2}],
+    ["samsung-u9005h", ["Samsung", "U9005H", "2026", "LED", "Un très grand écran LED de 98 pouces."], 2, [98], false, ["/reglages/samsung-u9005h/"]],
+    ["samsung-r85h", ["Samsung", "R85H", "2026", "Micro RGB Mini LED", "La nouvelle technologie RGB de Samsung."], 1, [55, 65, 75], true, ["/reglages/samsung-r85h/"], {65: 2, 75: 3}],
+    ["samsung-r95h", ["Samsung", "R95H", "2026", "Micro RGB Mini LED", "Le haut de gamme RGB de Samsung."], 3, [65], true, ["/reglages/samsung-r95h/"]],
+    ["samsung-s99h", ["Samsung", "S99H", "2026", "OLED", "L’OLED le plus haut de gamme de Samsung."], 4, [65], true, ["/reglages/samsung-s99h/"]],
+    ["lg-mrgb87", ["LG", "MRGB87", "2026", "RGB Mini LED", "Un RGB Mini LED LG à 120 Hz."], 1, [55], true, []],
+    ["lg-mrgb88", ["LG", "MRGB88", "2026", "RGB Mini LED", "Le RGB Mini LED vendu en direct par LG."], 2, [65, 75], true, ["/reglages/lg-mrgb88/"]],
+    ["lg-mrgb96", ["LG", "MRGB96", "2026", "RGB Mini LED", "Le très grand RGB haut de gamme de LG."], 4, [86, 100], true, ["/reglages/lg-mrgb96/"]],
+    ["lg-oled-evo-w6", ["LG", "OLED evo W6", "2026", "OLED", "L’OLED ultra fin de LG."], 4, [77], true, ["/reglages/lg-oled-evo-w6/"]],
+    ["hisense-e8s", ["Hisense", "E8S", "2026", "Mini LED", "Un Mini LED 144 Hz en grand format."], 1, [75], true, []],
+    ["hisense-u7s-pro", ["Hisense", "U7S Pro", "2026", "Mini LED", "Un Mini LED rapide pour les consoles."], 2, [65], true, ["/reglages/hisense-u7s-pro/"]],
+    ["panasonic-w95c", ["Panasonic", "W95C", "2026", "Mini LED", "Un QD-Mini LED Panasonic à 144 Hz."], 2, [55, 65, 75, 86], true, ["/reglages/panasonic-w95c/"], {65: 3, 75: 3, 86: 4}]
   ];
   var models = entries.map(function (entry) {
     var c = entry[1];

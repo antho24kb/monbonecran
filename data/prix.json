@@ -283,5 +283,80 @@
     "prix": 689.88,
     "releve": "2026-12-26T11:02:43+00:00",
     "taille": 75
+  },
+  "https://www.joybuy.fr/dp/samsung-qe65q7faau-t%C3%A9l%C3%A9viseur-qled-4k-ultra/102461940": {
+    "prix": 499.99,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 65
+  },
+  "https://www.joybuy.fr/dp/samsung-55r85h-tv-55-138-cm/100017725347488": {
+    "prix": 899.99,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 55
+  },
+  "https://www.joybuy.fr/dp/samsung-65r85h-tv-65-163-cm/100017725346629": {
+    "prix": 1499.99,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 65
+  },
+  "https://www.joybuy.fr/dp/samsung-75r85h-tv-75-189-cm/100017725337296": {
+    "prix": 1799.99,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 75
+  },
+  "https://www.joybuy.fr/dp/samsung-65r95h-2026-tv-65-163/100033460486751": {
+    "prix": 1999.99,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 65
+  },
+  "https://www.joybuy.fr/dp/samsung-65s99h-tv-65-oled-2026/100019900195593": {
+    "prix": 2999.99,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 65
+  },
+  "https://www.joybuy.fr/dp/lg-55mrgb87-mini-rgb-evo-4k/100030890439752": {
+    "prix": 899.99,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 55
+  },
+  "https://www.joybuy.fr/dp/sony-bravia-k43s3-43-4k-led/10518429": {
+    "prix": 429.0,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 43
+  },
+  "https://www.joybuy.fr/dp/sony-bravia-k55s3-55-4k-led/10518399": {
+    "prix": 649.0,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 55
+  },
+  "https://www.joybuy.fr/dp/sony-bravia-k65s3-tv-connect%C3%A9e-led/10518146": {
+    "prix": 730.0,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 65
+  },
+  "https://www.joybuy.fr/dp/sony-bravia-k75s3-75-4k-led/10518449": {
+    "prix": 869.0,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 75
+  },
+  "https://www.joybuy.fr/dp/sony-bravia-3-k85s32bpcei-85-tv/10518062": {
+    "prix": 1048.0,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 85
+  },
+  "https://www.joybuy.fr/dp/sony-bravia-k55xr5-55-4k-mini/10518457": {
+    "prix": 849.0,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 55
+  },
+  "https://www.joybuy.fr/dp/sony-bravia-k65xr5-65-4k-mini/10518130": {
+    "prix": 1058.0,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 65
+  },
+  "https://www.joybuy.fr/dp/sony-bravia-k75xr5-75-4k-mini/10517982": {
+    "prix": 1279.0,
+    "releve": "2026-12-26T12:10:48+00:00",
+    "taille": 75
   }
 }
