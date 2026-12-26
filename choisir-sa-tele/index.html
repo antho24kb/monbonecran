@@ -947,7 +947,18 @@ function recommendations(budget, sizes, tech, gaming) {
   });
   var matching = tech ? available.filter(function (o) { return CATNAME[catOf(o.m.c[3])] === tech; }) : available;
   function distance(o) { return Math.abs(o.p - budget) * 2 + (o.p > budget ? 1 : 0); }
-  var picks = matching.sort(function (a, b) { return distance(a) - distance(b); }).slice(0, 3);
+  var tri = matching.slice().sort(function (a, b) { return distance(a) - distance(b); });
+  /* le budget d'abord ; sans technologie choisie, on varie OLED, Mini LED et QLED à budget égal (demande d'Antho, 26/12/2026) */
+  var picks = [];
+  function ajoute(o) { if (o && picks.length < 3 && picks.indexOf(o) < 0) picks.push(o); }
+  [tri.filter(function (o) { return o.p === budget; }), tri].forEach(function (liste) {
+    if (!tech) ["OLED", "Mini LED", "QLED"].forEach(function (t) {
+      var deTech = function (o) { return CATNAME[catOf(o.m.c[3])] === t; };
+      if (!picks.some(deTech)) ajoute(liste.filter(deTech)[0]);
+    });
+    liste.forEach(ajoute);
+  });
+  picks = picks.slice(0, 3).sort(function (a, b) { return distance(a) - distance(b); });
   return {
     picks: picks,
     outsideBudget: picks.some(function (o) { return o.p !== budget; })
@@ -996,9 +1007,9 @@ function renderBuy() {
   } else if (st === 3) {
     h += buyBack() + "<h2>Une technologie en particulier ?</h2>";
     h += '<div class="list">';
-    h += '<button class="opt usage" type="button" data-act="btech" data-v=""><b>Je ne sais pas, conseillez-moi</b><small>Nous choisissons la meilleure technologie pour vous</small></button>';
-    BTECHS.filter(function (b) { /* technologies sans modèle en vente dans cette taille : non proposées */
-      return recommendations(state.budget, BSIZES[state.bsize].rep, b.k, (state.bgame || []).some(function (k) { return k !== "Switch"; })).picks.length > 0;
+    h += '<button class="opt usage" type="button" data-act="btech" data-v=""><b>Je ne sais pas, conseillez-moi</b><small>Les meilleurs choix pour votre budget, toutes technologies</small></button>';
+    BTECHS.filter(function (b) { /* OLED, Mini LED et QLED toujours proposées ; LED seulement si un modèle est en vente */
+      return b.k !== "LED" || recommendations(state.budget, BSIZES[state.bsize].rep, b.k, (state.bgame || []).some(function (k) { return k !== "Switch"; })).picks.length > 0;
     }).forEach(function (b) {
       h += '<div class="tipw"><button class="opt usage" style="padding-right:76px" type="button" data-act="btech" data-v="' + b.k + '"><b>' + b.l + "</b><small>" + b.h + '</small></button><button class="tipb" type="button" data-act="tip" aria-label="Points forts et faibles du ' + b.l + '">?</button>';
       h += '<div class="tipp" hidden><p class="note"><b>Points forts :</b> ' + esc(b.pro) + '</p><p class="note"><b>Points faibles :</b> ' + esc(b.con) + "</p></div></div>";
@@ -1010,11 +1021,11 @@ function renderBuy() {
     var gamer = consoles.indexOf("PS5") >= 0 || consoles.indexOf("Xbox") >= 0;
     var result = recommendations(state.budget, sizes, state.btech, gamer);
     h += buyBack() + "<h2>Notre sélection pour vous</h2>";
-    if (!result.picks.length) h += '<p class="note">Aucun modèle ne correspond à ces critères. Essayez une autre technologie ou une autre diagonale.</p>';
+    if (!result.picks.length) h += '<p class="note">Pas encore de ' + esc(state.btech || "TV") + ' avec un lien de vente en ' + esc(BSIZES[state.bsize].l) + (gamer ? " compatible 4K 120 Hz" : "") + '. Essayez une autre technologie ou une autre taille.</p>';
     if (result.outsideBudget) h += '<p class="note">La sélection inclut des modèles de tranches de prix voisines. Vérifiez le prix du jour chez le marchand.</p>';
     if (consoles.length) h += '<div class="set"><div class="set-name">' + esc(consoles.join(" + ")) + '</div><p class="note">' + (gamer ? "Les modèles proposés acceptent la 4K à 120 Hz avec VRR." : "Une dalle 60 Hz suffit pour la Switch.") + "</p></div>";
     h += '<div class="list">';
-    result.picks.forEach(function (m, n) { h += pickCard(m.m.c, n, m.size); });
+    result.picks.forEach(function (m, n) { h += pickCard(m.m.c, n, m.size, m.p === state.budget ? "" : (m.p > state.budget ? "Au-dessus" : "En dessous") + " de votre budget · " + BUDGETS[m.p].l.toLowerCase()); });
     h += "</div>";
     h += accHtml(gamer);
     h += '<p class="note">' + SCORE_NOTE + "</p>";
@@ -1516,7 +1527,7 @@ function scoreOf(c) {
 }
 function fr1(n) { return String(n.toFixed(1)).replace(".", ","); }
 var SCORE_NOTE = "Note indicative sur 10 : image 50 %, jeu vidéo 30 %, son 20 %, calculée d'après la fiche technique (type de dalle, formats HDR, fréquence et HDMI 2.1, audio). Ce ne sont pas des mesures en laboratoire.";
-function pickCard(c, n, sz) {
+function pickCard(c, n, sz, hb) {
   var u = amzDirect(c, sz);
   var ed = edFor(c, sz), jy = joyFor(c, sz), lg = lgFor(c, sz), nm = esc(c[0] + " " + c[1]);
   if (ed && ed.size !== sz) ed = null;
@@ -1530,7 +1541,7 @@ function pickCard(c, n, sz) {
       (ed ? '<a class="shop" href="' + edLink(ed.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-size="' + sz + '" data-l="' + nm + '"><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="96" height="27" loading="lazy"></span><span class="info"><b>' + (ed.size === sz ? "Ce modèle" : "Ce modèle en " + ed.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") +
       (jy ? '<a class="shop" href="' + joyLink(jy.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-size="' + sz + '" data-l="' + nm + '"><span class="lg"><img src="/joybuy-logo.png" alt="Joybuy" width="74" height="20" loading="lazy"></span><span class="info"><b>' + (jy.size === sz ? "Ce modèle" : "Ce modèle en " + jy.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") + "</div>"
     : "";
-  return '<div class="opt usage pick"><span class="rk">' + (n + 1) + '</span><span><b>' + esc(c[0] + " " + c[1]) + "</b>" + (scoreOf(c) != null ? '<em class="sc">' + fr1(scoreOf(c)) + "<span>/10</span></em>" : "") + "<small>" + esc(c[2] + " · " + sz + " pouces · " + c[3]) + " · " + esc(c[4]) + '</small>' + (BRANDEDGE[c[0]] ? '<small class="edge">★ ' + esc(BRANDEDGE[c[0]]) + "</small>" : "") + '</span><div class="acts">' + buyBtn + '<a class="spect" href="' + selectionFiche(selectedModel(c)) + '">Fiche technique</a></div>' + shops + "</div>";
+  return '<div class="opt usage pick"><span class="rk">' + (n + 1) + '</span><span><b>' + esc(c[0] + " " + c[1]) + "</b>" + (scoreOf(c) != null ? '<em class="sc">' + fr1(scoreOf(c)) + "<span>/10</span></em>" : "") + "<small>" + esc(c[2] + " · " + sz + " pouces · " + c[3]) + " · " + esc(c[4]) + '</small>' + (hb ? '<small class="edge">' + esc(hb) + "</small>" : "") + (BRANDEDGE[c[0]] ? '<small class="edge">★ ' + esc(BRANDEDGE[c[0]]) + "</small>" : "") + '</span><div class="acts">' + buyBtn + '<a class="spect" href="' + selectionFiche(selectedModel(c)) + '">Fiche technique</a></div>' + shops + "</div>";
 }
 function accHtml(gamer) {
   var items = [
