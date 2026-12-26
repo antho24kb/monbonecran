@@ -30,11 +30,12 @@ const TV = {
     ess: ["OLED evo", "42, 48, 55, 65, 77 et 83 pouces", "120 Hz (VRR jusqu'à 165 Hz)", "Dolby Vision, HDR10, HLG",
       "4 entrées 4K 120 Hz (VRR, ALLM, eARC)", "webOS 26"],
     reglages: true,
-    max: 4, verif: "22 et 23/12/2026", // LG en vente directe (lg.com/fr, 23/12), en premier
+    max: 5, verif: "22, 23 et 26/12/2026", // LG en vente directe (lg.com/fr, 23/12), en premier
     offres: [{shop: "lg", nom: "LG", size: 55, ref: "LG OLED55C66LB (2026)", url: lg("oled-evo/lg-oled55c66lb/")},
       {shop: "lg", nom: "LG", size: 65, ref: "LG OLED65C66LB (2026)", url: lg("oled-evo/lg-oled65c66lb/")},
       {shop: "joybuy", nom: "Joybuy", size: 55, ref: "LG 55C6 (2026)",
       url: joy("https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory")},
+      {shop: "joybuy", nom: "Joybuy", size: 65, ref: "LG OLED65C6 (2026)", url: joy("https://www.joybuy.fr/dp/lg-oled65c6-tv-65-164-cm/100032085224326")},
       {shop: "amazon", nom: "Amazon", size: 55, ref: "LG 55C6 (2026)", url: "https://www.amazon.fr/dp/B0H3M9CQC2?tag=antho24kb-21"}]
   },
   "tcl-p7l": {
@@ -64,8 +65,9 @@ const TV = {
     nom: "Samsung QN80H",
     ess: ["Neo QLED (Quantum Mini LED)", "50, 55, 65, 75, 85 et 100 pouces", "Non précisé (VRR jusqu'à 144 Hz)",
       "HDR10+ (Adaptive, Advanced)", "Non précisé (4 ports HDMI annoncés en 4K 60 Hz)", "Tizen"],
-    reglages: true,
-    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Samsung QN80H (2026)", url: "https://www.amazon.fr/dp/B0GKGL31MC?tag=antho24kb-21"}]
+    reglages: true, verif: "22 et 26/12/2026",
+    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Samsung QN80H (2026)", url: "https://www.amazon.fr/dp/B0GKGL31MC?tag=antho24kb-21"},
+      {shop: "joybuy", nom: "Joybuy", size: 75, ref: "Samsung 75QN80H (2026)", url: joy("https://www.joybuy.fr/dp/samsung-75qn80h-tv-75-neo-qled/100022175058764")}]
   },
   "sony-bravia-6": {
     nom: "Sony Bravia 6",

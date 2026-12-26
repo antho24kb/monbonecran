@@ -102,6 +102,18 @@
         p.textContent = texte(Math.min.apply(null, tous.map(function (e) { return e.prix; })));
         bloc.parentNode.insertBefore(p, bloc);
       });
+      /* cartes « Trouver sa télé » et classements : le prix le plus bas de la taille proposée, visible sans ouvrir la liste */
+      Array.prototype.forEach.call(document.querySelectorAll(".opt.pick:not([data-prix])"), function (carte) {
+        carte.setAttribute("data-prix", "");
+        var tous = Array.prototype.map.call(carte.querySelectorAll('.shops a[rel~="sponsored"]'), frais).filter(Boolean);
+        var info = carte.querySelector("small");
+        if (!tous.length || !info) return;
+        var p = document.createElement("small");
+        p.className = "pick-prix";
+        p.style.cssText = "display:block;margin-top:4px;font-weight:800;font-size:1rem;color:#6D28D9";
+        p.textContent = texte(Math.min.apply(null, tous.map(function (e) { return e.prix; })));
+        info.parentNode.insertBefore(p, info.nextSibling);
+      });
       Array.prototype.forEach.call(document.querySelectorAll('a[rel~="sponsored"]:not([data-prix])'), function (a) {
         a.setAttribute("data-prix", "");
         var e = !a.closest(".lgp-b") && frais(a);

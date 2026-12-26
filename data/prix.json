@@ -49,6 +49,21 @@
   "releve": "2026-12-26T08:30:06+00:00",
   "taille": 75
  },
+ "https://www.joybuy.fr/dp/lg-oled65c6-tv-65-164-cm/100032085224326": {
+  "prix": 1799.99,
+  "releve": "2026-12-26T09:25:10+00:00",
+  "taille": 65
+ },
+ "https://www.joybuy.fr/dp/philips-43pqs8501-tv-qled-uhd-2026/100028081234400": {
+  "prix": 379.99,
+  "releve": "2026-12-26T09:25:10+00:00",
+  "taille": 43
+ },
+ "https://www.joybuy.fr/dp/samsung-43ls03he-tv-the-frame-2026/100038705204590": {
+  "prix": 899.99,
+  "releve": "2026-12-26T09:25:10+00:00",
+  "taille": 43
+ },
  "https://www.joybuy.fr/dp/samsung-55ls03h-tv-the-frame-2026/100016240002460": {
   "prix": 1199.99,
   "releve": "2026-12-26T08:30:06+00:00",
@@ -73,6 +88,11 @@
   "prix": 1799.99,
   "releve": "2026-12-26T08:30:06+00:00",
   "taille": 65
+ },
+ "https://www.joybuy.fr/dp/samsung-75qn80h-tv-75-neo-qled/100022175058764": {
+  "prix": 1499.99,
+  "releve": "2026-12-26T09:25:10+00:00",
+  "taille": 75
  },
  "https://www.joybuy.fr/dp/tcl-55c7l-tv-mini-led-4k/100010190035406": {
   "prix": 1099.0,
@@ -124,6 +144,11 @@
   "releve": "2026-12-26T08:30:06+00:00",
   "taille": 77
  },
+ "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77g64lw/": {
+  "prix": 3599.0,
+  "releve": "2026-12-26T09:25:10+00:00",
+  "taille": 77
+ },
  "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77w69la/": {
   "prix": 4499.0,
   "releve": "2026-12-26T08:30:06+00:00",
@@ -133,6 +158,11 @@
   "prix": 3999.0,
   "releve": "2026-12-26T08:30:06+00:00",
   "taille": 83
+ },
+ "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled48g66ls/": {
+  "prix": 1299.0,
+  "releve": "2026-12-26T09:25:10+00:00",
+  "taille": 48
  },
  "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled55g66ls/": {
   "prix": 1899.0,

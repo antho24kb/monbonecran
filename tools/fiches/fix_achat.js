@@ -164,7 +164,8 @@ function reglages(s) {
   const href = aff[0].match(/href="(https:\/\/www\.amazon\.fr\/[^"]+)"/)[1];
   const name = aff[0].match(/data-l="([^"]+)"/)[1].replace(/&amp;/g, "&");
   // LG en vente directe : ses boutons passent avant celui d'Amazon dans le bloc du haut (2 tailles au plus)
-  const lgHaut = lgOffers(0).filter(o => o.vente).slice(0, 2);
+  const lgHaut = lgOffers(0).filter(o => o.vente);
+  lgHaut.sort((a, b) => ![55, 65].includes(a.size) - ![55, 65].includes(b.size) || a.size - b.size).splice(2); // 55 et 65 pouces d'abord
   const haut = lgHaut.length ? LGT + lgHaut.map((o, i) => lgA(o, i, "bloc_prix", "buy", name.replace(/ \(\d{4}\)$/, ""))).join(" ") + " " + LGTE : "";
   s = s.replace(aff[0], aff[0].replace(REG_OLD, REG_NEW).replace(/<a [^>]*href="https:\/\/www\.amazon\.fr\//, m => haut + m)
     .replace(/\(Partenaire Amazon(?:, LG)?\) : nous sommes/, "(Partenaire Amazon" + (haut ? ", LG" : "") + ") : nous sommes"));

@@ -726,7 +726,7 @@ function homeHtml() {
   h += '<a class="opt usage main-cta" href="/choisir-sa-tele/" data-act="mode" data-v="buy"><b>Trouver sa télé</b><small>Quelques questions : budget, taille, usage. Vous obtenez 3 modèles adaptés.</small></a>';
   h += '<button class="opt usage" type="button" data-act="mode" data-v="tv"><b>Identifier mon modèle</b><small>Vous avez déjà une télé ? Retrouvez son modèle et sa fiche technique.</small></button>';
   h += "</div>";
-  h += '<section class="lgp" aria-labelledby="lgp-t"><p class="lgp-k">Partenaire affilié LG France</p><h2 id="lgp-t">Les TV OLED LG, en vente chez LG</h2><p class="lgp-s">Commandez directement sur le site officiel de la marque, en 55 ou 65 pouces.</p>';
+  h += '<section class="lgp" aria-labelledby="lgp-t"><p class="lgp-k">Partenaire affilié LG France</p><h2 id="lgp-t">Les TV OLED LG, en vente chez LG</h2><p class="lgp-s">Commandez directement sur le site officiel de la marque, dans toutes les tailles en vente.</p>';
   ["lg-oled-evo-c6", "lg-oled-b6", "lg-oled-evo-g6"].forEach(function (slug, i) {
     var m = poolModels().find(function (model) { return model.slug === slug; });
     if (!m) return;
@@ -813,8 +813,12 @@ var BUDGETS = [
   {l: "Plus de 2 500 €", h: "Très haut de gamme"}
 ];
 var BSIZES = [
-  {l: "55 pouces", h: "Diagonale de 140 cm · environ 2 à 2,5 m du canapé", rep: 55},
-  {l: "65 pouces", h: "Diagonale de 165 cm · environ 2,5 à 3 m du canapé", rep: 65}
+  {l: "42 à 43 pouces", h: "Diagonale de 107 à 109 cm · environ 1,5 m du canapé", rep: [42, 43]},
+  {l: "48 à 50 pouces", h: "Diagonale de 122 à 127 cm · environ 1,5 à 2 m du canapé", rep: [48, 50]},
+  {l: "55 pouces", h: "Diagonale de 140 cm · environ 2 à 2,5 m du canapé", rep: [55]},
+  {l: "65 pouces", h: "Diagonale de 165 cm · environ 2,5 à 3 m du canapé", rep: [65]},
+  {l: "75 à 77 pouces", h: "Diagonale de 190 à 196 cm · 3 m et plus du canapé", rep: [75, 77]},
+  {l: "83 à 85 pouces", h: "Diagonale de 211 à 216 cm · 3 m et plus du canapé", rep: [83, 85]}
 ];
 var BTECHS = [
   {k: "LED", pro: "Le moins cher ; fiable ; suffisant pour la télévision et le streaming.", con: "Noirs grisâtres et contraste limité ; image moins lumineuse ; mal à l'aise dans une pièce très claire.", l: "LED", h: "Le plus abordable, pour un usage courant", why: "Une technologie simple et économique : suffisante pour la télévision et le streaming dans une pièce lumineuse."},
@@ -840,10 +844,12 @@ var JOY_MID = "123928", JOY_AFF = "3131233";
 function joyLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + JOY_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
 var JOY_URL = {
   "TCL C7L": {size: 55, url: "https://www.joybuy.fr/dp/tcl-55c7l-tv-mini-led-4k/100010190035406?requestIdentity=searchCategory"},
-  "LG OLED evo C6": {size: 55, url: "https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory"},
+  "LG OLED evo C6": [{size: 55, url: "https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory"}, {size: 65, url: "https://www.joybuy.fr/dp/lg-oled65c6-tv-65-164-cm/100032085224326"}],
   "Samsung M80H": {size: 55, url: "https://www.joybuy.fr/dp/samsung-55m80h-tv-2026-55-mini/100022160154948?requestIdentity=searchCategory"},
   "Hisense U7SE": {size: 65, url: "https://www.joybuy.fr/dp/hisense-65u7se-65-pouces-miniled-smart/100013265201898"},
-  "Samsung The Frame": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03h-tv-the-frame-2026/100016240002460"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03ha-2026-tv-the-frame/100028081129555"}],
+  "Samsung QN80H": {size: 75, url: "https://www.joybuy.fr/dp/samsung-75qn80h-tv-75-neo-qled/100022175058764"},
+  "Philips PQS8501": {size: 43, url: "https://www.joybuy.fr/dp/philips-43pqs8501-tv-qled-uhd-2026/100028081234400"},
+  "Samsung The Frame": [{size: 43, url: "https://www.joybuy.fr/dp/samsung-43ls03he-tv-the-frame-2026/100038705204590"}, {size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03h-tv-the-frame-2026/100016240002460"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03ha-2026-tv-the-frame/100028081129555"}],
   "Samsung The Frame Pro": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03hw-tv-the-frame-pro/100022180043394"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03hw-the-frame-pro-2026/100028071478292"}],
   "LG NanoCell NU80": {size: 85, url: "https://www.joybuy.fr/dp/lg%C2%A085nu800-tv-led-uhd%C2%A02026-85-215/100015730194861?requestIdentity=searchCategory"},
   "LG NanoCell NU85": {size: 75, url: "https://www.joybuy.fr/dp/lg-75nu850-2026-75-189-cm/100021020179364?requestIdentity=searchCategory"}
@@ -853,9 +859,9 @@ var JOY_URL = {
 var LG_MID = "29611";
 function lgLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + LG_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
 var LG_URL = {
-  "LG OLED B6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled55b65la/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled65b65la/", vente: true}],
-  "LG OLED evo C6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled55c66lb/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled65c66lb/", vente: true}],
-  "LG OLED evo G6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled55g66ls/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled65g66ls/", vente: true}],
+  "LG OLED B6": [{size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled48b65la/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled55b65la/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled65b65la/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled77b65la/", vente: true}, {size: 83, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled83b65la/", vente: true}],
+  "LG OLED evo C6": [{size: 42, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled42c66lb/", vente: true}, {size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled48c66lb/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled55c66lb/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled65c66lb/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77c66lb/", vente: true}, {size: 83, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled83c66lb/", vente: true}],
+  "LG OLED evo G6": [{size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled48g66ls/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled55g66ls/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled65g66ls/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77g64lw/", vente: true}],
   "LG QNED70": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-55qned70b6c/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-65qned70b6c/"}],
   "LG QNED82": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned82b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned82b6b/"}],
   "LG QNED86": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned86b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned86b6b/"}],
@@ -908,16 +914,36 @@ var CONSOLES = [
   {k: "Switch", l: "Nintendo Switch", h: "60 Hz suffisent"}
 ];
 var CATNAME = {oled: "OLED", mini: "Mini LED", qled: "QLED", led: "LED"};
-function recommendations(budget, size, tech, gaming) {
-  var available = poolModels().filter(function (m) {
-    return m.sizes.indexOf(size) >= 0 && (!gaming || m.gaming);
+/* Règle du 26/12/2026 : une TV n'est proposée que dans une taille qui a un lien direct vers sa page de vente
+   (référence et diagonale exactes). Une recherche Amazon ou une page de présentation LG ne compte pas. */
+function amzDirect(c, sz) {
+  var a = AMZ_ASIN[c[0] + " " + c[1]];
+  return a && typeof a === "object" && a[sz] ? amzUrl(c, sz) : "";
+}
+function directLinks(c, sz) {
+  var lg = lgFor(c, sz), jy = joyFor(c, sz), ed = edFor(c, sz), am = amzDirect(c, sz), l = [];
+  if (lg && lg.vente) l.push(lgLink(lg.url));
+  if (jy) l.push(joyLink(jy.url));
+  if (ed && ed.size === sz) l.push(edLink(ed.url));
+  if (am) l.push(am);
+  return l;
+}
+function directSizes(m) { return m.sizes.filter(function (sz) { return directLinks(m.c, sz).length > 0; }); }
+/* taille montrée quand le visiteur n'en a pas choisi : 55, sinon 65, sinon la première en vente */
+function mainSize(m) { var d = directSizes(m); return d.indexOf(55) >= 0 ? 55 : d.indexOf(65) >= 0 ? 65 : d[0] || null; }
+function recommendations(budget, sizes, tech, gaming) {
+  var available = [];
+  poolModels().forEach(function (m) {
+    if (gaming && !m.gaming) return;
+    var size = directSizes(m).filter(function (sz) { return sizes.indexOf(sz) >= 0; })[0];
+    if (size) available.push({m: m, size: size, p: m.tiers[size] || m.p});
   });
-  var matching = tech ? available.filter(function (m) { return CATNAME[catOf(m.c[3])] === tech; }) : available;
-  function distance(m) { return Math.abs(m.p - budget) * 2 + (m.p > budget ? 1 : 0); }
+  var matching = tech ? available.filter(function (o) { return CATNAME[catOf(o.m.c[3])] === tech; }) : available;
+  function distance(o) { return Math.abs(o.p - budget) * 2 + (o.p > budget ? 1 : 0); }
   var picks = matching.sort(function (a, b) { return distance(a) - distance(b); }).slice(0, 3);
   return {
     picks: picks,
-    outsideBudget: picks.some(function (m) { return m.p !== budget; })
+    outsideBudget: picks.some(function (o) { return o.p !== budget; })
   };
 }
 function buyBack() {
@@ -964,26 +990,28 @@ function renderBuy() {
     h += buyBack() + "<h2>Une technologie en particulier ?</h2>";
     h += '<div class="list">';
     h += '<button class="opt usage" type="button" data-act="btech" data-v=""><b>Je ne sais pas, conseillez-moi</b><small>Nous choisissons la meilleure technologie pour vous</small></button>';
-    BTECHS.filter(function (b) { return b.k !== "LED"; }).forEach(function (b) {
+    BTECHS.filter(function (b) { /* technologies sans modèle en vente dans cette taille : non proposées */
+      return recommendations(state.budget, BSIZES[state.bsize].rep, b.k, (state.bgame || []).some(function (k) { return k !== "Switch"; })).picks.length > 0;
+    }).forEach(function (b) {
       h += '<div class="tipw"><button class="opt usage" style="padding-right:76px" type="button" data-act="btech" data-v="' + b.k + '"><b>' + b.l + "</b><small>" + b.h + '</small></button><button class="tipb" type="button" data-act="tip" aria-label="Points forts et faibles du ' + b.l + '">?</button>';
       h += '<div class="tipp" hidden><p class="note"><b>Points forts :</b> ' + esc(b.pro) + '</p><p class="note"><b>Points faibles :</b> ' + esc(b.con) + "</p></div></div>";
     });
     h += "</div>";
   } else {
-    var size = BSIZES[state.bsize].rep;
+    var sizes = BSIZES[state.bsize].rep;
     var consoles = state.bgame || [];
     var gamer = consoles.indexOf("PS5") >= 0 || consoles.indexOf("Xbox") >= 0;
-    var result = recommendations(state.budget, size, state.btech, gamer);
+    var result = recommendations(state.budget, sizes, state.btech, gamer);
     h += buyBack() + "<h2>Notre sélection pour vous</h2>";
     if (!result.picks.length) h += '<p class="note">Aucun modèle ne correspond à ces critères. Essayez une autre technologie ou une autre diagonale.</p>';
     if (result.outsideBudget) h += '<p class="note">La sélection inclut des modèles de tranches de prix voisines. Vérifiez le prix du jour chez le marchand.</p>';
     if (consoles.length) h += '<div class="set"><div class="set-name">' + esc(consoles.join(" + ")) + '</div><p class="note">' + (gamer ? "Les modèles proposés acceptent la 4K à 120 Hz avec VRR." : "Une dalle 60 Hz suffit pour la Switch.") + "</p></div>";
     h += '<div class="list">';
-    result.picks.forEach(function (m, n) { h += pickCard(m.c, n, size); });
+    result.picks.forEach(function (m, n) { h += pickCard(m.m.c, n, m.size); });
     h += "</div>";
     h += accHtml(gamer);
     h += '<p class="note">' + SCORE_NOTE + "</p>";
-    h += '<p class="note">Sélection indicative. Les liens marchands permettent de consulter les prix du jour selon la diagonale. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous.' + ED_NOTE + '</p>';
+    h += '<p class="note">Sélection indicative : uniquement des modèles avec un lien direct vers leur page de vente chez nos marchands partenaires (LG, Amazon, ElectroDepot, Joybuy). Ils permettent de consulter les prix du jour selon la diagonale. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous.' + ED_NOTE + '</p>';
     h += '<div class="row-actions"><button class="btn ghost" type="button" data-act="reset">Recommencer</button></div>';
   }
   stage.innerHTML = h;
@@ -1482,13 +1510,15 @@ function scoreOf(c) {
 function fr1(n) { return String(n.toFixed(1)).replace(".", ","); }
 var SCORE_NOTE = "Note indicative sur 10 : image 50 %, jeu vidéo 30 %, son 20 %, calculée d'après la fiche technique (type de dalle, formats HDR, fréquence et HDMI 2.1, audio). Ce ne sont pas des mesures en laboratoire.";
 function pickCard(c, n, sz) {
-  var u = amzUrl(c, sz);
+  var u = amzDirect(c, sz);
   var ed = edFor(c, sz), jy = joyFor(c, sz), lg = lgFor(c, sz), nm = esc(c[0] + " " + c[1]);
+  if (ed && ed.size !== sz) ed = null;
+  if (lg && !lg.vente) lg = null;
   var buyBtn = (ed || jy || lg)
     ? '<button class="buy" type="button" data-act="shops" aria-expanded="false">Acheter</button>'
     : u ? '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + nm + '">Acheter</a>' : "";
   var shops = (ed || jy || lg)
-    ? '<div class="shops" hidden>' + (lg ? '<a class="shop" href="' + lgLink(lg.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-l="' + nm + '"><span class="lg"><span class="lgt">LG</span></span><span class="info"><b>LG, site officiel</b>' + (lg.vente ? "Vérifiez la dispo et le prix" : "Présentation du modèle") + '</span><span class="go">Voir</span></a>' : "") +
+    ? '<div class="shops" hidden>' + (lg ? '<a class="shop" href="' + lgLink(lg.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-l="' + nm + '"><span class="lg"><span class="lgt">LG</span></span><span class="info"><b>LG, site officiel</b>' + "Vérifiez la dispo et le prix" + '</span><span class="go">Voir</span></a>' : "") +
       (u ? '<a class="shop" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + nm + '"><span class="lg"><span class="lgt">Amazon</span></span><span class="info"><b>Amazon</b>Livraison rapide</span><span class="go">Voir</span></a>' : "") +
       (ed ? '<a class="shop" href="' + edLink(ed.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="' + nm + '"><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="96" height="27" loading="lazy"></span><span class="info"><b>' + (ed.size === sz ? "Ce modèle" : "Ce modèle en " + ed.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") +
       (jy ? '<a class="shop" href="' + joyLink(jy.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="' + nm + '"><span class="lg"><img src="/joybuy-logo.png" alt="Joybuy" width="74" height="20" loading="lazy"></span><span class="info"><b>' + (jy.size === sz ? "Ce modèle" : "Ce modèle en " + jy.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") + "</div>"
@@ -1524,13 +1554,13 @@ function renderRank() {
     });
     h += "</div>";
   } else {
-    var picks = poolModels().filter(function (m) { return m.p === state.rb; }).slice(0, 3);
-    h += '<button class="link" data-act="rback" type="button">‹ Retour</button><h2>Top 3 · ' + esc(BUDGETS[state.rb].l) + "</h2>";
+    var picks = poolModels().filter(function (m) { return m.p === state.rb && mainSize(m); }).slice(0, 3);
+    h += '<button class="link" data-act="rback" type="button">‹ Retour</button><h2>Top ' + picks.length + " · " + esc(BUDGETS[state.rb].l) + "</h2>";
     h += '<div class="list">';
-    picks.forEach(function (m, n) { h += pickCard(m.c, n, m.sizes[0]); });
+    picks.forEach(function (m, n) { h += pickCard(m.c, n, mainSize(m)); });
     h += "</div>";
     h += '<p class="note">' + SCORE_NOTE + "</p>";
-    h += '<p class="note">Tranches indicatives. Vérifiez le prix du jour selon la diagonale. ' + AFF_NOTE + ED_NOTE + "</p>";
+    h += '<p class="note">Tranches indicatives, uniquement des modèles avec un lien direct vers leur page de vente chez nos marchands partenaires (LG, Amazon, ElectroDepot, Joybuy). Vérifiez le prix du jour selon la diagonale. ' + AFF_NOTE + ED_NOTE + "</p>";
   }
   stage.innerHTML = h;
 }
@@ -1707,11 +1737,9 @@ function renderCmp() {
     row("Points faibles", function (m) { return cd(m, 4); });
     row("Fiche technique", function (m) { var d = f(m); return d ? '<a class="cmpf" href="' + esc(d.f) + '">Voir la fiche</a>' : "—"; });
     row("", function (m) {
-      var u = amzUrl(m.c, m.sizes[0]), j = joyFor(m.c, m.sizes[0]), l = lgFor(m.c, m.sizes[0]);
-      if (l && l.vente) u = lgLink(l.url);
-      else if (!u && j) u = joyLink(j.url);
+      var sz = mainSize(m), u = sz && directLinks(m.c, sz)[0];
       if (!u) return "—";
-      return '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(m.c[0] + " " + m.c[1]) + '">Voir le prix en ' + m.sizes[0] + '″</a>';
+      return '<a class="buy" href="' + u.replace(/&/g, "&amp;") + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(m.c[0] + " " + m.c[1]) + '">Voir le prix en ' + sz + '″</a>';
     });
     h += "</tbody></table>";
     if (CMPF) h += cmpSynth(ms, f);
