@@ -106,7 +106,7 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     await ctx.close(); }
   // 3 bis b. TV LG hors sélection d'achat : seul le bloc LG est visible ; sélection : bouton LG en premier
   { const { ctx, page } = await newPage(browser, 'granted');
-    for (const path of ['/fiches/lg-mrgb88/', '/fiches/lg-qned81-2026/43/', '/fiches/lg-mrgb88/75/', '/reglages/lg-mrgb88/']) {
+    for (const path of ['/fiches/lg-qned80-2026/', '/fiches/lg-qned81-2026/43/', '/fiches/lg-qned80-2026/75/', '/reglages/lg-qned80t/']) {
       await page.goto(BASE + path); await page.waitForTimeout(300);
       const vis = await page.locator('main a[rel~=sponsored]:not(.accgo)').evaluateAll(l => l.filter(a => a.offsetParent).map(a => a.dataset.shop));
       check('LG hors sélection ' + path, vis.length > 0 && vis.every(x => x === 'lg'), JSON.stringify(vis)); }
