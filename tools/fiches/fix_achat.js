@@ -28,6 +28,7 @@ vm.runInNewContext([
   grab(/var JOY_URL = \{[\s\S]*?\n\};/),
   grab(/var LG_MID = [^\n]*/), grab(/function lgLink[^\n]*/), "this.lgLink=lgLink;",
   grab(/var SANS_AMAZON = [^\n]*/), "this.SANS_AMAZON=SANS_AMAZON;",
+  grab(/var AFF_TAG = [^\n]*/), grab(/var AMZ_ASIN = \{[\s\S]*?\n\};/), "this.AMZ_ASIN=AMZ_ASIN;this.AFF_TAG=AFF_TAG;",
   "this.ED_OFFERS=ED_OFFERS;this.JOY_URL=JOY_URL;this.edLink=edLink;this.joyLink=joyLink;"
 ].join("\n"), ctx);
 const H = u => u.replace(/&/g, "&amp;");
@@ -131,6 +132,13 @@ function fiche(rel, s) {
   const nom = (aff[0].match(/<h2>Voir le prix du ([^<]+)<\/h2>/) || [])[1], taille = rel.match(/^fiches\/[^/]+\/(\d+)\//);
   const base = nom && (taille ? nom.replace(" " + taille[1] + " pouces", "") : nom);
   if (ctx.SANS_AMAZON.includes(base)) return ficheSansAmazon(s, aff[0], nom, base, taille ? +taille[1] : 0);
+  // ASIN confirmé par Antho : la recherche Amazon de la page devient un lien direct (55 pouces sur la fiche principale)
+  const asins = ctx.AMZ_ASIN[base], taillePage = taille ? +taille[1] : 55, asin = asins && typeof asins === "object" && asins[taillePage];
+  if (asin) {
+    const dp = "https://www.amazon.fr/dp/" + asin + "?tag=" + ctx.AFF_TAG, recherche = /href="https:\/\/www\.amazon\.fr\/s\?[^"]*"/g;
+    const neuf = aff[0].replace(recherche, 'href="' + dp + '"' + (taille ? "" : ' data-size="55"'));
+    if (neuf !== aff[0]) { s = s.replace(aff[0], neuf); aff[0] = neuf; }
+  }
   const href = aff[0].match(/href="(https:\/\/www\.amazon\.fr\/[^"]+)"/)[1];
   const lbl = aff[0].match(/data-l="([^"]+)"/)[1].replace(/&amp;/g, "&");
   const m = rel.match(/^fiches\/[^/]+\/(\d+)\/index\.html$/), size = m ? +m[1] : 0;
