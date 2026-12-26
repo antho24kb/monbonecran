@@ -15745,9 +15745,9 @@
      "brut": "HDR10+, Dolby Vision (Dolby Vision 2.0 annoncé par mise à jour)"
     },
     "dolby_atmos": {
-     "v": false,
-     "etat": "absente_de_la_fiche",
-     "brut": "200 W · Bang & Olufsen"
+     "v": true,
+     "etat": "sourcee",
+     "brut": "Audio by Bang & Olufsen · Dolby Atmos, DTS"
     },
     "wifi": {
      "v": "6",
@@ -15796,7 +15796,7 @@
     "HDR": "HDR10+, Dolby Vision (Dolby Vision 2.0 annoncé par mise à jour)",
     "HDMI": "4 entrées HDMI 2.1 · VRR Game Accelerator",
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
-    "Son": "200 W · Bang & Olufsen",
+    "Son": "Audio by Bang & Olufsen · Dolby Atmos, DTS",
     "Connectivité": "Wi-Fi 2,4 et 5 GHz (802.11 a/b/g/n/ac/ax) · Bluetooth 5.4",
     "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 98″"
    }

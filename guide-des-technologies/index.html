@@ -306,6 +306,9 @@ table.cmp th:first-child{text-align:left; width:26%; color:var(--muted); font-we
 table.cmp thead th{color:#3B1A8F; font-weight:800}
 table.cmp a.buy{margin-left:0; padding:7px 8px; font-size:.72rem; gap:3px; white-space:nowrap; overflow-wrap:normal; word-break:keep-all}
 table.cmp a.buy::before{width:12px; height:12px}
+table.cmp a.buy{display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; box-sizing:border-box; margin:0; padding:8px 2px; border-radius:14px; white-space:normal; text-align:center}
+table.cmp a.buy::before{display:none}
+table.cmp a.buy small{font-size:.66rem !important; white-space:normal; text-align:center}
 table.cmp tr.cg th{padding:14px 4px 6px; text-align:left; color:#3B1A8F; font:800 .82rem/1.2 Manrope,sans-serif; border-bottom:2px solid rgba(139,77,255,.35); background:linear-gradient(90deg,rgba(255,138,31,.08),rgba(139,77,255,.08))}
 table.cmp .cmpn{display:block; color:var(--muted); font-size:.68rem; margin-top:2px}
 table.cmp .cmpnc{color:var(--muted); font-style:italic; font-size:.72rem; overflow-wrap:normal; word-break:keep-all}
@@ -1669,7 +1672,7 @@ var CMPD = {
  "Samsung M80H": ["100 Hz (144 en entrée)", "3 HDMI 2.1, VRR 144 Hz", "20 W, Q-Symphony", "Mini LED, VRR 144 Hz", "Pas de Dolby Vision"],
  "Samsung QN80H": ["144 Hz", "4 HDMI 2.1", "Tizen", "Neo QLED, 4 HDMI 2.1 à 144 Hz", "Pas de Dolby Vision"],
  "TCL C7L": ["144 Hz", "4 HDMI 2.1 (4K 144 Hz)", "B&O 40 W, Atmos", "Très lumineux, 4 HDMI 2.1, Dolby Vision", "Halos possibles (Mini LED)"],
- "TCL C8L": ["144 Hz", "4 HDMI 2.1 (4K 144 Hz)", "B&O 60 W, Atmos", "Environ 1 000 zones, son puissant", "Halos possibles (Mini LED)"],
+ "TCL C8L": ["144 Hz", "4 HDMI 2.1 (4K 144 Hz)", "B&O, Atmos, DTS", "Environ 1 000 zones, son puissant", "Halos possibles (Mini LED)"],
  "Philips The One PQS9001": ["120 Hz natif", "4 HDMI 2.1 (4K 144 Hz)", "40 W, Atmos", "Ambilight, Dolby Vision 2", "Son 2.0 canaux"],
  "Philips OLED811": ["jusqu'à 165 Hz", "4 HDMI 2.1, VRR, G-Sync", "70 W, Atmos, DTS:X", "Ambilight, OLED, son puissant", "Moins lumineux que le Mini LED"],
  "Philips OLED911": ["jusqu'à 165 Hz", "4 HDMI 2.1 (4K 165 Hz)", "B&W 81 W, Atmos", "Ambilight 4 côtés, très lumineux, son B&W", "Prix élevé"],
