@@ -1,4 +1,4 @@
-/* Sélection d’achat. Pour ajouter une gamme, remplacer une ligne et conserver 30 entrées.
+/* Sélection d’achat. Pour ajouter une gamme, remplacer une ligne et une entrée par gamme.
    Chaque ligne contient la fiche, le modèle, la tranche indicative, les diagonales
    proposées à l’achat, la compatibilité console vérifiée, les URL de réglages et, si besoin,
    la tranche d’une taille quand elle diffère de celle de la gamme (relevé du 26/12/2026).
@@ -14,7 +14,7 @@
     ["lg-qned82-2026", ["LG", "QNED82", "2026", "Mini LED", "Une option Mini LED avec VRR."], 1, [55, 65], true, ["/reglages/lg-qned82-2026/"]],
     ["philips-the-one-pqs9001", ["Philips", "The One PQS9001", "2026", "QLED", "Ambilight avec une entrée 4K à 120 Hz."], 1, [43, 50, 55, 65, 75], true, ["/reglages/philips-the-one-pqs9001/"], {75: 2}],
     ["tcl-p7l", ["TCL", "P7L", "2026", "QLED", "Un QLED abordable pour les chaînes et le streaming."], 1, [55, 65], false, ["/reglages/tcl-p7l/"]],
-    ["philips-pqs8501", ["Philips", "PQS8501", "2026", "QLED", "Une TV QLED avec Ambilight."], 1, [43, 55, 65, 85], false, [], {43: 1, 85: 2}],
+    ["philips-pqs8501", ["Philips", "PQS8501", "2026", "QLED", "Une TV QLED avec Ambilight."], 1, [43, 55, 65, 85], false, [], {43: 0, 85: 2}],
     ["tcl-p79l", ["TCL", "P79L", "2026", "QLED", "Un QLED abordable, aussi proposé en 65 pouces."], 1, [55, 65], false],
     ["tcl-c7l", ["TCL", "C7L", "2026", "Mini LED", "Un Mini LED polyvalent pour le salon."], 2, [55, 65], true, ["/reglages/tcl-c7l/"]],
     ["lg-qned86-2026", ["LG", "QNED86", "2026", "Mini LED", "Un Mini LED avec Dolby Vision."], 2, [55, 65], true, ["/reglages/lg-qned86-2026/"]],
@@ -35,7 +35,15 @@
     ["lg-oled-evo-g6", ["LG", "OLED evo G6", "2026", "OLED", "Un OLED haut de gamme pour le cinéma."], 4, [48, 55, 65, 77], true, ["/reglages/lg-oled-evo-g6/"], {48: 2, 77: 4}],
     ["samsung-s95h", ["Samsung", "S95H", "2026", "OLED", "Un OLED haut de gamme avec écran antireflet."], 4, [48, 55, 65, 77], true, ["/reglages/samsung-s95h/"], {48: 3}],
     ["philips-oled911", ["Philips", "OLED911", "2026", "OLED", "Un OLED avec Ambilight et son Bowers & Wilkins."], 4, [55, 65], true, ["/reglages/philips-oled911/"]],
-    ["sony-bravia-9-ii", ["Sony", "Bravia 9 II", "2026", "True RGB Mini LED", "Le haut de gamme True RGB de Sony."], 4, [65], true, ["/reglages/sony-bravia-9-ii/"]]
+    ["sony-bravia-9-ii", ["Sony", "Bravia 9 II", "2026", "True RGB Mini LED", "Le haut de gamme True RGB de Sony."], 4, [65], true, ["/reglages/sony-bravia-9-ii/"]],
+    ["samsung-u8005h", ["Samsung", "U8005H", "2026", "LED", "Une 4K simple et abordable chez Samsung."], 0, [43, 50, 65, 75], false, ["/reglages/samsung-u8005h/"], {65: 1, 75: 1}],
+    ["hisense-a6s", ["Hisense", "A6S", "2026", "LED", "Un petit prix pour les chaînes et le streaming."], 0, [65], false, []],
+    ["lg-nanocell-nu80-2026", ["LG", "NanoCell NU80", "2026", "LED", "Une 4K LG abordable avec webOS."], 0, [55, 85], false, [], {85: 2}],
+    ["lg-nanocell-nu85-2026", ["LG", "NanoCell NU85", "2026", "LED", "Une 4K LG NanoCell pour le salon."], 1, [65, 75], false, []],
+    ["samsung-m70h", ["Samsung", "M70H", "2026", "Mini LED", "Le Mini LED Samsung à petit prix."], 0, [43, 50, 55, 65], false, ["/reglages/samsung-m70h/"], {65: 1}],
+    ["samsung-m80h", ["Samsung", "M80H", "2026", "Mini LED", "Un Mini LED 100 Hz pour le sport et la console."], 1, [55, 65], true, ["/reglages/samsung-m80h/"]],
+    ["hisense-u7se", ["Hisense", "U7SE", "2026", "Mini LED", "Un Mini LED 144 Hz pour jouer."], 1, [55, 65], true, []],
+    ["hisense-e7s", ["Hisense", "E7S", "2026", "QLED", "Un QLED abordable aux couleurs vives."], 1, [65, 75, 85], false, [], {85: 2}]
   ];
   var models = entries.map(function (entry) {
     var c = entry[1];
