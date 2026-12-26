@@ -1,0 +1,114 @@
+{
+  "en-US": {
+    "name": "United States",
+    "currency": "USD",
+    "models": {
+      "c6": {
+        "sku": "OLED65C6AUA",
+        "url": "https://www.lg.com/us/tvs/lg-oled65c6aua-oled-4k-tv",
+        "offers": []
+      },
+      "g6": {
+        "sku": "OLED65G6WUA",
+        "url": "https://www.lg.com/us/tvs/lg-oled65g6wua-oled-4k-tv",
+        "offers": []
+      }
+    }
+  },
+  "en-GB": {
+    "name": "United Kingdom",
+    "currency": "GBP",
+    "models": {
+      "c6": {
+        "sku": "OLED65C64LA",
+        "url": "https://www.lg.com/uk/tvs-soundbars/oled-evo/oled65c64la/",
+        "offers": []
+      },
+      "g6": {
+        "sku": "OLED65G62LW",
+        "url": "https://www.lg.com/uk/tvs-soundbars/oled-evo/oled65g62lw/",
+        "offers": []
+      }
+    }
+  },
+  "de-DE": {
+    "name": "Deutschland",
+    "currency": "EUR",
+    "models": {
+      "c6": {
+        "sku": "OLED65C6ELB",
+        "url": "https://www.lg.com/de/tvs-und-soundbars/oled-evo/oled65c6elb/",
+        "offers": []
+      },
+      "g6": {
+        "sku": "OLED65G66LS",
+        "url": "https://www.lg.com/de/tvs-und-soundbars/oled-evo/oled65g66ls/",
+        "offers": []
+      }
+    }
+  },
+  "es-ES": {
+    "name": "España",
+    "currency": "EUR",
+    "models": {
+      "c6": {
+        "sku": "OLED65C64LA",
+        "url": "https://www.lg.com/es/tv-y-barras-de-sonido/oled-evo/oled65c64la/",
+        "offers": []
+      },
+      "g6": {
+        "sku": "OLED65G64LW",
+        "url": "https://www.lg.com/es/tv-y-barras-de-sonido/oled-evo/oled65g64lw/",
+        "offers": []
+      }
+    }
+  },
+  "it-IT": {
+    "name": "Italia",
+    "currency": "EUR",
+    "models": {
+      "c6": {
+        "sku": "OLED65C66LB",
+        "url": "https://www.lg.com/it/tv-soundbar/oled-evo/oled65c66lb/",
+        "offers": []
+      },
+      "g6": {
+        "sku": "OLED65G66LS",
+        "url": "https://www.lg.com/it/tv-soundbar/oled-evo/oled65g66ls/",
+        "offers": []
+      }
+    }
+  },
+  "nl-NL": {
+    "name": "Nederland",
+    "currency": "EUR",
+    "models": {
+      "c6": {
+        "sku": "OLED65C67LA",
+        "url": "https://www.lg.com/nl/televisies-soundbars/oled-evo/oled65c67la/",
+        "offers": []
+      },
+      "g6": {
+        "sku": "OLED65G69LS",
+        "url": "https://www.lg.com/nl/televisies-soundbars/oled-evo/oled65g69ls/",
+        "offers": []
+      }
+    }
+  },
+  "pl-PL": {
+    "name": "Polska",
+    "currency": "PLN",
+    "models": {
+      "c6": {
+        "sku": "OLED65C6ELB",
+        "url": "https://www.lg.com/pl/telewizory-i-soundbary/oled-evo/oled65c6elb/",
+        "offers": []
+      },
+      "g6": {
+        "sku": "OLED65G66LS",
+        "url": "https://www.lg.com/pl/telewizory-i-soundbary/oled-evo/oled65g66ls/",
+        "offers": []
+      }
+    }
+  }
+}

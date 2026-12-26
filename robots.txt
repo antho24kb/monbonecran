@@ -8,3 +8,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://monbonecran.fr/sitemap.xml
+Sitemap: https://monbonecran.fr/sitemap-international.xml
