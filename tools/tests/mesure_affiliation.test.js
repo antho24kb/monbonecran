@@ -64,9 +64,9 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
     check(path + ' sans erreur JS', page.errors.length === 0, page.errors.join(' | '));
     await ctx.close(); }
   // 3 bis. boutons d'achat (étape 1) : bloc du haut, marchands secondaires, barre mobile, fin des réglages
-  // Depuis le 15/12/2026 (#125) les boutons ne s'affichent que pour les TV de data/selection-achat.js : TCL C7L en fait partie, Hisense E7S non.
+  // Depuis le 15/12/2026 (#125) les boutons ne s'affichent que pour les TV de data/selection-achat.js : TCL C7L en fait partie, Hisense E7Q non.
   { const { ctx, page } = await newPage(browser, 'granted');
-    await page.goto(BASE + '/fiches/hisense-e7s/'); await page.waitForTimeout(300);
+    await page.goto(BASE + '/fiches/hisense-e7q/'); await page.waitForTimeout(300);
     check('Fiche hors sélection : bloc « Où acheter » masqué', await page.locator('section.achat').isHidden());
     await ctx.close(); }
   { const { ctx, page } = await newPage(browser, 'granted');

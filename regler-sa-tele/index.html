@@ -3543,14 +3543,18 @@ function joyLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + JOY
 var JOY_URL = {
   "TCL C7L": {size: 55, url: "https://www.joybuy.fr/dp/tcl-55c7l-tv-mini-led-4k/100010190035406?requestIdentity=searchCategory"},
   "LG OLED evo C6": [{size: 55, url: "https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory"}, {size: 65, url: "https://www.joybuy.fr/dp/lg-oled65c6-tv-65-164-cm/100032085224326"}],
-  "Samsung M80H": {size: 55, url: "https://www.joybuy.fr/dp/samsung-55m80h-tv-2026-55-mini/100022160154948?requestIdentity=searchCategory"},
+  "Samsung M80H": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55m80h-tv-2026-55-mini/100022160154948?requestIdentity=searchCategory"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65m80h-tv-2026-65-mini/100022175052424"}],
   "Hisense U7SE": {size: 65, url: "https://www.joybuy.fr/dp/hisense-65u7se-65-pouces-miniled-smart/100013265201898"},
   "Samsung QN80H": {size: 75, url: "https://www.joybuy.fr/dp/samsung-75qn80h-tv-75-neo-qled/100022175058764"},
   "Philips PQS8501": {size: 43, url: "https://www.joybuy.fr/dp/philips-43pqs8501-tv-qled-uhd-2026/100028081234400"},
   "Samsung The Frame": [{size: 43, url: "https://www.joybuy.fr/dp/samsung-43ls03he-tv-the-frame-2026/100038705204590"}, {size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03h-tv-the-frame-2026/100016240002460"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03ha-2026-tv-the-frame/100028081129555"}],
   "Samsung The Frame Pro": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03hw-tv-the-frame-pro/100022180043394"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03hw-the-frame-pro-2026/100028071478292"}],
-  "LG NanoCell NU80": {size: 85, url: "https://www.joybuy.fr/dp/lg%C2%A085nu800-tv-led-uhd%C2%A02026-85-215/100015730194861?requestIdentity=searchCategory"},
-  "LG NanoCell NU85": {size: 75, url: "https://www.joybuy.fr/dp/lg-75nu850-2026-75-189-cm/100021020179364?requestIdentity=searchCategory"}
+  "LG NanoCell NU80": [{size: 55, url: "https://www.joybuy.fr/dp/lg%C2%A055nu800-tv-led-uhd-2026-55/100015735226256"}, {size: 85, url: "https://www.joybuy.fr/dp/lg%C2%A085nu800-tv-led-uhd%C2%A02026-85-215/100015730194861?requestIdentity=searchCategory"}],
+  "LG NanoCell NU85": [{size: 65, url: "https://www.joybuy.fr/dp/lg%C2%A065nu850-tv-led-uhd-2026-65/100015730214849"}, {size: 75, url: "https://www.joybuy.fr/dp/lg-75nu850-2026-75-189-cm/100021020179364?requestIdentity=searchCategory"}],
+  "Samsung U8005H": [{size: 43, url: "https://www.joybuy.fr/dp/samsung-43u8072h-tv-43-led-4k/100022160170107"}, {size: 50, url: "https://www.joybuy.fr/dp/samsung-50u8072h-tv-50-led-uhd/100022175059522"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65u8072h-tv-65-led-4k/100022175048718"}, {size: 75, url: "https://www.joybuy.fr/dp/samsung-75u8072h-tv-75-led-4k/100015735141331"}],
+  "Samsung M70H": [{size: 43, url: "https://www.joybuy.fr/dp/samsung-43m70h-tv-mini-led-2026/100021020183753"}, {size: 50, url: "https://www.joybuy.fr/dp/samsung-tu50m70h-2026-tv-mini-led/100028081127821"}, {size: 55, url: "https://www.joybuy.fr/dp/samsung-55m70h-tv-mini-led-4k/100015970096414"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung%2065m70h-2026-tv-mini-led-4k%2065/100015590004587"}],
+  "Hisense A6S": [{size: 65, url: "https://www.joybuy.fr/dp/hisense-65a6s-t%C3%A9l%C3%A9viseur-qled-4k-uhd/102263704"}],
+  "Hisense E7S": [{size: 65, url: "https://www.joybuy.fr/dp/hisense-65e7s-65-smart-tv-4k/100021715068888"}, {size: 75, url: "https://www.joybuy.fr/dp/hisense-75e7s-75-pouces-4k-ultra/100013085103971"}]
 };
 /* LG France (Awin, annonceur 29611) : pages produit lg.com/fr contrôlées le 23/12/2026. vente = LG vend la référence en direct ;
    sinon la page présente le produit. Liste complète des TV LG du site : tools/data/liens-lg.json. */
@@ -3701,7 +3705,6 @@ function renderBuy() {
     h += buyBack() + "<h2>Quel est votre budget ?</h2>";
     h += '<div class="list">';
     BUDGETS.forEach(function (b, k) {
-      if (!k) return; /* plus aucune TV sous 500 € : tranche non proposée (22/12/2026) */
       h += '<button class="opt usage" type="button" data-act="budget" data-v="' + k + '"><b>' + b.l + "</b><small>" + b.h + "</small></button>";
     });
     h += "</div>";
@@ -3985,7 +3988,6 @@ function renderRank() {
     h += homeBack() + "<h2>Classements par budget</h2>";
     h += '<p class="note">Choisissez une tranche pour voir notre top 3.</p><div class="list">';
     BUDGETS.forEach(function (b, k) {
-      if (!k) return; /* plus aucune TV sous 500 € : tranche non proposée (22/12/2026) */
       h += '<button class="opt usage" type="button" data-act="rbud" data-v="' + k + '"><b>' + b.l + "</b><small>" + b.h + "</small></button>";
     });
     h += "</div>";
