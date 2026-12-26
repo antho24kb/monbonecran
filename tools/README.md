@@ -48,4 +48,6 @@ Certaines pages générées par `gen_principes.js` contiennent une section ajout
 
 La liste est dans `data/selection-achat.js`. Remplacer une gamme par une nouvelle pour conserver 30 entrées distinctes. Indiquer ses diagonales proposées, sa tranche de prix indicative et la compatibilité console vérifiée. Le guide d’achat, le comparateur et les boutons marchands des pages de modèle utilisent cette liste.
 
+**Lien direct obligatoire (26/12/2026).** « Trouver sa télé », les classements et le bouton du comparateur ne proposent une TV que dans une taille qui a un lien direct vers sa page de vente (`directLinks` : LG en vente directe, Joybuy, ElectroDepot, ASIN Amazon avec diagonale). Pour ajouter une taille : ajouter le lien dans les tables de `index.html` et des rubriques, puis la taille dans `data/selection-achat.js`, relancer `fix_achat.js` et `fix_fiche_accueil.js`, puis le test `mesure_affiliation.test.js`. Une gamme sans lien reste dans la liste (fiche, comparateur) mais n'est pas proposée.
+
 Après une rotation, générer les rubriques avec `OUT=/chemin/temporaire node tools/gen_sections.js`. Reporter les blocs `stage`, `seo` et, pour les classements, les données structurées `ItemList` dans les rubriques publiées après avoir relu le diff.

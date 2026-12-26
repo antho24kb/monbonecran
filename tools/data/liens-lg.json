@@ -195,12 +195,20 @@
    }
   },
   "lg-oled-evo-g6": {
+   "48": {
+    "page": "oled-evo/oled48g66ls/",
+    "vente": true
+   },
    "55": {
     "page": "oled-evo/oled55g66ls/",
     "vente": true
    },
    "65": {
     "page": "oled-evo/oled65g66ls/",
+    "vente": true
+   },
+   "77": {
+    "page": "oled-evo/lg-oled77g64lw/",
     "vente": true
    }
   },

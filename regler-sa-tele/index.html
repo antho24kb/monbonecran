@@ -3542,10 +3542,12 @@ var JOY_MID = "123928", JOY_AFF = "3131233";
 function joyLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + JOY_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
 var JOY_URL = {
   "TCL C7L": {size: 55, url: "https://www.joybuy.fr/dp/tcl-55c7l-tv-mini-led-4k/100010190035406?requestIdentity=searchCategory"},
-  "LG OLED evo C6": {size: 55, url: "https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory"},
+  "LG OLED evo C6": [{size: 55, url: "https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory"}, {size: 65, url: "https://www.joybuy.fr/dp/lg-oled65c6-tv-65-164-cm/100032085224326"}],
   "Samsung M80H": {size: 55, url: "https://www.joybuy.fr/dp/samsung-55m80h-tv-2026-55-mini/100022160154948?requestIdentity=searchCategory"},
   "Hisense U7SE": {size: 65, url: "https://www.joybuy.fr/dp/hisense-65u7se-65-pouces-miniled-smart/100013265201898"},
-  "Samsung The Frame": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03h-tv-the-frame-2026/100016240002460"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03ha-2026-tv-the-frame/100028081129555"}],
+  "Samsung QN80H": {size: 75, url: "https://www.joybuy.fr/dp/samsung-75qn80h-tv-75-neo-qled/100022175058764"},
+  "Philips PQS8501": {size: 43, url: "https://www.joybuy.fr/dp/philips-43pqs8501-tv-qled-uhd-2026/100028081234400"},
+  "Samsung The Frame": [{size: 43, url: "https://www.joybuy.fr/dp/samsung-43ls03he-tv-the-frame-2026/100038705204590"}, {size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03h-tv-the-frame-2026/100016240002460"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03ha-2026-tv-the-frame/100028081129555"}],
   "Samsung The Frame Pro": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03hw-tv-the-frame-pro/100022180043394"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03hw-the-frame-pro-2026/100028071478292"}],
   "LG NanoCell NU80": {size: 85, url: "https://www.joybuy.fr/dp/lg%C2%A085nu800-tv-led-uhd%C2%A02026-85-215/100015730194861?requestIdentity=searchCategory"},
   "LG NanoCell NU85": {size: 75, url: "https://www.joybuy.fr/dp/lg-75nu850-2026-75-189-cm/100021020179364?requestIdentity=searchCategory"}
@@ -3555,9 +3557,9 @@ var JOY_URL = {
 var LG_MID = "29611";
 function lgLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + LG_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
 var LG_URL = {
-  "LG OLED B6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled55b65la/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled65b65la/", vente: true}],
-  "LG OLED evo C6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled55c66lb/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled65c66lb/", vente: true}],
-  "LG OLED evo G6": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled55g66ls/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled65g66ls/", vente: true}],
+  "LG OLED B6": [{size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled48b65la/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled55b65la/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled65b65la/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled77b65la/", vente: true}, {size: 83, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled83b65la/", vente: true}],
+  "LG OLED evo C6": [{size: 42, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled42c66lb/", vente: true}, {size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled48c66lb/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled55c66lb/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled65c66lb/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77c66lb/", vente: true}, {size: 83, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled83c66lb/", vente: true}],
+  "LG OLED evo G6": [{size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled48g66ls/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled55g66ls/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled65g66ls/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77g64lw/", vente: true}],
   "LG QNED70": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-55qned70b6c/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-65qned70b6c/"}],
   "LG QNED82": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned82b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned82b6b/"}],
   "LG QNED86": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned86b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned86b6b/"}],
@@ -4490,6 +4492,9 @@ stage.addEventListener("click", function (e) {
   if (act === "help") { state.help = v; }
   else if (act === "hback") { state.help = null; }
   else if (act === "hcap") { state.cap = v; state.dstep = 3; state.help = null; }
+  else if (act === "mode" && (v === "buy" || v === "rank" || v === "cmp")) { /* rubriques à jour sur leur propre page */
+    location.href = {buy: "/choisir-sa-tele/", rank: "/classements-par-budget/", cmp: "/comparateur/"}[v]; return;
+  }
   else if (act === "mode") { state.family = null; state.mode = v; state.step = 0; state.dstep = 0; state.bstep = 0; state.budget = null; state.bsize = null; state.btech = null; state.bgame = []; state.rb = null; state.cmpSel = []; state.cgo = false; }
   else if (act === "budget") { state.budget = parseInt(v, 10); state.bstep = 1; }
   else if (act === "bsize") { state.bsize = parseInt(v, 10); state.bstep = 2; state.btech = null; state.bgame = []; }
