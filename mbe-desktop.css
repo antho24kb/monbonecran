@@ -22,7 +22,7 @@
   header.home .tagline{margin:14px 0 0!important; font-size:1.7rem!important}
   header.home .sub{margin:12px 0 0!important}
   header.home .tvband{left:auto; right:36px; top:50%; transform:translateY(-50%); width:488px; opacity:1; -webkit-mask-image:none; mask-image:none}
-  header.home .tvband div{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:auto; animation:none}
+  header.home .tvband div{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:auto}
   header.home .tvband img{width:100%; height:auto; aspect-ratio:8/5; object-fit:contain; margin:0; padding:8px; background:#fff; border-radius:16px; mix-blend-mode:normal; box-shadow:0 8px 24px rgba(73,46,130,.12)}
   header.home .tvband img:nth-child(n+5){display:none}
   body.is-home .wrap > .panel{margin:0; padding:0; background:none; box-shadow:none; border:0; border-radius:0}
@@ -61,7 +61,7 @@
   header.home .sub{max-width:none!important; margin:8px auto 0!important}
   header.home .tvband{position:static; transform:none; width:100%; order:9; margin-top:22px; padding:0 0 22px; overflow:hidden}
   header.home .tvband div{display:flex; width:max-content; gap:0}
-  header.home .tvband img{width:310px; height:180px; margin-right:14px}
+  header.home .tvband img{width:max(310px, calc(100vw / 6 - 14px)); height:180px; margin-right:14px}
   header.home .tvband img:nth-child(n+5){display:block}
   body.is-home #stage:has(> .lgp){display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:auto auto 1fr auto; column-gap:22px; margin-top:30px}
   body.is-home #stage:has(> .lgp) > h2{grid-row:1; margin:0 0 16px!important; font-size:1.3rem!important; align-self:end}
