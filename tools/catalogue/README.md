@@ -1,10 +1,20 @@
 # Catalogue centralisé (étape 2a, 04/12/2026)
 
-`data/catalogue.json` réunit les 138 téléviseurs qui ont une fiche technique. Il est produit par :
+`data/catalogue.json` réunit les téléviseurs qui ont une fiche technique. Il est produit par :
 
     python3 tools/catalogue/build_catalogue.py
 
 Le script lit les fiches publiées (`/fiches/<modèle>/`) sans les modifier et affiche un rapport de couverture.
+
+## Arrêt en cas d'anomalie
+
+Une TV est reconnue à sa fiche (tableau technique ou section d'achat) et nommée par son titre `Fiche technique <nom> <année>`, jamais à ses boutons d'achat.
+Les deux scripts refusent d'écrire et sortent en code 2 si une TV disparaît, change de nom, d'année ou de référence, ou perd des lignes de sa fiche.
+
+**Veille et tâches automatiques : au premier code de sortie différent de 0, tout s'arrête. Ne rien commiter, ne rien fusionner, ne pas contourner avec `--accepter`, prévenir Antho avec le message affiché.**
+`--accepter id1,id2` est réservé à un changement décidé par Antho (TV retirée, renommée).
+
+Tests : `python3 -B tools/catalogue/test_catalogue.py` (aussi lancés par `tools/tests/catalogue.test.js`).
 
 ## Structure d'un modèle
 

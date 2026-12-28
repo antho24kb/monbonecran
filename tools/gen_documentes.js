@@ -15,7 +15,7 @@ const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
 const rows = a => a.map(x => `<div class="set"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join("");
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "documentes.json"), "utf8"));
 const out = [];
-for (const d of data) {
+for (const d of data.filter(d => process.argv.includes("--regenerer") || !fs.existsSync(path.join(root, "reglages", slug(d.brand + " " + d.model), "index.html")))) { /* page en ligne : blocs ajoutés après coup */
   const name = `${d.brand} ${d.model}`, s = slug(name), url = `${SITE}/reglages/${s}/`;
   const title = d.level === 2 ? `Réglages ${name} : SDR, HDR, jeu` : `Réglages ${name} : modes et conseils`;
   const desc = d.level === 2
@@ -51,7 +51,7 @@ ${css}
 <p class="lead">${esc(d.tech)} · gamme ${esc(d.year)}. ${esc(d.lead)}</p>
 <p class="lvl" data-level="${d.level}"><b>Niveau ${d.level}</b> · ${esc(d.level === 2 ? LVL2 : LVL3)}</p>
 ${body}<a class="cta" href="/">Régler selon ma taille d'écran</a>
-<p class="note">Site indépendant, non affilié aux marques citées. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
+<p class="note">Site indépendant des marques citées. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
 </main><script src="/mbe-analytics.js" defer></script></body></html>`;
   fs.mkdirSync(path.join(root, "reglages", s), { recursive: true });
   fs.writeFileSync(path.join(root, "reglages", s, "index.html"), html);

@@ -7,11 +7,15 @@ Règles : aucune valeur ajoutée ni devinée. Une ligne absente de la fiche vaut
 (le comparateur affiche alors « Non communiqué »). Seule déduction autorisée : une dalle
 de 60 Hz natifs ou moins ne peut pas afficher la 4K à 120 Hz (k120 = "dalle").
 
+Garde-fou : si une TV présente dans data/comparateur.json en disparaissait, le script n'écrit rien et sort en code 2.
+
 Lancer depuis la racine du dépôt, après build_catalogue.py :
-    python3 tools/catalogue/build_comparateur.py
+    python3 tools/catalogue/build_comparateur.py [--accepter id1,id2]
 """
 import json
+import os
 import re
+import sys
 
 CAT = "data/catalogue.json"
 OUT = "data/comparateur.json"
@@ -81,8 +85,19 @@ def main():
             "ambi": raw.get("Ambilight"),
             "tailles": tailles["v"] if tailles.get("etat") == "sourcee" else None,
         }
-    with open(OUT, "w", encoding="utf-8") as fh:
+    args = sys.argv[1:]
+    acceptes = set(args[1].split(",")) if len(args) == 2 and args[0] == "--accepter" else set()
+    if args and not acceptes:
+        sys.exit("usage : build_comparateur.py [--accepter id1,id2]")
+    avant = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
+    perdus = [k for k, v in avant.items() if k not in out and v["f"].strip("/").split("/")[-1] not in acceptes]
+    if perdus:
+        sys.stderr.write("ARRÊT : anomalie dans le comparateur, rien n'a été écrit.\n" + "".join("  - « %s » disparaîtrait du comparateur\n" % k.split("|")[0] for k in perdus) +
+                         "Veille : ne rien commiter, ne rien publier, prévenir Antho avec ces lignes.\n")
+        sys.exit(2)
+    with open(OUT + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    os.replace(OUT + ".tmp", OUT)
     print(len(out), "modèles écrits dans", OUT)
 
 

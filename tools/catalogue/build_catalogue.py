@@ -1,6 +1,11 @@
 """Construit data/catalogue.json à partir des fiches techniques publiées (étape 2a, 04/12/2026).
 
-    python3 tools/catalogue/build_catalogue.py
+    python3 tools/catalogue/build_catalogue.py [--accepter id1,id2]
+
+Une TV est reconnue à sa fiche (tableau technique ou section data-seo="aff") et nommée par le titre h1 « Fiche technique <nom> <année> ».
+Jamais nommée ni filtrée d'après ses boutons d'achat, qui changent avec les offres.
+Garde-fou : si une TV déjà au catalogue disparaît, change de nom, d'année ou de référence, ou perd des lignes de sa fiche,
+le script n'écrit rien et sort en code 2. --accepter ne sert que pour les TV dont le changement est voulu.
 
 Lecture seule du site : aucun fichier HTML n'est modifié. Chaque valeur porte un état :
   - "sourcee"           : lue sans ambiguïté dans la fiche (source = la fiche, date = dernier commit de la fiche)
@@ -16,6 +21,10 @@ from datetime import date
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(R, "data", "catalogue.json")
+
+
+class Anomalie(Exception):
+    pass
 
 
 def txt(s):
@@ -158,18 +167,22 @@ def build():
     regl = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(R, "reglages", "*", "index.html"))}
     models = []
     for f in sorted(glob.glob(os.path.join(R, "fiches", "*", "index.html"))):
-        s = open(f, encoding="utf-8").read()
+        with open(f, encoding="utf-8") as fh:
+            s = fh.read()
         rel = os.path.relpath(f, R)
         slug = rel.split("/")[1]
-        aff = re.search(r'data-seo="aff"[\s\S]*?data-l="([^"]+)"', s)
-        if not aff:
-            continue  # hub ou ancienne URL : pas une fiche modèle
-        name = html.unescape(aff.group(1))
+        rows = {txt(a): txt(b) for a, b in re.findall(r'<th scope="row">(.*?)</th><td>(.*?)</td>', s)}
+        if not rows and 'data-seo="aff"' not in s:
+            continue  # hub, ancienne URL ou page sans tableau technique ni section d'achat
+        t = re.search(r"<h1[^>]*>(.*?)</h1>", s)
+        h1 = txt(t.group(1)) if t else ""
+        t = re.fullmatch(r"Fiche technique (.+?)(?:\s+(20\d\d))?", h1)
+        if not t:
+            raise Anomalie("%s est une fiche mais son titre h1 n'est pas « Fiche technique <nom> <année> » : %r" % (rel, h1))
+        name = t.group(1)
         crumb = re.search(r"<nav>.*?</nav>", s)
         brand = txt(re.findall(r"<a [^>]*>(.*?)</a>", crumb.group(0))[1]) if crumb and len(re.findall(r"<a ", crumb.group(0))) > 1 else name.split()[0]
-        h1 = txt(re.search(r"<h1[^>]*>(.*?)</h1>", s).group(1))
-        y = re.search(r"(20\d\d)\s*$", h1)
-        rows = {txt(a): txt(b) for a, b in re.findall(r'<th scope="row">(.*?)</th><td>(.*?)</td>', s)}
+        y = t.group(2)
         nat, vrrmax = hz(rows.get("Fréquence"))
         tot, p21 = hdmi(rows.get("HDMI"))
         os_, maj = plateforme(rows.get("Plateforme"))
@@ -180,7 +193,7 @@ def build():
             "marque": brand,
             "nom": name,
             "modele": name[len(brand):].strip() if name.startswith(brand) else name,
-            "annee": int(y.group(1)) if y else None,
+            "annee": int(y) if y else None,
             "source": src,
             "fonctionnalites": {
                 "famille": famille(rows.get("Technologie")),
@@ -216,12 +229,72 @@ def build():
     }
 
 
+def selection():
+    """Les fiches de la sélection d'achat : elles doivent toutes rester au catalogue."""
+    f = os.path.join(R, "data", "selection-achat.js")
+    if not os.path.exists(f):
+        return []
+    return re.findall(r'^\s*\["([a-z0-9-]+)", \[', open(f, encoding="utf-8").read(), re.M)
+
+
+def anomalies(avant, apres, acceptes=()):
+    new = {m["id"]: m for m in apres}
+    out = []
+    for a in avant:
+        i = a["id"]
+        if i in acceptes:
+            continue
+        b = new.get(i)
+        if not b:
+            out.append("%s : « %s » disparaîtrait du catalogue" % (i, a["nom"]))
+            continue
+        for k in ("nom", "marque", "modele", "annee"):
+            if a.get(k) != b.get(k):
+                out.append("%s : %s changerait de « %s » à « %s »" % (i, k, a.get(k), b.get(k)))
+        ra, rb = a.get("caracteristiques_brutes", {}), b["caracteristiques_brutes"]
+        for k, v in ra.items():
+            if k.startswith("Référence") and rb.get(k) != v:
+                out.append("%s : %s changerait de « %s » à « %s »" % (i, k, v, rb.get(k)))
+            elif k not in rb:
+                out.append("%s : la ligne « %s » ne serait plus lue" % (i, k))
+    for i in selection():
+        if i not in new and i not in acceptes:
+            out.append("%s : TV de la sélection d'achat absente du catalogue" % i)
+    vus = {}
+    for m in apres:
+        k = (m["nom"], m["annee"])
+        if k in vus:
+            out.append("%s et %s porteraient le même nom « %s »" % (vus[k], m["id"], m["nom"]))
+        vus[k] = m["id"]
+    return out
+
+
+def arret(lignes):
+    sys.stderr.write("ARRÊT : anomalie dans le catalogue, rien n'a été écrit.\n" + "".join("  - %s\n" % x for x in lignes) +
+                     "Veille : ne rien commiter, ne rien publier, prévenir Antho avec ces lignes.\n")
+    sys.exit(2)
+
+
 if __name__ == "__main__":
-    cat = build()
+    args = sys.argv[1:]
+    acceptes = set()
+    if args:
+        if len(args) != 2 or args[0] != "--accepter":
+            sys.exit("usage : build_catalogue.py [--accepter id1,id2]")
+        acceptes = set(args[1].split(","))
+    try:
+        cat = build()
+    except Anomalie as e:
+        arret([str(e)])
+    avant = json.load(open(OUT, encoding="utf-8"))["modeles"] if os.path.exists(OUT) else []
+    pb = anomalies(avant, cat["modeles"], acceptes)
+    if pb:
+        arret(pb)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as fh:
+    with open(OUT + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(cat, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
+    os.replace(OUT + ".tmp", OUT)
     # rapport de couverture
     from collections import Counter
     keys = list(cat["modeles"][0]["fonctionnalites"].keys())

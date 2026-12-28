@@ -18,8 +18,8 @@ model(name='C6L',slug='tcl-c6l',tech='QD-Mini LED',techfull='QD-Mini LED',sizesl
  hdr='HDR10+, HLG, Dolby Vision',hdmi='4 entrées HDMI 2.1 · VRR · DLG 288 Hz',usb=U,snd='2 × 10 W',conn=WIFI,osn='Google TV',
  sizes={'55':S('1228x710x39.9','1228x758x295','12.1','12.5',None),'65':S('1446x833x39.9','1446x883x295','17.7','18.1',None),
  '75':S('1668x959x39.9','1668x1010x350','24.6','25.6',None),'85':S('1892x1085x41.9','1892x1134x350','32.5','33.5',None)})
-model(name='C7L',slug='tcl-c7l',tech='Mini LED',techfull='Mini LED',sizeslabel='Tailles relevées',hz='144 Hz (VRR 48 à 288 Hz)',cpu='AiPQ Pro',
- hdr='HDR10+, Dolby Vision',hdmi='4 entrées HDMI · HDMI 1 et 2 : VRR 144 Hz · HDMI 3 et 4 : VRR 60 Hz · sortie eARC',usb=U,snd='60 W',conn=WIFI,osn='Google TV',
+model(name='C7L',slug='tcl-c7l',tech='Mini LED',techfull='Mini LED',sizeslabel='Tailles relevées',hz='144 Hz (VRR 48 à 288 Hz)',cpu='TSR AiPQ',
+ hdr='HDR10+, Dolby Vision',hdmi='4 entrées HDMI · HDMI 1 et 2 : VRR 144 Hz · HDMI 3 et 4 : VRR 60 Hz · sortie eARC',usb=U,snd='60 W',conn='Wi-Fi 5 · Bluetooth 5.4',osn='Google TV',
  sizes={'55':S('1226x710x56','1226x760x270','13.3','14.5','300 × 300'),'65':S('1444x832x56','1444x869x369','18.9','20.8','300 × 300'),
  '75':S('1666x960x57','1666x995x367','24.6','26.6','300 × 300')})
 model(name='C8L',slug='tcl-c8l',tech='SQD-Mini LED',techfull='SQD-Mini LED (Super QLED)',sizeslabel='Tailles annoncées',sizes_all='55, 65, 75, 85 et 98 pouces',hz='144 Hz natif (jusqu\'à 288 Hz avec une source HDMI 288 Hz)',cpu='TSR AiPQ',

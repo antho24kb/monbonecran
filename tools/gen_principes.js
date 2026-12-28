@@ -51,7 +51,7 @@ ${d.options.length ? `<section class="card"><h2>${esc(d.optionsTitle || "À acti
 <section class="card"><h2>Sources</h2><ul>${d.sources.map(x => `<li><a href="${esc(x[1])}" rel="nofollow noopener" target="_blank">${esc(x[0])}</a></li>`).join("")}</ul>
 <p class="note">Ces tests portent surtout sur les versions britanniques et américaines : références, tailles, firmwares et options peuvent différer en France. Les valeurs chiffrées (rétroéclairage, contraste, netteté…) seront ajoutées quand un relevé ou un test spécialisé identifiable sera disponible.</p></section>
 <a class="cta" href="/">Régler selon ma taille d'écran</a>
-<p class="note">Site indépendant, non affilié aux marques citées. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
+<p class="note">Site indépendant des marques citées. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
 </main><script src="/mbe-analytics.js" defer></script></body></html>`;
   fs.mkdirSync(path.join(root, "reglages", s), { recursive: true });
   fs.writeFileSync(path.join(root, "reglages", s, "index.html"), html);

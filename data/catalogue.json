@@ -1,6 +1,6 @@
 {
  "version": 1,
- "genere_le": "2026-12-05",
+ "genere_le": "2026-12-28",
  "methode": "voir tools/catalogue/README.md ; barèmes et poids : data/methode-2026.json (à venir)",
  "etats": [
   "sourcee",
@@ -18,7 +18,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a4q/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -123,7 +123,9 @@
     "USB": "1 × USB 2.0",
     "Son": "2 × 6 W (32″) · 2 × 7 W (40″)",
     "Connectivité": "Wi-Fi 802.11 b/g/n (2,4 GHz) · pas de Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″"
+    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″",
+    "32″": "726 × 479 × 186",
+    "40″": "900 × 565 × 186"
    }
   },
   {
@@ -135,7 +137,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a5q/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -240,7 +242,132 @@
     "USB": "1 × USB 2.0",
     "Son": "2 × 8 W",
     "Connectivité": "Wi-Fi 802.11 b/g/n (2,4 GHz) · pas de Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″"
+    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″",
+    "32″": "726 × 457 × 180",
+    "40″": "900 × 542 × 179"
+   }
+  },
+  {
+   "id": "hisense-a5s",
+   "marque": "Hisense",
+   "nom": "Hisense A5S",
+   "modele": "A5S",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/hisense-a5s/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "QLED",
+     "etat": "sourcee",
+     "brut": "Hi-QLED"
+    },
+    "resolution": {
+     "v": "Full HD",
+     "etat": "sourcee",
+     "brut": "Full HD · 1 920 × 1 080"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz"
+    },
+    "vrr_hz_max": {
+     "v": null,
+     "etat": "non_communiquee"
+    },
+    "vrr": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "2 ports HDMI 1.4 · ARC sur HDMI 2 · 60 Hz"
+    },
+    "allm": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "2 ports HDMI 1.4 · ARC sur HDMI 2 · 60 Hz"
+    },
+    "hdmi_total": {
+     "v": 2,
+     "etat": "sourcee",
+     "brut": "2 ports HDMI 1.4 · ARC sur HDMI 2"
+    },
+    "hdmi_2_1": {
+     "v": 0,
+     "etat": "sourcee",
+     "brut": "2 ports HDMI 1.4 · ARC sur HDMI 2"
+    },
+    "hdmi_4k_120hz": {
+     "v": false,
+     "etat": "sourcee",
+     "brut": "2 ports HDMI 1.4 · ARC sur HDMI 2"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "2 × 7 W (32″ et 40″) · 2 × 8 W (50″) · Dolby Atmos"
+    },
+    "wifi": {
+     "v": "4",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 4 (2,4 GHz) · Ethernet"
+    },
+    "systeme": {
+     "v": "VIDAA",
+     "etat": "sourcee",
+     "brut": "VIDAA Smart OS"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      32,
+      40,
+      50
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      32,
+      40,
+      50
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "Hi-QLED",
+    "Résolution": "Full HD · 1 920 × 1 080",
+    "Tailles relevées": "32, 40 et 50 pouces",
+    "Fréquence": "60 Hz",
+    "Rétroéclairage": "DLED",
+    "Plateforme": "VIDAA Smart OS",
+    "HDR": "HDR10, HLG",
+    "HDMI": "2 ports HDMI 1.4 · ARC sur HDMI 2",
+    "USB": "1 × USB 2.0 (32″ et 40″) · 2 × USB 2.0 (50″)",
+    "Son": "2 × 7 W (32″ et 40″) · 2 × 8 W (50″) · Dolby Atmos",
+    "Connectivité": "Wi-Fi 4 (2,4 GHz) · Ethernet",
+    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″ · 50″",
+    "32″": "722 × 455 × 180",
+    "40″": "898 × 539 × 179",
+    "50″": "1 111 × 688 × 247"
    }
   },
   {
@@ -252,7 +379,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a6q/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -363,7 +490,12 @@
     "USB": "2 × USB 2.0",
     "Son": "2 × 10 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 58″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 58″ · 65″",
+    "43″": "963 × 608 × 222",
+    "50″": "1 119 × 702 × 274",
+    "55″": "1 234 × 768 × 274",
+    "58″": "1 295 × 808 × 274",
+    "65″": "1 453 × 897 × 299"
    }
   },
   {
@@ -375,7 +507,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a6s/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -484,7 +616,11 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W · DTS Virtual:X",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 et 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″",
+    "43″": "963 × 606 × 221",
+    "50″": "1 111 × 703 × 274",
+    "55″": "1 226 × 768 × 274",
+    "65″": "1 445 × 896 × 300"
    }
   },
   {
@@ -496,7 +632,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a7nq/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -605,7 +741,11 @@
     "USB": "2 × USB 2.0",
     "Son": "2 × 10 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″",
+    "43″": "962 × 617 × 194",
+    "50″": "1 117 × 705 × 251",
+    "55″": "1 232 × 774 × 250",
+    "65″": "1 451 × 906 × 294"
    }
   },
   {
@@ -617,7 +757,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a7q/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -726,7 +866,11 @@
     "USB": "2 × USB 2.0",
     "Son": "2 × 10 W + 20 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 75″",
+    "43″": "962 × 617 × 194",
+    "50″": "1 111 × 712 × 288",
+    "55″": "1 226 × 773 × 288",
+    "75″": "1 668 × 1 019 × 374"
    }
   },
   {
@@ -738,7 +882,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a7s/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -843,7 +987,9 @@
     "USB": "2 ports USB 2.0",
     "Son": "2 × 10 W · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 et 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 226 × 772 × 280",
+    "65″": "1 445 × 895 × 325"
    }
   },
   {
@@ -855,7 +1001,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-a85q/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -960,7 +1106,9 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 15 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 226 × 764 × 290",
+    "65″": "1 449 × 892 × 290"
    }
   },
   {
@@ -972,7 +1120,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-canvastv-s7/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -1087,7 +1235,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-decotv-s5/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -1192,7 +1340,9 @@
     "USB": "1 × USB 2.0",
     "Son": "Selon la taille",
     "Connectivité": "Selon la taille",
-    "Dimensions et poids": "Selon la taille : 32″ · 43″"
+    "Dimensions et poids": "Selon la taille : 32″ · 43″",
+    "32″": "739 × 464 × 172",
+    "43″": "973 × 595 × 188"
    }
   },
   {
@@ -1204,7 +1354,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e7nq/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -1311,7 +1461,10 @@
     "USB": "2 × USB 2.0",
     "Son": "2 × 10 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″",
+    "55″": "1 234 × 768 × 274",
+    "65″": "1 453 × 897 × 300",
+    "75″": "1 676 × 1 044 × 370"
    }
   },
   {
@@ -1323,7 +1476,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e7q-pro/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -1432,7 +1585,11 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 234 × 768 × 274",
+    "65″": "1 453 × 897 × 300",
+    "75″": "1 676 × 1 044 × 370",
+    "85″": "1 892 × 1 189 × 450"
    }
   },
   {
@@ -1444,7 +1601,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e7q/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -1553,7 +1710,11 @@
     "USB": "2 × USB 2.0",
     "Son": "2 × 10 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 234 × 751 × 298",
+    "65″": "1 453 × 875 × 298",
+    "75″": "1 676 × 1 044 × 370",
+    "85″": "1 892 × 1 131 × 430"
    }
   },
   {
@@ -1565,7 +1726,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e7s-pro/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -1670,7 +1831,9 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 et 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″",
+    "50″": "1 110 × 688 × 247",
+    "55″": "1 226 × 756 × 298"
    }
   },
   {
@@ -1682,7 +1845,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e7s/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -1791,7 +1954,11 @@
     "USB": "2 ports USB 2.0",
     "Son": "2 × 10 W · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 et 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 55″ · 65″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 55″ · 65″ · 85″",
+    "43″": "963 × 612 × 238",
+    "55″": "1 226 × 750 × 298",
+    "65″": "1 445 × 874 × 298",
+    "85″": "1 890 × 1 135 × 430"
    }
   },
   {
@@ -1803,7 +1970,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-e8s/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -1908,7 +2075,9 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W + 20 W · caisson de basses intégré · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 et 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 226 × 772 × 280",
+    "65″": "1 445 × 895 × 325"
    }
   },
   {
@@ -1920,7 +2089,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u6n/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -2027,7 +2196,10 @@
     "USB": "2 × USB 2.0",
     "Son": "2 × 10 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″",
+    "50″": "1 117 × 703 × 270",
+    "55″": "1 232 × 778 × 313",
+    "65″": "1 451 × 901 × 313"
    }
   },
   {
@@ -2039,7 +2211,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7n/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -2146,7 +2318,10 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W + 20 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″",
+    "55″": "1 231 × 781 × 295",
+    "65″": "1 449 × 899 × 295",
+    "75″": "1 673 × 1 032 × 338"
    }
   },
   {
@@ -2158,7 +2333,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7q-pro/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -2269,7 +2444,12 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W + 20 W + 2 × 5 W (2 × 15 W sur le 85 et le 100″)",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 100″",
+    "55″": "1 226 × 773 × 288",
+    "65″": "1 446 × 896 × 326",
+    "75″": "1 668 × 1 019 × 374",
+    "85″": "1 892 × 1 155 × 377",
+    "100″": "2 229 × 1 317 × 480"
    }
   },
   {
@@ -2281,7 +2461,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7q/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -2392,7 +2572,12 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W + 20 W (2 × 15 W + 20 W sur le 85 et le 100″)",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 100″",
+    "55″": "1 226 × 773 × 288",
+    "65″": "1 446 × 896 × 326",
+    "75″": "1 668 × 1 019 × 374",
+    "85″": "1 892 × 1 155 × 455",
+    "100″": "2 229 × 1 317 × 480"
    }
   },
   {
@@ -2404,7 +2589,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7s-pro/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -2511,7 +2696,10 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W + 20 W + 2 × 5 W · 2.1.2 · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 et 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 85″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 85″ · 100″",
+    "65″": "1 446 × 867 × 290",
+    "85″": "1 890 × 1 120 × 360",
+    "100″": "2 229 × 1 317 × 480"
    }
   },
   {
@@ -2523,7 +2711,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u7se/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -2634,7 +2822,12 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W + 20 W · caisson de basses intégré · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 et 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″",
+    "50″": "1 110 × 705 × 280",
+    "55″": "1 226 × 772 × 280",
+    "65″": "1 445 × 895 × 325",
+    "75″": "1 668 × 1 024 × 325",
+    "85″": "1 891 × 1 150 × 370"
    }
   },
   {
@@ -2646,7 +2839,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u8n/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -2751,7 +2944,9 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 15 W + 20 W + 2 × 5 W",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 · 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″",
+    "65″": "1 449 × 916 × 290",
+    "75″": "1 671 × 1 044 × 340"
    }
   },
   {
@@ -2763,7 +2958,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-u8q/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -2874,7 +3069,12 @@
     "USB": "1 × USB-C · 1 × USB 2.0 · 1 × USB 3.0",
     "Son": "Dolby Atmos · DTS Virtual:X",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac/ax (2,4 · 5 · 6 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 100″",
+    "55″": "1 229 × 748 × 290",
+    "65″": "1 448 × 914 × 290",
+    "75″": "1 670 × 995 × 340",
+    "85″": "1 894 × 1 126 × 400",
+    "100″": "2 239 × 1 332 × 500"
    }
   },
   {
@@ -2886,7 +3086,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-ur8s/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -2998,7 +3198,12 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W + 20 W + 2 × 5 W · 2.1.2 · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac (2,4 et 5 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 100″",
+    "55″": "1 226 × 744 × 263",
+    "65″": "1 446 × 867 × 290",
+    "75″": "1 668 × 997 × 310",
+    "85″": "1 890 × 1 120 × 360",
+    "100″": "2 228 × 1 317 × 480"
    }
   },
   {
@@ -3010,7 +3215,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/hisense-ur9s/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -3118,7 +3323,10 @@
     "USB": "1 × USB-C · 1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 15 W + 2 × 10 W + 20 W + 2 × 10 W · 4.1.2 · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11 a/b/g/n/ac/ax (2,4, 5 et 6 GHz) · Bluetooth",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″",
+    "65″": "1 448 × 914 × 290",
+    "75″": "1 670 × 991 × 340",
+    "85″": "1 894 × 1 121 × 360"
    }
   },
   {
@@ -3130,7 +3338,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb86/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -3238,7 +3446,10 @@
     "USB": "Selon la taille",
     "Son": "20 W",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″",
+    "50″": "1 123 × 721 × 260",
+    "55″": "1 236 × 786/746 × 260",
+    "65″": "1 456 × 928/891 × 285"
    }
   },
   {
@@ -3250,7 +3461,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb87/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -3358,7 +3569,10 @@
     "USB": "Selon la taille",
     "Son": "20 W",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″",
+    "55″": "1 236 × 786/746 × 260",
+    "65″": "1 456 × 928/891 × 285",
+    "75″": "1 677 × 1 057/1 009 × 352"
    }
   },
   {
@@ -3370,7 +3584,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb88/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -3476,7 +3690,9 @@
     "USB": "1 × USB 2.0",
     "Son": "20 W",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″",
+    "65″": "1 456 × 928/891 × 285",
+    "75″": "1 677 × 1 057/1 009 × 352"
    }
   },
   {
@@ -3488,7 +3704,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb96/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -3595,7 +3811,9 @@
     "USB": "2 ports USB 2.0",
     "Son": "40 W · 2.2 canaux · Dolby Atmos",
     "Connectivité": "Wi-Fi 6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 86″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 86″ · 100″",
+    "86″": "1 925 × 1 174 × 370",
+    "100″": "2 230 × 1 372/1 324 × 434"
    }
   },
   {
@@ -3607,7 +3825,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-mrgb9m/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -3716,7 +3934,394 @@
     "USB": "2 ports USB 2.0",
     "Son": "20 W · 2.0 canaux · Dolby Atmos",
     "Connectivité": "Wi-Fi 6E · Bluetooth 5.3 · Ethernet",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 86″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 86″",
+    "65″": "1 456 × 926/886 × 304",
+    "75″": "1 677 × 1 071/1 023 × 415",
+    "86″": "1 929 × 1 213/1 165 × 415"
+   }
+  },
+  {
+   "id": "lg-nanocell-nu80-2026",
+   "marque": "LG",
+   "nom": "LG NanoCell NU80",
+   "modele": "NanoCell NU80",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/lg-nanocell-nu80-2026/",
+    "date": "2026-12-26"
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "LED",
+     "etat": "sourcee",
+     "brut": "LED NanoCell 4K"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet"
+    },
+    "systeme": {
+     "v": "webOS",
+     "etat": "sourcee",
+     "brut": "webOS 26"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      43,
+      50,
+      55,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      43,
+      50,
+      55,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "LED NanoCell 4K",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "43, 50, 55 et 85 pouces",
+    "Fréquence": "60 Hz natif · VRR jusqu'à 60 Hz",
+    "Rétroéclairage": "Direct",
+    "Plateforme": "webOS 26",
+    "Processeur": "Alpha 7 AI 4K Gen9",
+    "HDR": "HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC (HDMI 2) · ALLM",
+    "USB": "1 × USB 2.0",
+    "Son": "20 W · 2.0 canaux",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet",
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 85″",
+    "43″": "957 × 626 × 251",
+    "50″": "1 110 × 711 × 251",
+    "55″": "1 226 × 778 × 292",
+    "85″": "1 890 × 1 154 × 422"
+   }
+  },
+  {
+   "id": "lg-nanocell-nu85-2026",
+   "marque": "LG",
+   "nom": "LG NanoCell NU85",
+   "modele": "NanoCell NU85",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/lg-nanocell-nu85-2026/",
+    "date": "2026-12-26"
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "LED",
+     "etat": "sourcee",
+     "brut": "LED NanoCell 4K"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet"
+    },
+    "systeme": {
+     "v": "webOS",
+     "etat": "sourcee",
+     "brut": "webOS 26"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      55,
+      75,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      55,
+      75,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "LED NanoCell 4K",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "55, 75 et 85 pouces",
+    "Fréquence": "60 Hz natif · VRR jusqu'à 60 Hz",
+    "Rétroéclairage": "Direct",
+    "Plateforme": "webOS 26",
+    "Processeur": "Alpha 7 AI 4K Gen9",
+    "HDR": "HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC (HDMI 2) · ALLM",
+    "USB": "1 × USB 2.0",
+    "Son": "20 W · 2.0 canaux",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet",
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 75″ · 85″",
+    "55″": "1 228 × 776 × 230",
+    "75″": "1 669 × 1 026 × 361",
+    "85″": "1 890 × 1 148 × 362"
+   }
+  },
+  {
+   "id": "lg-nanocell-nu8e-2026",
+   "marque": "LG",
+   "nom": "LG NanoCell NU8E",
+   "modele": "NanoCell NU8E",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/lg-nanocell-nu8e-2026/",
+    "date": "2026-12-24"
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "LED",
+     "etat": "sourcee",
+     "brut": "LED NanoCell 4K"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet"
+    },
+    "systeme": {
+     "v": "webOS",
+     "etat": "sourcee",
+     "brut": "webOS 26"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      43,
+      50,
+      65,
+      75,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      43,
+      50,
+      65,
+      75,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "LED NanoCell 4K",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "43, 50, 65, 75 et 85 pouces",
+    "Fréquence": "60 Hz natif · VRR jusqu'à 60 Hz",
+    "Rétroéclairage": "Direct",
+    "Plateforme": "webOS 26",
+    "Processeur": "Alpha 7 AI 4K Gen9",
+    "HDR": "HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC (HDMI 2) · ALLM",
+    "USB": "1 × USB 2.0",
+    "Son": "20 W · 2.0 canaux",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet",
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 65″ · 75″ · 85″",
+    "43″": "959 × 618 × 200",
+    "50″": "1 112 × 711 × 230",
+    "65″": "1 447 × 901 × 269",
+    "75″": "1 669 × 1 026 × 361",
+    "85″": "1 890 × 1 148 × 362"
    }
   },
   {
@@ -3728,7 +4333,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-b4/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -3836,7 +4441,10 @@
     "USB": "2 × USB 2.0",
     "Son": "20 W · 2.0 canaux · Dolby Atmos",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.1",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″",
+    "55″": "1 228 × 772 × 235",
+    "65″": "1 449 × 896 × 235",
+    "77″": "1 719 × 1 057 × 319"
    }
   },
   {
@@ -3848,7 +4456,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-b6/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -3961,7 +4569,12 @@
     "USB": "1 port USB 2.0",
     "Son": "20 W · 2.0 canaux",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″",
+    "48″": "1 070 × 688 × 218",
+    "55″": "1 228 × 776 × 218",
+    "65″": "1 449 × 900 × 218",
+    "77″": "1 719 × 1 057 × 268",
+    "83″": "1 842 × 1 084/1 144 × 300"
    }
   },
   {
@@ -3973,7 +4586,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-evo-c4/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -4086,7 +4699,12 @@
     "USB": "3 × USB 2.0",
     "Son": "Dolby Atmos · AI Sound Pro (virtualisation 9.1.2)",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.1",
-    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″",
+    "48″": "1 071 × 675 × 230",
+    "55″": "1 222 × 757 × 230",
+    "65″": "1 441 × 880 × 230",
+    "77″": "1 711 × 1 035 × 267",
+    "83″": "1 851 × 1 092 × 279"
    }
   },
   {
@@ -4098,7 +4716,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-evo-c6/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -4210,7 +4828,13 @@
     "HDR": "Dolby Vision, HDR10, HLG",
     "HDMI": "4 entrées HDMI · 4K 120 Hz · eARC · VRR · ALLM · QMS · QFT",
     "Connectivité": "Wi-Fi 6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 42″ · 48″ · 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 42″ · 48″ · 55″ · 65″ · 77″ · 83″",
+    "42″": "932 × 577 × 170",
+    "48″": "1 071 × 675 × 230",
+    "55″": "1 222 × 757 × 230",
+    "65″": "1 441 × 880 × 230",
+    "77″": "1 711 × 1 035 × 267",
+    "83″": "1 842 × 1 096/1 144 × 297"
    }
   },
   {
@@ -4222,7 +4846,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-evo-g4/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -4324,7 +4948,9 @@
     "Processeur": "α11 AI 4K",
     "HDR": "Dolby Vision, HDR10, HLG",
     "HDMI": "4 entrées HDMI · 4K 120 Hz, eARC, VRR, QMS",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 222 × 787 × 263",
+    "65″": "1 441 × 910 × 263"
    }
   },
   {
@@ -4336,7 +4962,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-evo-g6/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -4444,7 +5070,9 @@
     "HDR": "Dolby Vision, HDR10, HLG",
     "HDMI": "4 entrées HDMI · 4K 120 Hz · eARC (HDMI 2) · VRR · ALLM · QMS · QFT",
     "Connectivité": "Wi-Fi 6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 222 × 742/787 × 263",
+    "65″": "1 441 × 865/910 × 263"
    }
   },
   {
@@ -4456,7 +5084,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-evo-m4/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -4563,7 +5191,9 @@
     "USB": "2 × USB 2.0",
     "Son": "60 W · 4.2 canaux · Dolby Atmos",
     "Connectivité": "Wi-Fi 6 · Bluetooth 5.1",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 77″",
+    "65″": "—",
+    "77″": "—"
    }
   },
   {
@@ -4575,7 +5205,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-oled-evo-w6/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -4691,7 +5321,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned70/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -4801,7 +5431,266 @@
     "USB": "1 port USB 2.0",
     "Son": "20 W · 2.0 canaux",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″",
+    "43″": "959 × 607 × 188",
+    "50″": "1 112 × 705 × 235",
+    "55″": "1 228 × 770 × 235",
+    "65″": "1 447 × 899 × 255"
+   }
+  },
+  {
+   "id": "lg-qned72-2026",
+   "marque": "LG",
+   "nom": "LG QNED72",
+   "modele": "QNED72",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/lg-qned72-2026/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "Mini LED",
+     "etat": "sourcee",
+     "brut": "QNED Mini LED"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 2) · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet"
+    },
+    "systeme": {
+     "v": "webOS",
+     "etat": "sourcee",
+     "brut": "webOS 26"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      43,
+      50,
+      55,
+      65,
+      75,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      43,
+      50,
+      55,
+      65,
+      75,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "QNED Mini LED",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "43, 50, 55, 65, 75 et 85 pouces",
+    "Fréquence": "60 Hz natif · VRR jusqu'à 60 Hz",
+    "Plateforme": "webOS 26",
+    "Processeur": "Alpha 7 AI 4K Gen9",
+    "HDR": "HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC (HDMI 2) · ALLM",
+    "USB": "1 × USB 2.0",
+    "Son": "20 W · 2.0 canaux",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet",
+    "Couleurs": "Dynamic QNED Color (volume de couleur 100 % certifié)",
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″",
+    "43″": "959 × 617 × 216",
+    "50″": "1 112 × 708 × 231",
+    "55″": "1 228 × 774 × 231",
+    "65″": "1 447 × 903 × 269",
+    "75″": "1 669 × 1 026 × 361",
+    "85″": "1 890 × 1 148 × 362"
+   }
+  },
+  {
+   "id": "lg-qned7e-2026",
+   "marque": "LG",
+   "nom": "LG QNED7E",
+   "modele": "QNED7E",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/lg-qned7e-2026/",
+    "date": "2026-12-24"
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "Mini LED",
+     "etat": "sourcee",
+     "brut": "QNED Mini LED"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3"
+    },
+    "systeme": {
+     "v": "webOS",
+     "etat": "sourcee",
+     "brut": "webOS 26"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      75,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      75,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "QNED Mini LED",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "75 et 85 pouces",
+    "Fréquence": "60 Hz natif · VRR jusqu'à 60 Hz",
+    "Plateforme": "webOS 26",
+    "Processeur": "Alpha 7 AI 4K Gen9",
+    "HDR": "HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC · ALLM",
+    "USB": "1 × USB 2.0",
+    "Son": "20 W · 2.0 canaux",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
+    "Dimensions, poids, VESA": "Selon la taille : 75″ · 85″",
+    "75″": "1 669 × 1 026 × 361",
+    "85″": "1 890 × 1 148 × 362"
    }
   },
   {
@@ -4813,7 +5702,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned80-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -4927,7 +5816,13 @@
     "USB": "Selon la taille",
     "Son": "Selon la taille",
     "Connectivité": "Selon la taille",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″",
+    "43″": "968 × 621 × 200",
+    "50″": "1 122 × 718 × 230",
+    "55″": "1 236 × 780 × 230",
+    "65″": "1 455 × 904 × 269",
+    "75″": "1 667 × 1 026 × 361",
+    "85″": "1 889 × 1 149 × 362"
    }
   },
   {
@@ -4939,7 +5834,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned80t/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -5055,7 +5950,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned81-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -5169,7 +6064,13 @@
     "USB": "1 × USB 2.0",
     "Son": "20 W · 2.0 canaux · AI Sound Pro (virtualisation 9.1.2)",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″",
+    "43″": "968 × 621 × 216",
+    "50″": "1 122 × 715 × 231",
+    "55″": "1 236 × 797/767 × 302",
+    "65″": "1 455 × 919/889 × 302",
+    "75″": "1 667 × 1 059/1 011 × 390",
+    "85″": "1 889 × 1 183/1 135 × 390"
    }
   },
   {
@@ -5181,7 +6082,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned82-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -5288,7 +6189,9 @@
     "USB": "1 port USB 2.0",
     "Son": "20 W · 2.0 canaux",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 236 × 780 × 230",
+    "65″": "1 455 × 904 × 269"
    }
   },
   {
@@ -5300,7 +6203,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned85t/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -5416,7 +6319,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned86-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -5529,7 +6432,12 @@
     "USB": "2 ports USB 2.0",
     "Son": "20 W · 2.0 canaux",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 86″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 86″",
+    "50″": "1 123 × 721 × 260",
+    "55″": "1 236 × 786/746 × 260",
+    "65″": "1 456 × 909/869 × 285",
+    "75″": "1 677 × 1 042/994 × 370",
+    "86″": "1 928 × 1 190/1 142 × 370"
    }
   },
   {
@@ -5541,7 +6449,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned87-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -5650,7 +6558,133 @@
     "USB": "2 × USB 2.0",
     "Son": "20 W",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″",
+    "50″": "1 123 × 721 × 260",
+    "55″": "1 236 × 786/746 × 260",
+    "65″": "1 456 × 909/869 × 285",
+    "75″": "1 677 × 1 042/994 × 370"
+   }
+  },
+  {
+   "id": "lg-qned8e-2026",
+   "marque": "LG",
+   "nom": "LG QNED8E",
+   "modele": "QNED8E",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/lg-qned8e-2026/",
+    "date": "2026-12-24"
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "Mini LED",
+     "etat": "sourcee",
+     "brut": "QNED Mini LED (gamme QNED evo)"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM · 60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet · sortie audio optique"
+    },
+    "systeme": {
+     "v": "webOS",
+     "etat": "sourcee",
+     "brut": "webOS 26"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      75,
+      85
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      75,
+      85
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "QNED Mini LED (gamme QNED evo)",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "75 et 85 pouces",
+    "Fréquence": "60 Hz natif · VRR jusqu'à 60 Hz · Motion Booster 120",
+    "Plateforme": "webOS 26",
+    "Processeur": "Alpha 7 AI 4K Gen9",
+    "HDR": "HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC · ALLM",
+    "USB": "1 × USB 2.0",
+    "Son": "20 W · 2.0 canaux",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet · sortie audio optique",
+    "Couleurs": "Dynamic QNED Color Pro (volume de couleur 100 % certifié)",
+    "Dimensions, poids, VESA": "Selon la taille : 75″ · 85″",
+    "75″": "1 667 × 1 059 (ou 1 011) × 390",
+    "85″": "1 889 × 1 183 (ou 1 135) × 390"
    }
   },
   {
@@ -5662,7 +6696,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned90t/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -5768,7 +6802,9 @@
     "USB": "2 × USB 2.0",
     "Son": "40 W · 2.2 canaux · Dolby Atmos",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.1",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″",
+    "65″": "1 452 × 907 × 285",
+    "75″": "1 673 × 1 040 × 370"
    }
   },
   {
@@ -5780,7 +6816,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/lg-qned93-gamme-qned90/",
-    "date": "2026-12-04"
+    "date": "2026-12-24"
    },
    "fonctionnalites": {
     "famille": {
@@ -5889,7 +6925,11 @@
     "USB": "2 ports USB 2.0",
     "Son": "40 W · 2.2 canaux",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 226 × 776 × 325",
+    "65″": "1 445 × 896 × 340",
+    "75″": "1 667 × 1 021 × 402",
+    "85″": "1 890 × 1 146 × 460"
    }
   },
   {
@@ -5901,7 +6941,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-s40c/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -6005,7 +7045,8 @@
     "USB": "2 × USB",
     "Son": "16 W (2 × 8 W)",
     "Connectivité": "Wi-Fi double bande (802.11ac) · Bluetooth · Ethernet",
-    "Dimensions, poids, VESA": "Selon la taille : 32″"
+    "Dimensions, poids, VESA": "Selon la taille : 32″",
+    "32″": "718 × 467 × 154"
    }
   },
   {
@@ -6017,7 +7058,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-s45c/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -6121,7 +7162,8 @@
     "USB": "2 × USB",
     "Son": "16 W (2 × 8 W)",
     "Connectivité": "Wi-Fi double bande (802.11ac) · Bluetooth · Ethernet",
-    "Dimensions, poids, VESA": "Selon la taille : 40″"
+    "Dimensions, poids, VESA": "Selon la taille : 40″",
+    "40″": "892 × 572 × 176"
    }
   },
   {
@@ -6133,7 +7175,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-s65c/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -6239,7 +7281,9 @@
     "USB": "2 × USB",
     "Son": "16 W (2 × 8 W)",
     "Connectivité": "Wi-Fi double bande (802.11ac) · Bluetooth · Ethernet",
-    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″"
+    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″",
+    "32″": "718 × 467 × 154",
+    "40″": "892 × 572 × 176"
    }
   },
   {
@@ -6251,7 +7295,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w60c/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -6363,7 +7407,12 @@
     "USB": "1 × USB (43 à 65″) · 2 × USB (75″)",
     "Son": "16 W (2 × 8 W) en 43, 50 et 55″ · 24 W (2 × 12 W) en 65 et 75″ · Dolby Atmos",
     "Connectivité": "Wi-Fi double bande (802.11ac) · Bluetooth · Ethernet",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″",
+    "43″": "957 × 617,5 × 175,5",
+    "50″": "1 110 × 719 × 202",
+    "55″": "1 226,8 × 781,9 × 202,4",
+    "65″": "1 446 × 913 × 319",
+    "75″": "1 668 × 1 043,7 × 318,5"
    }
   },
   {
@@ -6375,7 +7424,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w80c/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -6488,7 +7537,12 @@
     "Son": "20 W (2 × 10 W) en 43, 50 et 55″ · 30 W (2 × 15 W) en 65 et 75″",
     "Connectivité": "Wi-Fi double bande (802.11ac) · Bluetooth · Ethernet",
     "Antireflet": "Glare Free Pro (43 et 50″) · Glare Free Max (55, 65 et 75″)",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″",
+    "43″": "957 × 612 × 257",
+    "50″": "1 110 × 700 × 257",
+    "55″": "1 227 × 764 × 257",
+    "65″": "1 446 × 895 × 363",
+    "75″": "1 668 × 1 020 × 363"
    }
   },
   {
@@ -6500,7 +7554,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w83c/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -6613,7 +7667,12 @@
     "Son": "20 W (2 × 10 W) en 43, 50 et 55″ · 30 W (2 × 15 W) en 65 et 75″ · Dolby Atmos",
     "Connectivité": "Wi-Fi double bande (802.11ac) · Bluetooth · Ethernet",
     "Antireflet": "Glare Free Pro (43 et 50″) · Glare Free Max (55, 65 et 75″)",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″",
+    "43″": "957 × 612 × 257",
+    "50″": "1 110 × 700 × 257",
+    "55″": "1 227 × 764 × 257",
+    "65″": "1 446 × 895 × 363",
+    "75″": "1 668 × 1 020 × 363"
    }
   },
   {
@@ -6625,7 +7684,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w85b-2025/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -6735,7 +7794,11 @@
     "USB": "2 × USB 2.0",
     "Son": "20 W (2 × 10 W) + caisson 12 W en 43, 50 et 55″ · 24 W (2 × 12 W) + caisson 12 W en 65″ · Surround Sound Pro, Dolby Atmos",
     "Connectivité": "Wi-Fi · Bluetooth · Ethernet",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″",
+    "43″": "957 × 600 × 230",
+    "50″": "1 111 × 688 × 230",
+    "55″": "1 227 × 753 × 230",
+    "65″": "1 446 × 876 × 275"
    }
   },
   {
@@ -6747,7 +7810,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w92c/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -6857,7 +7920,10 @@
     "Son": "50 W · 2.1 canaux (2 × 15 W + caisson 20 W) · Dolby Atmos",
     "Connectivité": "Wi-Fi double bande (802.11ac) · Bluetooth · Ethernet",
     "Antireflet": "Glare Free Ultra",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″",
+    "55″": "1 226 × 764 × 257",
+    "65″": "1 446 × 895 × 363",
+    "75″": "1 668 × 1 020 × 363"
    }
   },
   {
@@ -6869,7 +7935,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-w95c/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -6981,7 +8047,11 @@
     "Son": "80 W · 4.1 canaux (2 × 15 W façade, 2 × 15 W latéraux, caisson 20 W) · Dolby Atmos",
     "Connectivité": "Wi-Fi double bande (802.11ac) · Bluetooth · Ethernet",
     "Antireflet": "Glare Free Ultra",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 86″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 86″",
+    "55″": "1 233 × 762 × 261",
+    "65″": "1 453 × 889 × 303",
+    "75″": "1 675 × 1 020 × 365",
+    "86″": "1 925 × 1 163 × 399"
    }
   },
   {
@@ -6993,7 +8063,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/panasonic-z85c/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -7079,7 +8149,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-mled910/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -7191,7 +8261,11 @@
     "Son": "40 W RMS (4 × 10 W)",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 226 × 778 × 280",
+    "65″": "1 446 × 901 × 322",
+    "75″": "1 668 × 1 025 × 354",
+    "85″": "1 894 × 1 160 × 393"
    }
   },
   {
@@ -7203,7 +8277,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-mled950/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -7311,7 +8385,9 @@
     "Son": "60 W RMS (4 × 10 W + 20 W) · 4.1 canaux",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "3 côtés (Ambilight Plus)",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″",
+    "65″": "1 451 × 906 × 280",
+    "75″": "1 672 × 1 033 × 379"
    }
   },
   {
@@ -7323,7 +8399,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-mled981/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -7429,7 +8505,8 @@
     "Son": "70 W RMS · 4.1 canaux (4 × 10 W + 30 W) · Dolby Atmos, DTS:X",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.4 · AirPlay",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 85″",
+    "85″": "1 894 × 1 158 × 390"
    }
   },
   {
@@ -7441,7 +8518,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled760/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -7548,7 +8625,9 @@
     "Son": "20 W RMS (2 × 10 W)",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 77″",
+    "65″": "1 449 × 852 × 248",
+    "77″": "1 773 × 1 013 × 310"
    }
   },
   {
@@ -7560,7 +8639,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled761/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -7669,7 +8748,131 @@
     "Son": "20 W RMS (2 × 10 W)",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″",
+    "55″": "1 228 × 771 × 278",
+    "65″": "1 449 × 894 × 311",
+    "77″": "1 714 × 1 048 × 368"
+   }
+  },
+  {
+   "id": "philips-oled801",
+   "marque": "Philips",
+   "nom": "Philips OLED801",
+   "modele": "OLED801",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/philips-oled801/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "OLED",
+     "etat": "sourcee",
+     "brut": "OLED"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 120,
+     "etat": "sourcee",
+     "brut": "120 Hz natif · VRR"
+    },
+    "vrr_hz_max": {
+     "v": null,
+     "etat": "non_communiquee"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "4 ports HDMI · eARC (HDMI 2) · ALLM · AMD FreeSync Premium · Compatible NVIDIA G-SYNC · 120 Hz natif · VRR"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "4 ports HDMI · eARC (HDMI 2) · ALLM · AMD FreeSync Premium · Compatible NVIDIA G-SYNC · 120 Hz natif · VRR"
+    },
+    "hdmi_total": {
+     "v": 4,
+     "etat": "sourcee",
+     "brut": "4 ports HDMI · eARC (HDMI 2) · ALLM · AMD FreeSync Premium · Compatible NVIDIA G-SYNC"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "4 ports HDMI · eARC (HDMI 2) · ALLM · AMD FreeSync Premium · Compatible NVIDIA G-SYNC"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "4 ports HDMI · eARC (HDMI 2) · ALLM · AMD FreeSync Premium · Compatible NVIDIA G-SYNC"
+    },
+    "dolby_vision": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "HDR10+ Adaptive, Dolby Vision, HLG, HGiG"
+    },
+    "hdr10_plus": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "HDR10+ Adaptive, Dolby Vision, HLG, HGiG"
+    },
+    "dolby_atmos": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "20 W · 2.0 canaux · Dolby Atmos · DTS:X"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.2 · Apple AirPlay"
+    },
+    "systeme": {
+     "v": "Titan OS",
+     "etat": "sourcee",
+     "brut": "Titan OS"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      55,
+      65
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      55,
+      65
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "OLED",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "55 et 65 pouces",
+    "Fréquence": "120 Hz natif · VRR",
+    "Ambilight": "3 côtés",
+    "Plateforme": "Titan OS",
+    "Processeur": "P5 AI Perfect Picture Engine",
+    "HDR": "HDR10+ Adaptive, Dolby Vision, HLG, HGiG",
+    "HDMI": "4 ports HDMI · eARC (HDMI 2) · ALLM · AMD FreeSync Premium · Compatible NVIDIA G-SYNC",
+    "USB": "2 ports USB",
+    "Son": "20 W · 2.0 canaux · Dolby Atmos · DTS:X",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.2 · Apple AirPlay",
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 228 × 728 × 240",
+    "65″": "1 449 × 852 × 248"
    }
   },
   {
@@ -7681,7 +8884,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled810/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -7792,7 +8995,11 @@
     "USB": "2 × USB",
     "Son": "70 W RMS",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.2",
-    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″",
+    "48″": "1 068 × 684 × 220",
+    "55″": "1 226 × 773 × 230",
+    "65″": "1 444 × 896 × 280",
+    "77″": "1 723 × 1 059 × 316"
    }
   },
   {
@@ -7804,7 +9011,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled811/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -7830,27 +9037,27 @@
     "vrr": {
      "v": true,
      "etat": "sourcee",
-     "brut": "4 entrées HDMI 2.1 (48 Gbps, jusqu'à 4K 165 Hz) · VRR sur toutes les entrées · eARC sur HDMI 3 · 120 Hz natif · VRR jusqu'à 165 Hz"
+     "brut": "4 entrées HDMI 2.1 (jusqu'à 4K 165 Hz, 48 Gbit/s sur HDMI 1 et 2) · VRR sur toutes les entrées · eARC sur HDMI 3 · 120 Hz natif · VRR jusqu'à 165 Hz"
     },
     "allm": {
      "v": false,
      "etat": "absente_de_la_fiche",
-     "brut": "4 entrées HDMI 2.1 (48 Gbps, jusqu'à 4K 165 Hz) · VRR sur toutes les entrées · eARC sur HDMI 3 · 120 Hz natif · VRR jusqu'à 165 Hz"
+     "brut": "4 entrées HDMI 2.1 (jusqu'à 4K 165 Hz, 48 Gbit/s sur HDMI 1 et 2) · VRR sur toutes les entrées · eARC sur HDMI 3 · 120 Hz natif · VRR jusqu'à 165 Hz"
     },
     "hdmi_total": {
      "v": 4,
      "etat": "sourcee",
-     "brut": "4 entrées HDMI 2.1 (48 Gbps, jusqu'à 4K 165 Hz) · VRR sur toutes les entrées · eARC sur HDMI 3"
+     "brut": "4 entrées HDMI 2.1 (jusqu'à 4K 165 Hz, 48 Gbit/s sur HDMI 1 et 2) · VRR sur toutes les entrées · eARC sur HDMI 3"
     },
     "hdmi_2_1": {
      "v": 4,
      "etat": "sourcee",
-     "brut": "4 entrées HDMI 2.1 (48 Gbps, jusqu'à 4K 165 Hz) · VRR sur toutes les entrées · eARC sur HDMI 3"
+     "brut": "4 entrées HDMI 2.1 (jusqu'à 4K 165 Hz, 48 Gbit/s sur HDMI 1 et 2) · VRR sur toutes les entrées · eARC sur HDMI 3"
     },
     "hdmi_4k_120hz": {
      "v": true,
      "etat": "sourcee",
-     "brut": "4 entrées HDMI 2.1 (48 Gbps, jusqu'à 4K 165 Hz) · VRR sur toutes les entrées · eARC sur HDMI 3"
+     "brut": "4 entrées HDMI 2.1 (jusqu'à 4K 165 Hz, 48 Gbit/s sur HDMI 1 et 2) · VRR sur toutes les entrées · eARC sur HDMI 3"
     },
     "dolby_vision": {
      "v": true,
@@ -7865,7 +9072,7 @@
     "dolby_atmos": {
      "v": false,
      "etat": "absente_de_la_fiche",
-     "brut": "70 W RMS"
+     "brut": "70 W RMS (50 W en 42 pouces)"
     },
     "wifi": {
      "v": "6",
@@ -7887,6 +9094,7 @@
    "info_hors_note": {
     "tailles": {
      "v": [
+      42,
       48,
       55,
       65,
@@ -7894,6 +9102,7 @@
      ],
      "etat": "sourcee",
      "pages_taille": [
+      42,
       48,
       55,
       65,
@@ -7906,17 +9115,22 @@
    "caracteristiques_brutes": {
     "Technologie": "OLED",
     "Résolution": "4K UHD · 3 840 × 2 160",
-    "Tailles relevées": "48, 55, 65 et 77 pouces",
+    "Tailles relevées": "42, 48, 55, 65 et 77 pouces",
     "Fréquence": "120 Hz natif · VRR jusqu'à 165 Hz",
     "Plateforme": "Titan OS",
     "Processeur": "P5 AI Perfect Picture Engine",
     "HDR": "HDR10, HDR10+ compatible, HLG, Dolby Vision 2 Max",
-    "HDMI": "4 entrées HDMI 2.1 (48 Gbps, jusqu'à 4K 165 Hz) · VRR sur toutes les entrées · eARC sur HDMI 3",
+    "HDMI": "4 entrées HDMI 2.1 (jusqu'à 4K 165 Hz, 48 Gbit/s sur HDMI 1 et 2) · VRR sur toutes les entrées · eARC sur HDMI 3",
     "USB": "2 × USB",
-    "Son": "70 W RMS",
+    "Son": "70 W RMS (50 W en 42 pouces)",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.4",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 42″ · 48″ · 55″ · 65″ · 77″",
+    "42″": "932 × 606 × 213",
+    "48″": "1 069 × 685 × 239",
+    "55″": "1 225 × 774 × 239",
+    "65″": "1 444 × 896 × 287",
+    "77″": "1 714 × 1 048 × 368"
    }
   },
   {
@@ -7928,7 +9142,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled910/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -8038,7 +9252,10 @@
     "Son": "80 W RMS · Bowers & Wilkins",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "4 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″",
+    "55″": "1 225 × 762 × 240",
+    "65″": "1 444 × 888 × 290",
+    "77″": "1 712 × 1 042 × 310"
    }
   },
   {
@@ -8050,7 +9267,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled911/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -8160,7 +9377,10 @@
     "Son": "81 W RMS (6 × 8,5 W + 30 W) · Bowers & Wilkins",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.4",
     "Ambilight": "4 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″",
+    "55″": "1 225 × 764 × 254",
+    "65″": "1 443 × 888 × 296",
+    "77″": "1 714 × 1 043 × 355"
    }
   },
   {
@@ -8172,7 +9392,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled950/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -8280,7 +9500,9 @@
     "Son": "70 W RMS (4 × 10 W + 30 W)",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "4 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 77″",
+    "65″": "1 444 × 843 × 290",
+    "77″": "1 712 × 1 011 × 310"
    }
   },
   {
@@ -8292,7 +9514,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-oled951/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -8400,7 +9622,9 @@
     "Son": "70 W RMS (4 × 10 W + 2 × 15 W) · Dolby Atmos",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.4 · AirPlay",
     "Ambilight": "4 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 77″",
+    "65″": "1 444 × 847 × 296",
+    "77″": "1 714 × 1 000 × 355"
    }
   },
   {
@@ -8412,7 +9636,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pqs8501/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -8525,7 +9749,12 @@
     "Son": "20 W RMS (2 × 10 W) · 2.0 canaux · Dolby Atmos, DTS:X",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 85″",
+    "43″": "957 × 624 × 246",
+    "50″": "1 111 × 711 × 278",
+    "55″": "1 226 × 776 × 278",
+    "65″": "1 446 × 899 × 311",
+    "85″": "1 893 × 1 141 × 440"
    }
   },
   {
@@ -8537,13 +9766,13 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pqs8601/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
-     "v": "LED",
+     "v": "QLED",
      "etat": "sourcee",
-     "brut": "LED"
+     "brut": "QLED"
     },
     "resolution": {
      "v": "4K",
@@ -8638,7 +9867,7 @@
     "reglages_documentes": false
    },
    "caracteristiques_brutes": {
-    "Technologie": "LED",
+    "Technologie": "QLED",
     "Résolution": "4K UHD · 3 840 × 2 160",
     "Tailles relevées": "43, 50, 55, 65 et 75 pouces",
     "Fréquence": "60 Hz natif",
@@ -8650,7 +9879,12 @@
     "Son": "20 W RMS (2 × 10 W) · 2.0 canaux · Dolby Atmos, DTS:X",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″",
+    "43″": "958 × 626 × 244",
+    "50″": "1 111 × 713 × 261",
+    "55″": "1 226 × 777 × 261",
+    "65″": "1 446 × 901 × 289",
+    "75″": "1 668 × 1 024 × 338"
    }
   },
   {
@@ -8662,7 +9896,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pqs8701/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -8773,7 +10007,138 @@
     "Son": "20 W RMS (2 × 10 W) · 2.0 canaux · Dolby Atmos, DTS:X",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″",
+    "43″": "958 × 626 × 216",
+    "50″": "1 111 × 712 × 266",
+    "55″": "1 226 × 777 × 266",
+    "65″": "1 446 × — × 298"
+   }
+  },
+  {
+   "id": "philips-pus7201",
+   "marque": "Philips",
+   "nom": "Philips PUS7201",
+   "modele": "PUS7201",
+   "annee": 2026,
+   "source": {
+    "type": "fiche constructeur",
+    "page": "/fiches/philips-pus7201/",
+    "date": null
+   },
+   "fonctionnalites": {
+    "famille": {
+     "v": "LED",
+     "etat": "sourcee",
+     "brut": "LED"
+    },
+    "resolution": {
+     "v": "4K",
+     "etat": "sourcee",
+     "brut": "4K UHD · 3 840 × 2 160"
+    },
+    "hz_natif": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR 48 à 60 Hz"
+    },
+    "vrr_hz_max": {
+     "v": 60,
+     "etat": "sourcee",
+     "brut": "60 Hz natif · VRR 48 à 60 Hz"
+    },
+    "vrr": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 1) · ALLM · 60 Hz natif · VRR 48 à 60 Hz"
+    },
+    "allm": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 1) · ALLM · 60 Hz natif · VRR 48 à 60 Hz"
+    },
+    "hdmi_total": {
+     "v": 3,
+     "etat": "sourcee",
+     "brut": "3 ports HDMI · eARC (HDMI 1) · ALLM"
+    },
+    "hdmi_2_1": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 1) · ALLM"
+    },
+    "hdmi_4k_120hz": {
+     "v": null,
+     "etat": "a_verifier",
+     "brut": "3 ports HDMI · eARC (HDMI 1) · ALLM"
+    },
+    "dolby_vision": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "HDR10+, HDR10, HLG"
+    },
+    "hdr10_plus": {
+     "v": true,
+     "etat": "sourcee",
+     "brut": "HDR10+, HDR10, HLG"
+    },
+    "dolby_atmos": {
+     "v": false,
+     "etat": "absente_de_la_fiche",
+     "brut": "20 W · 2.0 canaux · DTS:X"
+    },
+    "wifi": {
+     "v": "5",
+     "etat": "sourcee",
+     "brut": "Wi-Fi 5 · Bluetooth 5.0 · Apple AirPlay"
+    },
+    "systeme": {
+     "v": "Titan OS",
+     "etat": "sourcee",
+     "brut": "Titan OS"
+    },
+    "mises_a_jour_ans": {
+     "v": null,
+     "etat": "non_communiquee"
+    }
+   },
+   "mesures": {},
+   "prix": {},
+   "info_hors_note": {
+    "tailles": {
+     "v": [
+      43,
+      50,
+      55,
+      65
+     ],
+     "etat": "sourcee",
+     "pages_taille": [
+      43,
+      50,
+      55,
+      65
+     ],
+     "hors_note": true
+    },
+    "reglages_documentes": false
+   },
+   "caracteristiques_brutes": {
+    "Technologie": "LED",
+    "Résolution": "4K UHD · 3 840 × 2 160",
+    "Tailles relevées": "43, 50, 55 et 65 pouces",
+    "Fréquence": "60 Hz natif · VRR 48 à 60 Hz",
+    "Plateforme": "Titan OS",
+    "Traitement d'image": "Pixel Precise Ultra HD",
+    "HDR": "HDR10+, HDR10, HLG",
+    "HDMI": "3 ports HDMI · eARC (HDMI 1) · ALLM",
+    "USB": "2 ports USB",
+    "Son": "20 W · 2.0 canaux · DTS:X",
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.0 · Apple AirPlay",
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″",
+    "43″": "958 × 594 × 232",
+    "50″": "1 111 × 678 × 260",
+    "55″": "1 226 × 748 × 260",
+    "65″": "1 446 × 870 × 302"
    }
   },
   {
@@ -8785,7 +10150,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-pus8550/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -8896,7 +10261,11 @@
     "Son": "20 W RMS · 2.0 canaux · Dolby Atmos, DTS:X",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2 · AirPlay",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″",
+    "43″": "958 × 625 × 243",
+    "50″": "1 111 × 713 × 280",
+    "55″": "1 226 × 778 × 280",
+    "65″": "1 446 × 900 × 322"
    }
   },
   {
@@ -8908,7 +10277,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-the-one-pqs9001/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -9026,7 +10395,14 @@
     "Son": "40 W RMS (4 × 10 W) · Dolby Atmos, DTS:X",
     "Connectivité": "Wi-Fi 802.11ax (2×2, double bande) · Bluetooth 5.4 · AirPlay",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″ · 100″",
+    "43″": "958 × 627 × 217",
+    "50″": "1 111 × 713 × 244",
+    "55″": "1 226 × 777 × 244",
+    "65″": "1 446 × 901 × 278",
+    "75″": "1 668 × 1 024 × 338",
+    "85″": "1 890 × 1 157 × 406",
+    "100″": "2 227 × 1 352 × 406"
    }
   },
   {
@@ -9038,7 +10414,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/philips-the-one-pus9000/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -9150,7 +10526,11 @@
     "Son": "40 W RMS (4 × 10 W) sur le 55 et le 65″ · 50 W RMS sur le 75 et le 85″",
     "Connectivité": "Wi-Fi 802.11ac (2×2, double bande) · Bluetooth 5.2",
     "Ambilight": "3 côtés",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 231 × 780 × 257",
+    "65″": "1 451 × 905 × 285",
+    "75″": "1 670 × 992 × 332",
+    "85″": "1 894 × 1 136 × 380"
    }
   },
   {
@@ -9162,7 +10542,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m70h/",
-    "date": "2026-12-05"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -9279,7 +10659,13 @@
     "HDMI": "3 ports HDMI (4K 60 Hz) · eARC",
     "USB": "1 × USB-A",
     "Son": "20 W RMS · 2 canaux · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″",
+    "43″": "957,8 × 609 × 157",
+    "50″": "1 110,8 × 696 × 199",
+    "55″": "1 224,6 × 760 × 199",
+    "65″": "1 444,1 × 882,2 × 222",
+    "75″": "1 668,1 × 1 007,9 × 280",
+    "85″": "1 889,9 × 1 132,8 × 326"
    }
   },
   {
@@ -9291,7 +10677,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m80h/",
-    "date": "2026-12-05"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -9405,7 +10791,11 @@
     "HDMI": "3 ports HDMI (4K 144 Hz) · eARC",
     "USB": "1 × USB-A",
     "Son": "20 W RMS · 2 canaux · Q-Symphony · OTS Lite",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 224,6 × 760 × 199",
+    "65″": "1 444,1 × 882,2 × 222",
+    "75″": "1 668,1 × 1 007,9 × 280",
+    "85″": "1 889,9 × 1 132,8 × 326"
    }
   },
   {
@@ -9417,7 +10807,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-m90h/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -9522,7 +10912,8 @@
     "USB": "2 × USB-A",
     "Son": "20 W RMS · 2 canaux · OTS Lite · Q-Symphony",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.3 · Ethernet · sortie audio optique · AirPlay · Google Cast",
-    "Dimensions, poids, VESA": "Selon la taille : 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 100″",
+    "100″": "2 226,5 × 1 320,5 × 383,9"
    }
   },
   {
@@ -9534,7 +10925,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-q7f/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -9643,7 +11034,11 @@
     "HDMI": "3 ports HDMI (4K 60 Hz) · eARC",
     "USB": "1 × USB-A",
     "Son": "20 W RMS · 2 canaux",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 234,1 × 758 × 237",
+    "65″": "1 452,9 × 879,5 × 267,4",
+    "75″": "1 677,5 × 1 006,3 × 325",
+    "85″": "1 901,2 × 1 132,3 × 359"
    }
   },
   {
@@ -9655,7 +11050,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-q8f/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -9766,7 +11161,12 @@
     "HDMI": "3 ports HDMI (4K 60 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "20 W RMS · 2 canaux",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″",
+    "50″": "1 118,3 × 701,5 × 238,6",
+    "55″": "1 232,1 × 768,1 × 238,6",
+    "65″": "1 450,9 × 890 × 270,4",
+    "75″": "1 676,7 × 1 017,5 × 327,7",
+    "85″": "1 900,9 × 1 141,9 × 365,6"
    }
   },
   {
@@ -9778,7 +11178,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn70f/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -9885,7 +11285,10 @@
     "HDMI": "4 ports HDMI (4K 144 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "20 W RMS · 2 canaux",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″",
+    "55″": "1 232,9 × 765,7 × 247,4",
+    "65″": "1 451,7 × 890,4 × 279,4",
+    "75″": "1 677,5 × 1 016,2 × 331,5"
    }
   },
   {
@@ -9897,7 +11300,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn70h/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -10014,7 +11417,13 @@
     "HDMI": "3 ports HDMI (4K 60 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "20 W RMS · 2 canaux · Q-Symphony (avec barre de son compatible) · OTS Lite",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″",
+    "43″": "965,5 × 614,7 × 198,4",
+    "50″": "1 118,3 × 701,5 × 238,6",
+    "55″": "1 232,1 × 768,1 × 238,6",
+    "65″": "1 450,9 × 890,0 × 270,4",
+    "75″": "1 676,7 × 1 017,5 × 327,7",
+    "85″": "1 900,9 × 1 141,9 × 365,6"
    }
   },
   {
@@ -10026,7 +11435,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn80f/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -10137,7 +11546,12 @@
     "HDMI": "4 ports HDMI (4K 60 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "30 W RMS · 4 canaux",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″",
+    "50″": "1 114,2 × 699,3 × 238,6",
+    "55″": "1 227,6 × 764 × 247,4",
+    "65″": "1 446,5 × 886,3 × 279,4",
+    "75″": "1 670,6 × 1 015,6 × 331,5",
+    "85″": "1 892,8 × 1 137,7 × 366,5"
    }
   },
   {
@@ -10149,7 +11563,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn80h/",
-    "date": "2026-12-05"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -10267,7 +11681,13 @@
     "HDMI": "4 ports HDMI (4K 60 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "30 W RMS · 2 canaux · Dolby Atmos · Q-Symphony · OTS Lite",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″ · 100″",
+    "50″": "1 110,2 × 680 × 218",
+    "55″": "1 224 × 744 × 218",
+    "65″": "1 442,9 × 867,1 × 256,8",
+    "75″": "1 666,6 × 993,8 × 319,8",
+    "85″": "1 888,8 × 1 123 × 369",
+    "100″": "2 229,8 × 1 332,4 × 415,4"
    }
   },
   {
@@ -10279,7 +11699,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn90d/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -10383,7 +11803,9 @@
     "HDMI": "4 ports HDMI (4K 144 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "60 W RMS · 4.2.2 canaux · Dolby Atmos",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 227,4 × 768,2 × 237",
+    "65″": "1 446,3 × 891,3 × 270,6"
    }
   },
   {
@@ -10395,7 +11817,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn90f/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -10510,7 +11932,14 @@
     "HDMI": "4 ports HDMI (4K 165 Hz)",
     "USB": "2 × USB-A",
     "Son": "20 W (2 canaux) sur le 43″ · 40 W (2.2 canaux) sur le 50″ · 60 W (4.2.2 canaux) à partir du 55″",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″ · 98″",
+    "43″": "960,8 × 619,9 × 220",
+    "50″": "1 113,6 × 705,4 × 220",
+    "55″": "1 227,4 × 768,2 × 237",
+    "65″": "1 446,3 × 891,3 × 270,6",
+    "75″": "1 670 × 1 017,2 × 301,2",
+    "85″": "1 892,2 × 1 143 × 321,3",
+    "98″": "2 185,1 × 1 305,9 × 364,9"
    }
   },
   {
@@ -10522,7 +11951,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-qn990h/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -10635,7 +12064,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-r85h/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -10749,7 +12178,11 @@
     "HDMI": "4 ports HDMI (4K 144 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "30 W RMS · 2 canaux · Dolby Atmos · Q-Symphony · OTS Lite",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 224 × 744 × 218",
+    "65″": "1 442,9 × 867,1 × 256,8",
+    "75″": "1 666,6 × 993,8 × 319,8",
+    "85″": "1 888,8 × 1 123 × 369"
    }
   },
   {
@@ -10761,7 +12194,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-r95h/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -10875,7 +12308,11 @@
     "HDMI": "4 ports HDMI (4K 165 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "70 W RMS · 4.2.2 canaux · Dolby Atmos · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 115″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 115″",
+    "65″": "1 437,1 × 890 × 302",
+    "75″": "1 658,8 × 1 019,2 × 349,1",
+    "85″": "1 880,6 × 1 148,2 × 393,5",
+    "115″": "2 570,4 × 1 534 × 468,1"
    }
   },
   {
@@ -10887,7 +12324,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s85d/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -11001,7 +12438,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s85f/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -11110,7 +12547,11 @@
     "HDMI": "4 ports HDMI (4K 120 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "20 W RMS · 2 canaux · Dolby Atmos",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″ · 83″",
+    "55″": "1 224,6 × 765 × 235,3",
+    "65″": "1 446,6 × 897,8 × 263,3",
+    "77″": "1 721,4 × 1 060 × 330,2",
+    "83″": "1 849 × 1 129,5 × 348,7"
    }
   },
   {
@@ -11122,7 +12563,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s85h/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -11238,7 +12679,12 @@
     "HDMI": "4 ports HDMI (4K 120 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "20 W RMS · 2 canaux · Dolby Atmos · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″",
+    "48″": "1 069,3 × 682,6 × 209,5",
+    "55″": "1 225,7 × 764,4 × 235,3",
+    "65″": "1 446,6 × 897,8 × 263,3",
+    "77″": "1 721,4 × 1 060 × 330,2",
+    "83″": "1 849 × 1 129,5 × 348,7"
    }
   },
   {
@@ -11250,7 +12696,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s90d/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -11354,7 +12800,9 @@
     "HDMI": "4 ports HDMI (4K 144 Hz)",
     "USB": "2 × USB-A",
     "Son": "40 W RMS · 2.1 canaux · Dolby Atmos",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1 225,4 × 773,6 × 265,2",
+    "65″": "1 444,3 × 896,7 × 265,2"
    }
   },
   {
@@ -11366,7 +12814,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s90f/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -11477,7 +12925,12 @@
     "HDMI": "4 ports HDMI (4K 144 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "40 W RMS · 2.1 canaux · Dolby Atmos",
-    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″",
+    "48″": "1 069,3 × 685,9 × 265,2",
+    "55″": "1 225,4 × 773,6 × 265,2",
+    "65″": "1 444,3 × 896,7 × 265,2",
+    "77″": "1 718,5 × 1 058,6 × 359",
+    "83″": "1 851 × 1 133,7 × 359"
    }
   },
   {
@@ -11489,7 +12942,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s92h/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -11607,7 +13060,13 @@
     "HDMI": "4 ports HDMI (4K 165 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "60 W RMS · 2.1.2 canaux (20 W · 2 canaux sur le 42″) · Dolby Atmos · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 42″ · 48″ · 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 42″ · 48″ · 55″ · 65″ · 77″ · 83″",
+    "42″": "934,4 × 606,9 × 206,3",
+    "48″": "1 069,3 × 685,9 × 265,2",
+    "55″": "1 225,4 × 773,6 × 265,2",
+    "65″": "1 444,3 × 896,7 × 265,2",
+    "77″": "1 718,5 × 1 058,6 × 359",
+    "83″": "1 851 × 1 133,7 × 359"
    }
   },
   {
@@ -11619,7 +13078,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s95d/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -11725,7 +13184,10 @@
     "HDMI": "4 ports HDMI (4K 144 Hz)",
     "USB": "3 × USB-A · 1 × USB-C",
     "Son": "70 W RMS · 4.2.2 canaux · Dolby Atmos",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″",
+    "55″": "1 224,6 × 771,4 × 267,9",
+    "65″": "1 443,5 × 894,4 × 267,9",
+    "77″": "1 716,6 × 1 048,1 × 286,4"
    }
   },
   {
@@ -11737,7 +13199,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s95f/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -11846,7 +13308,11 @@
     "HDMI": "4 ports HDMI (4K 165 Hz) · eARC",
     "USB": "3 × USB-A · 1 × USB-C",
     "Son": "70 W RMS · 4.2.2 canaux · Dolby Atmos",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″ · 83″",
+    "55″": "1 224,6 × 771,4 × 267,9",
+    "65″": "1 443,5 × 894,4 × 267,9",
+    "77″": "1 716,6 × 1 048,1 × 286,4",
+    "83″": "1 844,2 × 1 123,4 × 303,7"
    }
   },
   {
@@ -11858,7 +13324,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s95h/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -11972,7 +13438,11 @@
     "HDMI": "4 ports HDMI (4K 165 Hz) · eARC",
     "USB": "3 × USB-A + 1 × USB-C (2 × USB-A sur le 48″)",
     "Son": "70 W RMS · 4.2.2 canaux (60 W · 2.1.2 canaux sur le 48″) · Dolby Atmos · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″",
+    "48″": "1 069,3 × 685,9 × 265,2",
+    "55″": "1 224,6 × 771,4 × 267,9",
+    "65″": "1 443,5 × 894,4 × 267,9",
+    "77″": "1 716,6 × 1 048,1 × 286,4"
    }
   },
   {
@@ -11984,7 +13454,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-s99h/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -12098,7 +13568,11 @@
     "HDMI": "4 ports HDMI (4K 165 Hz) · eARC",
     "USB": "2 × USB-A",
     "Son": "70 W RMS · 4.2.2 canaux · Dolby Atmos · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″ · 83″",
+    "55″": "1 290,6 × 804,5 × 218",
+    "65″": "1 509,5 × 933,7 × 256,8",
+    "77″": "1 782,6 × 1 089,6 × 319,9",
+    "83″": "1 910,2 × 1 171,7 × 369,1"
    }
   },
   {
@@ -12110,7 +13584,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-the-frame-pro/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -12224,7 +13698,11 @@
     "HDMI": "5 ports HDMI (4K 144 Hz) · eARC",
     "USB": "2 × USB-A · 1 × USB-C",
     "Son": "40 W RMS · 2.0.2 canaux · Dolby Atmos · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 237,9 × 744,1 × 218,2",
+    "65″": "1 456,8 × 866,5 × 256,8",
+    "75″": "1 682,3 × 998,6 × 319,8",
+    "85″": "1 904,3 × 1 129,5 × 369"
    }
   },
   {
@@ -12236,7 +13714,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-the-frame/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -12348,7 +13826,10 @@
     "HDMI": "4 ports HDMI, 4K 144 Hz sur HDMI 4 (3 ports en 4K 60 Hz sur le 43″) · eARC",
     "USB": "2 × USB-A · 1 × USB-C",
     "Son": "40 W RMS · 2.0.2 canaux (20 W · 2 canaux sur le 43″) · Dolby Atmos · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 55″ · 65″",
+    "43″": "969,5 × 593,3 × 184",
+    "55″": "1 237,9 × 743,4 × 227,8",
+    "65″": "1 456,8 × 868,9 × 260,9"
    }
   },
   {
@@ -12360,7 +13841,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-u7005h/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -12477,7 +13958,13 @@
     "HDMI": "3 ports HDMI (4K 60 Hz) · eARC",
     "USB": "1 × USB-A",
     "Son": "20 W RMS · 2 canaux · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″",
+    "43″": "957,8 × 609 × 157",
+    "50″": "1 110,8 × 696 × 199",
+    "55″": "1 224,6 × 760 × 199",
+    "65″": "1 444,1 × 882,2 × 222",
+    "75″": "1 668,1 × 1 007,9 × 280",
+    "85″": "1 889,9 × 1 132,8 × 326"
    }
   },
   {
@@ -12489,7 +13976,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-u8005h/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -12610,7 +14097,15 @@
     "HDMI": "3 ports HDMI (4K 60 Hz) · eARC",
     "USB": "1 × USB-A",
     "Son": "20 W RMS · 2 canaux · Q-Symphony",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 58″ · 65″ · 70″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 58″ · 65″ · 70″ · 75″ · 85″",
+    "43″": "957,8 × 609 × 157",
+    "50″": "1 110,8 × 696 × 199",
+    "55″": "1 224,6 × 760 × 199",
+    "58″": "1 285,7 × 800,2 × 222",
+    "65″": "1 444,1 × 882,2 × 222",
+    "70″": "1 567,2 × 926,6 × 280",
+    "75″": "1 668,1 × 1 007,9 × 280",
+    "85″": "1 889,9 × 1 132,8 × 326"
    }
   },
   {
@@ -12622,7 +14117,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/samsung-u9005h/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -12742,7 +14237,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-2-ii/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -12854,7 +14349,12 @@
     "USB": "2",
     "Son": "2 × 10 W · 2 haut-parleurs full-range · format Dolby Atmos pris en charge",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″",
+    "43″": "958 × 628 × 255",
+    "50″": "1111 × 714 × 255",
+    "55″": "1227 × 782 × 288",
+    "65″": "1447 × 904 × 327",
+    "75″": "1670 × 1033 × 393"
    }
   },
   {
@@ -12866,7 +14366,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-3-ii/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -12982,7 +14482,14 @@
     "USB": "2",
     "Son": "20 W · 2 haut-parleurs full-range · Dolby Atmos",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″ · 100″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″ · 100″",
+    "43″": "958 × 627 × 246",
+    "50″": "1111 × 714 × 246",
+    "55″": "1225 × 780 × 262",
+    "65″": "1447 × 904 × 290",
+    "75″": "1670 × 1030 × 349",
+    "85″": "1892 × 1155 × 450",
+    "100″": "2230 × 1347 × 494"
    }
   },
   {
@@ -12994,7 +14501,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-3/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -13108,7 +14615,13 @@
     "USB": "2",
     "Son": "2 × 10 W · 2 full-range (bass reflex) · Dolby Atmos",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″",
+    "43″": "964 × 629 × 266",
+    "50″": "1119 × 714 × 267",
+    "55″": "1233 × 784 × 334",
+    "65″": "1452 × 909 × 334",
+    "75″": "1675 × 1042 × 410",
+    "85″": "1901 × 1177 × 456"
    }
   },
   {
@@ -13120,7 +14633,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-5/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -13230,7 +14743,11 @@
     "USB": "2",
     "Son": "4 × 10 W · 2 full-range (bass reflex) + 2 tweeters · Dolby Atmos",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1228 × 739 × 210",
+    "65″": "1447 × 862 × 345",
+    "75″": "1671 × 990 × 405",
+    "85″": "1895 × 1117 × 474"
    }
   },
   {
@@ -13242,7 +14759,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-6/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -13353,7 +14870,12 @@
     "USB": "2",
     "Son": "20 W · 4 haut-parleurs (2 large bande, 2 tweeters) · Dolby Atmos",
     "Connectivité": "Bluetooth 5.2",
-    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″"
+    "Dimensions, poids, VESA": "Selon la taille : 48″ · 55″ · 65″ · 77″ · 83″",
+    "48″": "1071 × 653 × 275",
+    "55″": "1224 × 739 × 280",
+    "65″": "1443 × 862 × 302",
+    "77″": "1714 × 1017 × 357",
+    "83″": "1845 × 1091 × 399"
    }
   },
   {
@@ -13365,7 +14887,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-7-ii/",
-    "date": "2026-12-04"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -13479,7 +15001,13 @@
     "USB": "2",
     "Son": "40 W (50 à 85 pouces) · 65 W (98 pouces)",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″ · 85″ · 98″",
+    "50″": "1114 × 720 × 183",
+    "55″": "1228 × 784 × 209",
+    "65″": "1447 × 907 × 341",
+    "75″": "1671 × 1034 × 386",
+    "85″": "1895 × 1159 × 441",
+    "98″": "2180 × 1315 × 540"
    }
   },
   {
@@ -13491,7 +15019,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-7/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -13599,7 +15127,10 @@
     "USB": "2",
     "Son": "4 × 10 W · 2 full-range (bass reflex) + 2 tweeters · Dolby Atmos",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″",
+    "65″": "1445 × 856 × 345",
+    "75″": "1668 × 984 × 405",
+    "85″": "1891 × 1111 × 474"
    }
   },
   {
@@ -13611,7 +15142,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-8-ii/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -13717,7 +15248,9 @@
     "USB": "2",
     "Son": "15 W + 15 W + 10 W + 10 W · Acoustic Surface Audio+ (2 actionneurs, 2 caissons de basses) · Dolby Atmos",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″",
+    "55″": "1224 × 722 × 275",
+    "65″": "1443 × 844 × 339"
    }
   },
   {
@@ -13729,7 +15262,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-8/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -13837,7 +15370,10 @@
     "USB": "2",
     "Son": "10 W × 5 (55 à 65 pouces) · 13 W + 13 W + 10 W + 10 W + 10 W (77 pouces)",
     "Connectivité": "Wi-Fi 802.11a/b/g/n/ac/ax · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 77″",
+    "55″": "1223 × 732 × 248",
+    "65″": "1442 × 855 × 248",
+    "77″": "1713 × 1012 × 405"
    }
   },
   {
@@ -13849,7 +15385,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-9-ii/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -13959,7 +15495,11 @@
     "USB": "2",
     "Son": "80 W (65 à 85 pouces) · 85 W (115 pouces)",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 115″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 115″",
+    "65″": "1445 × 906 × 341",
+    "75″": "1669 × 1033 × 386",
+    "85″": "1892 × 1158 × 441",
+    "115″": "2565 × 1535 × 540"
    }
   },
   {
@@ -13971,7 +15511,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/sony-bravia-9/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -14079,7 +15619,10 @@
     "USB": "2",
     "Son": "6 × 10 W + 2 × 5 W · 8 haut-parleurs (2 tweeters, 2 médiums, 2 caissons de basses, 2 tweeters à faisceau) · Dolby Atmos",
     "Connectivité": "Wi-Fi 6/6E · Bluetooth 5.3",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″",
+    "65″": "—",
+    "75″": "1667 × 972 × 397",
+    "85″": "1888 × 1097 × 457"
    }
   },
   {
@@ -14091,7 +15634,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-a400-pro/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -14201,7 +15744,14 @@
     "USB": "1 × USB 3.0 + 1 × USB 2.0 (32″ : 1 × USB 3.0)",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4 · Ethernet · AirPlay 2 · HomeKit · Chromecast intégré",
     "Rétroéclairage": "QLED sans gradation locale Mini LED en 32 et 43″ · dalle 60 Hz en 32″",
-    "Dimensions, poids, VESA": "Selon la taille : 32″ · 43″ · 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 32″ · 43″ · 55″ · 65″ · 75″ · 85″ · 98″",
+    "32″": "732 × 465 × 205",
+    "43″": "966 × 597 × 205",
+    "55″": "1 234 × 766 × 295",
+    "65″": "1 452 × 889 × 295",
+    "75″": "1 674 × 1 015 × 350",
+    "85″": "1 898 × 1 141 × 350",
+    "98″": "2 188 × 1 285 × 420"
    }
   },
   {
@@ -14213,7 +15763,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-a400/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -14318,7 +15868,12 @@
     "HDMI": "4 entrées HDMI · 2 × HDMI 2.1 (4K 144 Hz, VRR, FreeSync Premium Pro, ALLM, eARC) + 2 × HDMI 2.0 (4K 60 Hz)",
     "USB": "1 × USB 3.0",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4 · Ethernet · AirPlay 2 · HomeKit · Chromecast intégré",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″",
+    "55″": "1 228 × 762 × 295",
+    "65″": "1 446 × 883 × 295",
+    "75″": "1 668 × 1 010 × 350",
+    "85″": "1 892 × 1 134 × 350",
+    "98″": "2 180 × 1 280 × 420"
    }
   },
   {
@@ -14330,7 +15885,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-a400u/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -14436,7 +15991,12 @@
     "USB": "1 × USB 3.0",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4 · Ethernet · AirPlay 2 · HomeKit · Chromecast intégré",
     "Luminosité": "Jusqu'à 2 500 nits",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″",
+    "55″": "1 228 × 762 × 295",
+    "65″": "1 446 × 883 × 295",
+    "75″": "1 668 × 1 010 × 350",
+    "85″": "1 892 × 1 134 × 350",
+    "98″": "2 180 × 1 280 × 420"
    }
   },
   {
@@ -14448,7 +16008,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c6k-pro/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -14562,7 +16122,11 @@
     "Zones de gradation": "180 (55″) · 242 (65″) · 312 (75″) · 420 (85″)",
     "Luminosité HDR": "Jusqu'à 1 000 nits",
     "Référence revendeur": "C69K Pro",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 228 × 760 × 270",
+    "65″": "1 447 × 869 × 369",
+    "75″": "1 670 × 990 × 369",
+    "85″": "1 890 × 1 126 × 379"
    }
   },
   {
@@ -14574,7 +16138,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c6l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -14685,7 +16249,11 @@
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "2 × 10 W",
     "Connectivité": "Wi-Fi 2,4 et 5 GHz (802.11 a/b/g/n/ac/ax) · Bluetooth 5.4",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″",
+    "55″": "1 228 × 758 × 295",
+    "65″": "1 446 × 883 × 295",
+    "75″": "1 668 × 1 010 × 350",
+    "85″": "1 892 × 1 134 × 350"
    }
   },
   {
@@ -14697,7 +16265,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c79l/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -14811,7 +16379,12 @@
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4 · Ethernet · AirPlay 2 · HomeKit",
     "Luminosité HDR": "Jusqu'à 3 000 nits",
     "Dalle": "CSOT HVA 2.0 Pro",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″",
+    "55″": "1 226 × 760 × 271",
+    "65″": "1 444 × 869 × 369",
+    "75″": "1 666 × 995 × 367",
+    "85″": "1 888 × 1 124 × 379",
+    "98″": "2 180 × 1 285 × 420"
    }
   },
   {
@@ -14823,7 +16396,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c7l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -14887,9 +16460,9 @@
      "brut": "60 W"
     },
     "wifi": {
-     "v": "6",
+     "v": "5",
      "etat": "sourcee",
-     "brut": "Wi-Fi 2,4 et 5 GHz (802.11 a/b/g/n/ac/ax) · Bluetooth 5.4"
+     "brut": "Wi-Fi 5 · Bluetooth 5.4"
     },
     "systeme": {
      "v": "Google TV",
@@ -14908,13 +16481,17 @@
      "v": [
       55,
       65,
-      75
+      75,
+      85,
+      98
      ],
      "etat": "sourcee",
      "pages_taille": [
       55,
       65,
-      75
+      75,
+      85,
+      98
      ],
      "hors_note": true
     },
@@ -14923,16 +16500,21 @@
    "caracteristiques_brutes": {
     "Technologie": "Mini LED",
     "Résolution": "4K UHD · 3 840 × 2 160",
-    "Tailles relevées": "55, 65 et 75 pouces",
+    "Tailles relevées": "55, 65, 75, 85 et 98 pouces",
     "Fréquence": "144 Hz (VRR 48 à 288 Hz)",
     "Plateforme": "Google TV",
-    "Processeur": "AiPQ Pro",
+    "Processeur": "TSR AiPQ",
     "HDR": "HDR10+, Dolby Vision",
     "HDMI": "4 entrées HDMI · HDMI 1 et 2 : VRR 144 Hz · HDMI 3 et 4 : VRR 60 Hz · sortie eARC",
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
     "Son": "60 W",
-    "Connectivité": "Wi-Fi 2,4 et 5 GHz (802.11 a/b/g/n/ac/ax) · Bluetooth 5.4",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″"
+    "Connectivité": "Wi-Fi 5 · Bluetooth 5.4",
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″",
+    "55″": "1 226 × 760 × 270",
+    "65″": "1 444 × 869 × 369",
+    "75″": "1 666 × 995 × 367",
+    "85″": "1 888 × 1 124 × 379",
+    "98″": "2 180 × 1 285 × 420"
    }
   },
   {
@@ -14944,7 +16526,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c89l/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -15058,7 +16640,12 @@
     "Connectivité": "Wi-Fi 6 · Bluetooth 5.4 · Ethernet · AirPlay 2 · HomeKit",
     "Luminosité HDR": "De 5 000 à 6 000 nits selon la taille",
     "Dalle": "CSOT Ultra WHVA 2.0",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″",
+    "55″": "1 226 × 760 × 270",
+    "65″": "1 434 × 860 × 368",
+    "75″": "1 658 × 986 × 368",
+    "85″": "1 880 × 1 112 × 379",
+    "98″": "2 166 × 1 272 × 420"
    }
   },
   {
@@ -15070,7 +16657,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-c8l/",
-    "date": "2026-12-05"
+    "date": "2026-12-26"
    },
    "fonctionnalites": {
     "famille": {
@@ -15128,9 +16715,9 @@
      "brut": "HDR10+, Dolby Vision (Dolby Vision 2.0 annoncé par mise à jour)"
     },
     "dolby_atmos": {
-     "v": false,
-     "etat": "absente_de_la_fiche",
-     "brut": "200 W · Bang & Olufsen"
+     "v": true,
+     "etat": "sourcee",
+     "brut": "Audio by Bang & Olufsen · Dolby Atmos, DTS"
     },
     "wifi": {
      "v": "6",
@@ -15179,9 +16766,13 @@
     "HDR": "HDR10+, Dolby Vision (Dolby Vision 2.0 annoncé par mise à jour)",
     "HDMI": "4 entrées HDMI 2.1 · VRR Game Accelerator",
     "USB": "1 × USB 2.0 · 1 × USB 3.0",
-    "Son": "200 W · Bang & Olufsen",
+    "Son": "Audio by Bang & Olufsen · Dolby Atmos, DTS",
     "Connectivité": "Wi-Fi 2,4 et 5 GHz (802.11 a/b/g/n/ac/ax) · Bluetooth 5.4",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 98″",
+    "65″": "1 434 × 860 × 368",
+    "75″": "1 658 × 986 × 368",
+    "85″": "1 880 × 1 112 × 379",
+    "98″": "2 166 × 1 272 × 420"
    }
   },
   {
@@ -15193,7 +16784,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p6l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -15301,7 +16892,10 @@
     "USB": "2 × USB (USB 3.0 + USB 2.0)",
     "Son": "Dolby Audio",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4 · Ethernet",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″",
+    "55″": "1 226 × 750 × 255",
+    "65″": "1 446 × 878 × 300",
+    "75″": "1 667 × 1 027 × 349"
    }
   },
   {
@@ -15313,7 +16907,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p79l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -15429,7 +17023,13 @@
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4",
     "Luminosité": "400 nits (450 nits en 85″)",
     "Couleurs": "93 % DCI-P3",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″ · 85″",
+    "43″": "956 × 600 × 185",
+    "50″": "1 111 × 697 × 280",
+    "55″": "1 224 × 763 × 274",
+    "65″": "1 444 × 893 × 320",
+    "75″": "1 666 × 1 035 × 347",
+    "85″": "1 889,6 × 1 152 × 372"
    }
   },
   {
@@ -15441,7 +17041,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p7l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -15501,7 +17101,7 @@
     "dolby_atmos": {
      "v": false,
      "etat": "absente_de_la_fiche",
-     "brut": "2 × 10 W"
+     "brut": "2 × 10 W (85 pouces : système ONKYO 2.1)"
     },
     "wifi": {
      "v": "5",
@@ -15525,7 +17125,10 @@
      "v": [
       43,
       50,
-      55
+      55,
+      65,
+      75,
+      85
      ],
      "etat": "sourcee",
      "pages_taille": [
@@ -15540,16 +17143,19 @@
    "caracteristiques_brutes": {
     "Technologie": "QLED (rétroéclairage DLED)",
     "Résolution": "4K UHD · 3 840 × 2 160",
-    "Tailles relevées": "43, 50 et 55 pouces",
+    "Tailles relevées": "43, 50, 55, 65, 75 et 85 pouces",
     "Plateforme": "Google TV",
     "Fréquence": "60 Hz",
     "Processeur": "AiPQ Pro",
     "HDR": "HDR10+, Dolby Vision, HLG",
     "HDMI": "1 × HDMI 2.1 · 2 × HDMI 2.0",
     "USB": "1 × USB 3.0",
-    "Son": "2 × 10 W",
+    "Son": "2 × 10 W (85 pouces : système ONKYO 2.1)",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″",
+    "43″": "957 × 603 × 185",
+    "50″": "1 111 × 684 × 254",
+    "55″": "1 226 × 750 × 255"
    }
   },
   {
@@ -15561,7 +17167,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p89l/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -15675,7 +17281,12 @@
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4 · Ethernet · AirPlay 2 · Chromecast intégré",
     "Zones de gradation": "Jusqu'à 112 (85″) · 512 (98″)",
     "Luminosité": "450 nits typique · pic de 1 000 nits (98″)",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″",
+    "55″": "1 224 × 770 × 292",
+    "65″": "1 444 × 893 × 295",
+    "75″": "1 666 × 1 028 × 343",
+    "85″": "1 890 × 1 152 × 372",
+    "98″": "2 178 × 1 285 × 420"
    }
   },
   {
@@ -15687,7 +17298,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-p8l/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -15799,7 +17410,12 @@
     "USB": "1 × USB 3.0",
     "Son": "Onkyo 2.1 · Onkyo 2.0 en 55″",
     "Connectivité": "Wi-Fi 5 · Bluetooth 5.4 · Ethernet · AirPlay 2",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″",
+    "55″": "1 224 × 770 × 292",
+    "65″": "1 444 × 893 × 295",
+    "75″": "1 666 × 1 028 × 343",
+    "85″": "1 890 × 1 152 × 372",
+    "98″": "2 178 × 1 285 × 420"
    }
   },
   {
@@ -15811,7 +17427,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-rm7l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -15924,7 +17540,11 @@
     "Connectivité": "Wi-Fi 6 · Bluetooth 5.4",
     "Luminosité": "Pic de 2 000 nits",
     "Couleurs": "100 % BT.2020",
-    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 65″ · 75″ · 85″ · 98″",
+    "65″": "1 444 × 869 × 369",
+    "75″": "1 666 × 995 × 367",
+    "85″": "1 888 × 1 124 × 379",
+    "98″": "2 180 × 1 285 × 420"
    }
   },
   {
@@ -15936,7 +17556,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-rm9l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -16047,7 +17667,10 @@
     "Connectivité": "Wi-Fi 6 · Bluetooth 5.4 · Ethernet · AirPlay 2 · HomeKit",
     "Zones de gradation": "8 736 (85″) · 11 520 (98″) · 16 848 (115″)",
     "Luminosité HDR": "Jusqu'à 4 000 nits (85″) · 6 000 nits (98″) · 9 000 nits (115″)",
-    "Dimensions, poids, VESA": "Selon la taille : 85″ · 98″ · 115″"
+    "Dimensions, poids, VESA": "Selon la taille : 85″ · 98″ · 115″",
+    "85″": "1 880 × 1 120 × 380",
+    "98″": "2 168 × 1 283 × 420",
+    "115″": "2 566 × 1 508 × 445"
    }
   },
   {
@@ -16059,7 +17682,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-s5l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -16169,7 +17792,11 @@
     "USB": "1 × USB 2.0",
     "Son": "Dolby Audio",
     "Connectivité": "Wi-Fi 4 · Bluetooth 5.0 · Ethernet · Chromecast intégré",
-    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″ · 43″ · 50″"
+    "Dimensions, poids, VESA": "Selon la taille : 32″ · 40″ · 43″ · 50″",
+    "32″": "715 × 465 × 180",
+    "40″": "892 × 558 × 184",
+    "43″": "954 × 602 × 184",
+    "50″": "1 111 × 684 × 254"
    }
   },
   {
@@ -16181,7 +17808,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-v6d/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -16284,7 +17911,10 @@
     "HDR": "HDR10, HLG",
     "HDMI": "3 entrées HDMI · eARC",
     "USB": "1 × USB",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″",
+    "50″": "1 111 × 684 × 254",
+    "55″": "1 226 × 750 × 255",
+    "65″": "1 446 × 878 × 300"
    }
   },
   {
@@ -16296,7 +17926,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/tcl-x11l/",
-    "date": "2026-12-05"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -16408,7 +18038,10 @@
     "Zones de gradation": "11 520 (75″) · 14 400 (85″) · jusqu'à 20 736 (98″)",
     "Luminosité HDR": "Jusqu'à 9 000 nits (75″) · jusqu'à 10 000 nits (85 et 98″)",
     "Dalle": "Ultra WHVA 2.0",
-    "Dimensions, poids, VESA": "Selon la taille : 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 75″ · 85″ · 98″",
+    "75″": "1 658 × 1 024 × 380",
+    "85″": "1 880 × 1 150 × 380",
+    "98″": "2 168 × 1 313 × 420"
    }
   },
   {
@@ -16420,7 +18053,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-a-pro-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -16533,7 +18166,12 @@
     "USB": "1 × USB 2.0",
     "Son": "2 × 10 W · Dolby Audio, DTS:X, DTS Virtual",
     "Connectivité": "Double bande 2,4/5 GHz · Bluetooth 5.0",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 50″ · 55″ · 65″ · 75″",
+    "43″": "957 × 599 × 211",
+    "50″": "1 111 × 700 × 280",
+    "55″": "1 226 × 770 × 312",
+    "65″": "1 445 × 900 × 391",
+    "75″": "1 668 × 1 027 × 391"
    }
   },
   {
@@ -16545,7 +18183,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-f-2026-fire-tv/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -16651,7 +18289,10 @@
     "USB": "1 × USB 2.0",
     "Son": "2 × 10 W · Dolby Audio, DTS:X, DTS Virtual",
     "Connectivité": "Double bande 2,4/5 GHz · Bluetooth 5.0",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″",
+    "50″": "1 111 × 700 × 280",
+    "55″": "1 226 × 770 × 312",
+    "65″": "1 445 × 900 × 391"
    }
   },
   {
@@ -16663,7 +18304,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-f-pro-2026-fire-tv/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -16773,7 +18414,11 @@
     "USB": "1 × USB 2.0",
     "Son": "2 × 10 W · Dolby Audio, DTS:X, DTS Virtual",
     "Connectivité": "Double bande 2,4/5 GHz · Bluetooth 5.0",
-    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 50″ · 55″ · 65″ · 75″",
+    "50″": "1 111 × 700 × 280",
+    "55″": "1 226 × 770 × 312",
+    "65″": "1 445 × 900 × 391",
+    "75″": "1 668 × 1 027 × 391"
    }
   },
   {
@@ -16785,7 +18430,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-fx-mini-led-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -16896,7 +18541,11 @@
     "USB": "1 × USB 2.0",
     "Son": "Stéréo",
     "Connectivité": "Wi-Fi 5 (double bande) · Bluetooth 5.0",
-    "Dimensions, poids, VESA": "Selon la taille : 43″ · 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 43″ · 55″ · 65″ · 75″",
+    "43″": "957 × 609 × 197",
+    "55″": "1 226 × 775 × 274",
+    "65″": "1 445 × 901 × 312",
+    "75″": "1 668 × 1 027 × 347"
    }
   },
   {
@@ -16908,7 +18557,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-s-mini-led-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -17021,7 +18670,12 @@
     "USB": "Selon la taille",
     "Son": "Selon la taille",
     "Connectivité": "Selon la taille",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″ · 85″ · 98″",
+    "55″": "1 226 × 769 × 312",
+    "65″": "1 445 × 901 × 391",
+    "75″": "1 667 × 1 026 × 391",
+    "85″": "1 890 × 1 154 × 413",
+    "98″": "2 179 × 1 314 × 448"
    }
   },
   {
@@ -17033,7 +18687,7 @@
    "source": {
     "type": "fiche constructeur",
     "page": "/fiches/xiaomi-tv-s-pro-mini-led-2026/",
-    "date": "2026-12-04"
+    "date": "2026-12-23"
    },
    "fonctionnalites": {
     "famille": {
@@ -17142,7 +18796,10 @@
     "USB": "2 × USB (1 × USB 2.0 + 1 × USB 3.0)",
     "Son": "2 × 15 W · Dolby Atmos",
     "Connectivité": "Wi-Fi 6 (double bande) · Bluetooth 5.2",
-    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″"
+    "Dimensions, poids, VESA": "Selon la taille : 55″ · 65″ · 75″",
+    "55″": "1 225 × 780 × 330",
+    "65″": "1 444 × 902 × 330",
+    "75″": "1 667 × 1 030 × 351"
    }
   }
  ]

@@ -4,14 +4,15 @@ TAG='antho24kb-21'
 def rd(p): return open(os.path.join(R,p),encoding='utf-8').read()
 def wr(p,s): open(os.path.join(R,p),'w',encoding='utf-8').write(s)
 def esc(s): return html.escape(s,quote=True)
-def amazon(q): return 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(q)+'&amp;tag='+TAG
+DIRECT={'Samsung S95H 55 pouces TV':'B0H83DJHF2','Sony BRAVIA 7 II 55 pouces TV':'B0H2JXW744','Samsung S85H 55 pouces TV':'B0H11G7S2Z','Samsung S85H 65 pouces TV':'B0H11W671R','Philips The One PQS9001 55 pouces TV':'B0H347B1NZ','Philips PQS8501 55 pouces TV':'B0H349PF2F','Philips PQS8501 65 pouces TV':'B0H342Q8L5','Samsung QN80H 55 pouces TV':'B0GKGL31MC','TCL C8L 55 pouces TV':'B0GTZS35X6','TCL C8L 65 pouces TV':'B0GTZLF677','Sony BRAVIA 6 55 pouces TV':'B0HD8TJTZH','Sony BRAVIA 6 65 pouces TV':'B0HD87B246','Hisense U7SE 55 pouces TV':'B0GKPVQ86Z','Hisense U7S Pro 65 pouces TV':'B0GT2HY84T','LG OLED evo C6 55 pouces TV':'B0H3M9CQC2','LG OLED evo C6 65 pouces TV':'B0H3MN2ZLX','Philips OLED811 55 pouces TV':'B0H346SZ5J'} # pages produit fournies par Antho
+def amazon(q): return 'https://www.amazon.fr/dp/'+DIRECT[q]+'?tag='+TAG if q in DIRECT else 'https://www.amazon.fr/s?k='+urllib.parse.quote_plus(q)+'&amp;tag='+TAG
 CSS='.buy{display:block;text-align:center;background:#ff9900;color:#111;text-decoration:none;border-radius:999px;padding:13px 18px;font-weight:800;margin:10px 0 6px}.aff{font-size:12px;color:var(--muted);margin:0}'
 def buy_block(name,title_q,compact=False):
     a=amazon(title_q)
     return ('<section class="card" data-seo="aff"><h2>Voir le prix du %s</h2>'
       '<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d\'acheter.</p>'
       '<a class="buy" href="%s" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="%s">Voir le prix sur Amazon</a>'
-      '<p class="aff">Lien d\'affiliation (Partenaire Amazon) : nous sommes rémunérés sans surcoût pour vous.</p></section>')%(esc(name),a,esc(name))
+      '<p class="aff">Lien d\'affiliation (Partenaire Amazon) : nous sommes rémunérés sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.</p></section>')%(esc(name),a,esc(name))
 def addcss(s):
     return s if '.buy{' in s else s.replace('</style></head>',CSS+'</style></head>',1)
 def setmeta(p,title,desc):

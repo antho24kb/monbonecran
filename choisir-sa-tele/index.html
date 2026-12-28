@@ -95,6 +95,24 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .usage{display:flex; flex-direction:column; gap:2px; padding:16px 40px 16px 18px}
 .usage b{font-family:var(--f-display); font-size:1.15rem; font-weight:700; letter-spacing:-.015em}
 .usage::after{content:"\203A"; position:absolute; right:18px; top:50%; transform:translateY(-52%); font-size:1.6rem; color:var(--muted); font-weight:400}
+.lgp{margin:26px 0 8px; padding:20px 16px 16px; border-radius:22px; background:linear-gradient(150deg,#2A1070,#5B21B6 60%,#A3195B); color:#fff}
+.lgp h2{margin:0 0 6px; color:#fff}
+.lgp h2::after{background:#fff}
+.lgp-k{margin:0 0 6px; font-weight:800; font-size:.82rem; color:#FFD9BF}
+.lgp-s{margin:0 0 14px; line-height:1.45}
+.lgp-c{background:#fff; color:#24143F; border-radius:16px; padding:14px; margin-top:10px}
+.lgp-c img{display:block; width:100%; max-width:300px; height:auto; margin:0 auto 8px}
+.lgp-c small{display:block; color:#5E5276; line-height:1.4; margin-top:2px}
+.lgp-n{display:inline-flex; align-items:center; min-height:32px; font-weight:800; font-size:1.05rem; color:#24143F}
+.lgp-b{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.lgp-b a{display:flex; align-items:center; justify-content:center; min-height:46px; padding:8px; border-radius:999px; background:#A50034; color:#fff; font-weight:800; font-size:.9rem; text-align:center; text-decoration:none}
+.lgp-t{display:flex; align-items:center; justify-content:center; min-height:46px; margin-top:12px; border:1px solid rgba(255,255,255,.7); border-radius:999px; color:#fff; font-weight:800; text-decoration:none}
+.lgp-a{margin:12px 0 0; font-size:.78rem; line-height:1.45; color:#F1E8FF}
+.featured-tv{display:grid;grid-template-columns:minmax(0, 30%) minmax(0,1fr);align-items:center;gap:14px;padding-left:12px}
+.featured-tv img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#fff;border-radius:8px}
+.featured-tv b{display:block}
+@media(max-width:360px){.featured-tv{gap:9px;padding-right:28px}.featured-tv::after{right:10px}}
+
 .row-actions{display:flex; gap:10px; flex-wrap:wrap}
 .link{background:none; border:none; padding:6px 0; color:var(--accent); font-weight:400; text-align:left; font-size:1.05rem}
 a.opt,a.link{text-decoration:none}
@@ -288,6 +306,9 @@ table.cmp th:first-child{text-align:left; width:26%; color:var(--muted); font-we
 table.cmp thead th{color:#3B1A8F; font-weight:800}
 table.cmp a.buy{margin-left:0; padding:7px 8px; font-size:.72rem; gap:3px; white-space:nowrap; overflow-wrap:normal; word-break:keep-all}
 table.cmp a.buy::before{width:12px; height:12px}
+table.cmp a.buy{display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-width:0; box-sizing:border-box; margin:0; padding:8px 2px; border-radius:14px; white-space:normal; text-align:center}
+table.cmp a.buy::before{display:none}
+table.cmp a.buy small{font-size:.66rem !important; white-space:normal; text-align:center}
 table.cmp tr.cg th{padding:14px 4px 6px; text-align:left; color:#3B1A8F; font:800 .82rem/1.2 Manrope,sans-serif; border-bottom:2px solid rgba(139,77,255,.35); background:linear-gradient(90deg,rgba(255,138,31,.08),rgba(139,77,255,.08))}
 table.cmp .cmpn{display:block; color:var(--muted); font-size:.68rem; margin-top:2px}
 table.cmp .cmpnc{color:var(--muted); font-style:italic; font-size:.72rem; overflow-wrap:normal; word-break:keep-all}
@@ -493,33 +514,34 @@ body.is-flow footer{padding:0 12px 6px!important; font-size:.68rem!important}
     <p class="tagline">Trouvez la télé qu'il vous faut</p>
     <p class="sub">Quelques questions, 3 modèles adaptés à votre budget et à votre salon.</p>
     <span class="pill">Budget · Taille · Jeu vidéo</span>
-    <div class="partners"><span class="pl">Partenaires</span><a class="pa" href="https://www.amazon.fr/s?k=t%C3%A9l%C3%A9viseur&amp;tag=antho24kb-21" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="bande partenaires">Amazon</a><a class="pe" href="https://track.effiliation.com/servlet/effi.redir?id_compteur=23326676&amp;url=https%3A%2F%2Fwww.electrodepot.fr%2Farrivages%2Ftv-image-son%2Ftelevision.html" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="bande partenaires" aria-label="ElectroDepot"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="84" height="23"></a><a class="pj" href="https://www.awin1.com/cread.php?awinmid=123928&amp;awinaffid=3131233&amp;ued=https%3A%2F%2Fwww.joybuy.fr%2F" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="bande partenaires" aria-label="Joybuy"><img src="/joybuy-logo.png" alt="Joybuy" width="70" height="19"></a></div>
+    <div class="partners"><span class="pl">Partenaires</span><a class="pa" href="https://www.amazon.fr/s?k=t%C3%A9l%C3%A9viseur&amp;tag=antho24kb-21" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="bande partenaires">Amazon</a><a class="pe" href="https://track.effiliation.com/servlet/effi.redir?id_compteur=23326676&amp;url=https%3A%2F%2Fwww.electrodepot.fr%2Farrivages%2Ftv-image-son%2Ftelevision.html" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="bande partenaires" aria-label="ElectroDepot"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="84" height="23"></a><a class="pj" href="https://www.awin1.com/cread.php?awinmid=123928&amp;awinaffid=3131233&amp;ued=https%3A%2F%2Fwww.joybuy.fr%2F" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="bande partenaires" aria-label="Joybuy"><img src="/joybuy-logo.png" alt="Joybuy" width="70" height="19"></a><a class="pa" href="https://www.awin1.com/cread.php?awinmid=29611&amp;awinaffid=3131233&amp;ued=https%3A%2F%2Fwww.lg.com%2Ffr%2Ftv-barres-de-son%2F" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-l="bande partenaires" aria-label="LG"><img src="/lg-logo.png" alt="LG" width="52" height="23" style="display:block"></a></div>
   </header>
   <div class="panel">
   <div class="progress" id="progress" hidden aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="crumbs" id="crumbs"></div>
-  <main id="stage" class="list"><button class="link" data-act="bback" type="button">‹ Retour</button><h2>Quel est votre budget ?</h2><div class="list"><button class="opt usage" type="button" data-act="budget" data-v="0"><b>Moins de 500 €</b><small>Entrée de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="1"><b>De 500 à 900 €</b><small>Milieu de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="2"><b>De 900 à 1 500 €</b><small>Bon rapport qualité/prix</small></button><button class="opt usage" type="button" data-act="budget" data-v="3"><b>De 1 500 à 2 500 €</b><small>Haut de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="4"><b>Plus de 2 500 €</b><small>Très haut de gamme</small></button></div><section class="card" data-seo="fiches-hub"><h2>Fiches techniques des TV</h2><p>Technologie, HDMI 2.1, HDR, dimensions et VESA, taille par taille : <a href="/fiches/">toutes les fiches techniques TV</a>.</p></section></main>
+  <main id="stage" class="list"><button class="link" data-act="bback" type="button">‹ Retour</button><h2>Quel est votre budget ?</h2><div class="list"><button class="opt usage" type="button" data-act="budget" data-v="1"><b>De 500 à 900 €</b><small>Milieu de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="2"><b>De 900 à 1 500 €</b><small>Bon rapport qualité/prix</small></button><button class="opt usage" type="button" data-act="budget" data-v="3"><b>De 1 500 à 2 500 €</b><small>Haut de gamme</small></button><button class="opt usage" type="button" data-act="budget" data-v="4"><b>Plus de 2 500 €</b><small>Très haut de gamme</small></button></div><section class="card" data-seo="fiches-hub"><h2>Fiches techniques des TV</h2><p>Technologie, HDMI 2.1, HDR, dimensions et VESA, taille par taille : <a href="/fiches/">toutes les fiches techniques TV</a>.</p></section></main>
   <aside class="ad" aria-label="Espace publicitaire">Espace publicité (bannière)</aside>
   </div>
   <section class="seo" id="seo">
 <h1>Quelle TV choisir en 2026 ? La réponse en quatre questions</h1>
-<p>Mon Bon Écran vous guide pas à pas : votre budget, la taille de l'écran, votre usage (jeu vidéo ou non) puis la technologie. À la fin, vous obtenez un top 3 de modèles de notre sélection, avec une note indicative sur 10 et un lien pour acheter.</p>
+<p>Mon Bon Écran vous guide pas à pas : votre budget, la taille de l'écran, votre usage (jeu vidéo ou non) puis la technologie. À la fin, vous obtenez jusqu’à trois modèles de 2026, de 42 à 85 pouces. Nous ne proposons que des téléviseurs avec un lien direct vers leur page de vente chez nos marchands partenaires.</p>
 <h3>1. Votre budget</h3>
-<ul><li><b>Moins de 500 €</b> : entrée de gamme</li><li><b>De 500 à 900 €</b> : milieu de gamme</li><li><b>De 900 à 1 500 €</b> : bon rapport qualité/prix</li><li><b>De 1 500 à 2 500 €</b> : haut de gamme</li><li><b>Plus de 2 500 €</b> : très haut de gamme</li></ul>
+<ul><li><b>De 500 à 900 €</b> : milieu de gamme</li><li><b>De 900 à 1 500 €</b> : bon rapport qualité/prix</li><li><b>De 1 500 à 2 500 €</b> : haut de gamme</li><li><b>Plus de 2 500 €</b> : très haut de gamme</li></ul>
 <h3>2. La taille de l'écran</h3>
 <p>Plus on est loin de l'écran, plus la diagonale peut être grande. Nos repères :</p>
-<ul><li><b>43 à 50 pouces</b> : diagonale de 109 à 127 cm, environ 1,5 à 2 m du canapé</li><li><b>55 pouces</b> : diagonale de 140 cm, environ 2 à 2,5 m du canapé</li><li><b>65 pouces</b> : diagonale de 165 cm, environ 2,5 à 3 m du canapé</li><li><b>75 pouces et plus</b> : diagonale de 190 cm et plus, 3 m et plus du canapé</li></ul>
+<ul><li><b>42 à 43 pouces</b> : diagonale de 107 à 109 cm, environ 1,5 m du canapé</li><li><b>48 à 50 pouces</b> : diagonale de 122 à 127 cm, environ 1,5 à 2 m du canapé</li><li><b>55 pouces</b> : diagonale de 140 cm, environ 2 à 2,5 m du canapé. <a href="/meilleures-tv/55-pouces/">Voir notre guide 55 pouces</a></li><li><b>65 pouces</b> : diagonale de 165 cm, environ 2,5 à 3 m du canapé. <a href="/meilleures-tv/65-pouces/">Voir notre guide 65 pouces</a></li><li><b>75 à 77 pouces</b> : diagonale de 190 à 196 cm, 3 m et plus du canapé</li><li><b>83 à 85 pouces</b> : diagonale de 211 à 216 cm, 3 m et plus du canapé</li></ul>
 <h3>3. Vos usages</h3>
 <p>Si vous jouez sur console, regardez la fréquence de l'écran (120 Hz ou plus) et la présence de ports HDMI 2.1 : ils permettent la 4K à 120 images par seconde et le VRR (fréquence variable). Pour la télévision et le streaming, une entrée de gamme bien choisie suffit souvent.</p>
 <h3>4. La technologie</h3>
-<p>LED pour les petits budgets, QLED pour des couleurs plus vives, Mini LED pour un salon très lumineux et les films en HDR, OLED pour des noirs parfaits le soir. Le détail est dans notre <a href="/guide-des-technologies/">guide des technologies</a>.</p>
+<p>QLED pour les budgets serrés, Mini LED pour un salon lumineux et OLED pour les films le soir. Le détail est dans notre <a href="/guide-des-technologies/">guide des technologies</a>.</p>
 <h3>Comment nous notons les modèles</h3>
 <p>La note sur 10 est indicative : image 50 %, jeu vidéo 30 %, son 20 %. Elle est calculée d'après la fiche technique (type de dalle, formats HDR, fréquence, HDMI 2.1, audio), pas d'après des mesures en laboratoire.</p>
 <p>Pour aller plus vite, consultez nos <a href="/classements-par-budget/">classements par budget</a> ou le <a href="/comparateur/">comparateur</a>.</p>
 </section>
-  <footer style="text-align:center; font-size:.76rem; line-height:1.5; color:var(--muted); padding:4px 12px 18px">Marques citées appartenant à leurs propriétaires respectifs. Site indépendant, non affilié.<br><a href="/mentions-legales.html" style="color:inherit">Mentions légales</a> · <a href="/confidentialite.html" style="color:inherit">Confidentialité</a></footer>
+  <footer style="text-align:center; font-size:.76rem; line-height:1.5; color:var(--muted); padding:4px 12px 18px">Marques citées appartenant à leurs propriétaires respectifs. Site indépendant des marques. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.<br><a href="/mentions-legales.html" style="color:inherit">Mentions légales</a> · <a href="/confidentialite.html" style="color:inherit">Confidentialité</a></footer>
 </div>
 
+<script src="data/selection-achat.js"></script>
 <script>
 /* Modèles : [nom, technologie, 1 si la fiche est à confirmer]. Gammes principales seulement, 2024 à 2026. */
 var YEARS = ["2026", "2025", "2024"];
@@ -547,7 +569,7 @@ var BRANDS = {
     modes: {cinema: "Cinéma / Filmmaker", jeu: "Jeu", sport: "Sport"},
     path: "Paramètres > Image > Mode Image",
     models: {
-      "2026": [["OLED evo W6","OLED"],["OLED evo G6","OLED"],["OLED evo C6","OLED"],["OLED B6","OLED"],["MRGB96","Micro RGB"],["MRGB9M","RGB Mini LED",1],["MRGB86","RGB Mini LED",1],["MRGB87","RGB Mini LED",1],["MRGB88","RGB Mini LED"],["QNED93 (gamme QNED90)","QNED"],["QNED87","QNED Mini LED"],["QNED86","QNED"],["QNED82","QNED Mini LED"],["QNED81","QNED",1],["QNED80","QNED"],["QNED70","QNED"],["QNED7E","QNED Mini LED",1],["NanoCell NU80","LED NanoCell"],["NanoCell NU85","LED NanoCell"],["NanoCell NU8E","LED NanoCell",1]],
+      "2026": [["OLED evo W6","OLED"],["OLED evo G6","OLED"],["OLED evo C6","OLED"],["OLED B6","OLED"],["MRGB96","Micro RGB"],["MRGB9M","RGB Mini LED",1],["MRGB86","RGB Mini LED",1],["MRGB87","RGB Mini LED",1],["MRGB88","RGB Mini LED"],["QNED93 (gamme QNED90)","QNED"],["QNED87","QNED Mini LED"],["QNED86","QNED"],["QNED8E","QNED Mini LED"],["QNED82","QNED Mini LED"],["QNED81","QNED",1],["QNED80","QNED"],["QNED70","QNED"],["QNED72","QNED Mini LED"],["QNED7E","QNED Mini LED"],["NanoCell NU80","LED NanoCell"],["NanoCell NU85","LED NanoCell"],["NanoCell NU8E","LED NanoCell"]],
       "2025": [["OLED evo M5","OLED"],["OLED evo G5","OLED"],["OLED evo C5","OLED"],["OLED B5","OLED"],["QNED9M","QNED Mini LED"],["QNED90","QNED",1],["QNED85","QNED"],["QNED86","QNED"],["QNED93","QNED"],["QNED80","QNED",1],["UHD UA80 / UA82","LED",1],["NanoCell NANO80 / NANO81","LED NanoCell",1],["QNED82","QNED"]],
       "2024": [["OLED evo M4","OLED"],["OLED evo G4","OLED"],["OLED evo C4","OLED"],["OLED B4","OLED"],["QNED99T","QNED"],["QNED90T","QNED"],["QNED85T","QNED"],["QNED80T","QNED"],["Signature OLED T","Lifestyle"],["UHD UT80 / UT81","LED",1],["NanoCell NANO80T / NANO81T / NANO82T","LED NanoCell",1],["QNED86T / QNED87T","QNED",1]],
     }
@@ -556,7 +578,7 @@ var BRANDS = {
     modes: {cinema: "Cinéma / Filmmaker", jeu: "Jeu", sport: "Sport"},
     path: "Paramètres > Image > Mode Image",
     models: {
-      "2026": [["UR9S","RGB Mini LED"],["UR8S","RGB Mini LED"],["U7S Pro","Mini LED"],["U7SE","Mini LED",1],["E8S","Mini LED",1],["CanvasTV S7","Lifestyle"],["DécoTV S5","Lifestyle"],["RoamView S6","Lifestyle"],["E7S Pro","QLED",1],["E7S","QLED",1],["A7S","LED",1],["A6S","LED",1],["Q7S","QLED",1],["E79S Pro","QLED",1],["E79S","QLED",1],["A5S","QLED",1],["A4S","LED",1]],
+      "2026": [["UR9S","RGB Mini LED"],["UR8S","RGB Mini LED"],["U7S Pro","Mini LED"],["U7SE","Mini LED",1],["E8S","Mini LED",1],["CanvasTV S7","Lifestyle"],["DécoTV S5","Lifestyle"],["RoamView S6","Lifestyle"],["E7S Pro","QLED",1],["E7S","QLED",1],["A7S","LED",1],["A6S","LED",1],["Q7S","QLED",1],["E79S Pro","QLED",1],["E79S","QLED",1],["A5S","QLED"],["A4S","LED",1]],
       "2025": [["U8Q","Mini LED"],["U7Q","Mini LED"],["U7Q Pro","Mini LED"],["A85Q","OLED"],["E7Q Pro","QLED"],["E7Q","QLED"],["A7Q","QLED"],["A5Q","LED"],["A4Q","LED"],["UX 2025 (100-116\")","RGB Mini LED",1],["A6Q","LED",1]],
       "2024": [["110UX","ULED X"],["98UX","ULED X"],["U9N","Mini LED"],["U8N","Mini LED"],["U7N","Mini LED"],["U6N","Mini LED"],["U76N","QLED"],["E7NQ Pro","QLED",1],["E7NQ","QLED",1],["A7NQ","LED",1],["A6N","LED",1],["A4N","LED",1]],
     }
@@ -583,7 +605,7 @@ var BRANDS = {
     modes: {cinema: "Film", jeu: "Jeu", sport: "Sport"},
     path: "Réglages > Image > Style d'image",
     models: {
-      "2026": [["OLED951","OLED+"],["OLED911","OLED+"],["OLED811","OLED"],["OLED761","OLED"],["MLED981","RGB Mini LED"],["The One PQS9001","QLED"],["QLED 8000 (8701, 8601, 8501)","QLED",1],["PUS8550","QLED"],["PUS8001","LED"]],
+      "2026": [["OLED951","OLED+"],["OLED911","OLED+"],["OLED811","OLED"],["OLED801","OLED"],["PUS7201","LED"],["OLED761","OLED"],["MLED981","RGB Mini LED"],["The One PQS9001","QLED"],["QLED 8000 (8701, 8601, 8501)","QLED",1],["PUS8550","QLED"],["PUS8001","LED"]],
       "2025": [["OLED950","OLED+"],["OLED910","OLED+"],["OLED810","OLED"],["OLED760","OLED"],["OLED750","OLED"],["MLED950","Mini LED"],["MLED910","Mini LED"],["The One PUS9000","QLED"]],
       "2024": [["OLED959","OLED+"],["OLED909","OLED+"],["OLED809","OLED"],["OLED849","OLED"],["PML9009 (The Xtra)","Mini LED"],["PML9049 (The Xtra)","Mini LED"],["PUS8909 (The One)","LED"],["PUS8949 (The One)","LED"],["PUS8109","LED",1],["PUS8309","LED",1],["PUS8359","LED",1]],
     }
@@ -709,8 +731,31 @@ function homeHtml() {
   h += '<a class="opt usage main-cta" href="/choisir-sa-tele/" data-act="mode" data-v="buy"><b>Trouver sa télé</b><small>Quelques questions : budget, taille, usage. Vous obtenez 3 modèles adaptés.</small></a>';
   h += '<button class="opt usage" type="button" data-act="mode" data-v="tv"><b>Identifier mon modèle</b><small>Vous avez déjà une télé ? Retrouvez son modèle et sa fiche technique.</small></button>';
   h += "</div>";
+  h += '<section class="lgp" aria-labelledby="lgp-t"><p class="lgp-k">Partenaire affilié LG France</p><h2 id="lgp-t">Les TV OLED LG, en vente chez LG</h2><p class="lgp-s">Commandez directement sur le site officiel de la marque, dans toutes les tailles en vente.</p>';
+  ["lg-oled-evo-c6", "lg-oled-b6", "lg-oled-evo-g6"].forEach(function (slug, i) {
+    var m = poolModels().find(function (model) { return model.slug === slug; });
+    if (!m) return;
+    var nm = esc(m.c[0] + " " + m.c[1]);
+    h += '<div class="lgp-c">' + (i ? "" : '<img src="/images/tv/' + slug + '.webp" width="384" height="240" alt="" loading="lazy" decoding="async">') +
+      '<a class="lgp-n" href="' + selectionFiche(m) + '">' + nm + '</a><small>' + esc(m.c[4]) + '</small><div class="lgp-b">';
+    m.sizes.forEach(function (sz, k) {
+      var o = lgFor(m.c, sz);
+      if (o) h += '<a href="' + lgLink(o.url).replace(/&/g, "&amp;") + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-size="' + sz + '" data-l="' + nm + " " + sz + ' pouces" data-bloc="accueil_lg" data-pos="' + (i * 2 + k + 1) + '">' + sz + '″ chez LG</a>';
+    });
+    h += "</div></div>";
+  });
+  h += '<a class="lgp-t" href="/fiches/">Voir toutes les fiches TV</a>';
+  h += '<p class="lgp-a">Liens d\'affiliation : LG nous verse une commission sur les achats, sans surcoût pour vous.</p></section>';
+  h += '<h2>Notre sélection de TV 2026</h2><div class="list">';
+  ["lg-oled-evo-c6", "tcl-p7l", "tcl-c8l", "philips-oled811", "samsung-qn80h", "sony-bravia-6"].forEach(function (slug) {
+    var m = poolModels().find(function (model) { return model.slug === slug; });
+    if (m) h += '<a class="opt usage featured-tv" href="' + selectionFiche(m) + '">' +
+      '<img src="/images/tv/' + slug + '.webp" width="384" height="240" alt="" loading="lazy" decoding="async">' +
+      '<span><b>' + esc(m.c[0] + " " + m.c[1]) + '</b><small>' + esc(m.c[4]) + '</small></span></a>';
+  });
+  h += '</div>';
   h += '<div class="more"><a class="link" href="/classements-par-budget/" data-act="mode" data-v="rank">Classements par budget</a><a class="link" href="/comparateur/" data-act="mode" data-v="cmp">Comparateur</a><a class="link" href="/regler-sa-tele/">Réglages TV</a><a class="link" href="/guide-des-technologies/" data-act="mode" data-v="tech">Guide des technologies</a></div>';
-  h += '<p class="note" style="text-align:center">Nos conseils sont indépendants : aucun constructeur ne les finance. Certains liens sont des liens d\'affiliation (Partenaire Amazon, ElectroDepot, Joybuy) : ils nous rémunèrent sans surcoût pour vous.</p>';
+  h += '<p class="note" style="text-align:center">Nos conseils sont indépendants : aucune marque ne choisit les modèles recommandés. Certains liens sont des liens d\'affiliation (Partenaire Amazon, LG, ElectroDepot, Joybuy) : ils nous rémunèrent sans surcoût pour vous.</p>';
   return h;
 }
 
@@ -773,54 +818,77 @@ var BUDGETS = [
   {l: "Plus de 2 500 €", h: "Très haut de gamme"}
 ];
 var BSIZES = [
-  {l: "43 à 50 pouces", h: "Diagonale de 109 à 127 cm · environ 1,5 à 2 m du canapé", rep: 50, adj: 1},
-  {l: "55 pouces", h: "Diagonale de 140 cm · environ 2 à 2,5 m du canapé", rep: 55, adj: 0},
-  {l: "65 pouces", h: "Diagonale de 165 cm · environ 2,5 à 3 m du canapé", rep: 65, adj: 0},
-  {l: "75 pouces et plus", h: "Diagonale de 190 cm et plus · 3 m et plus du canapé", rep: 75, adj: -1}
-];
-var BUYREC = [
-  {tech: "LED ou QLED d'entrée de gamme", why: "Au meilleur prix, une image correcte pour regarder la télévision et les plateformes de streaming. Choisissez de préférence une pièce plutôt lumineuse.", picks: [["Hisense", "A6S", "2026", "LED", "Très abordable."], ["Samsung", "U7005H", "2026", "Crystal UHD", "Un prix serré pour un usage courant."], ["TCL", "P7L", "2026", "QLED", "Des couleurs plus vives pour un prix modéré."], ["Philips", "PUS8550", "2026", "QLED", "Ambilight 3 côtés à petit prix."]]},
-  {tech: "Mini LED ou QLED de milieu de gamme", why: "Plus lumineux et plus contrasté que l'entrée de gamme, ce qui convient à un salon éclairé en journée.", picks: [["TCL", "C7L", "2026", "Mini LED", "Très lumineux pour son prix."], ["Samsung", "M80H", "2026", "Mini LED", "Un Mini LED 144 Hz à un prix doux."], ["Philips", "The One PQS9001", "2026", "QLED", "Ambilight et 4 ports HDMI 2.1 à prix doux."]]},
-  {tech: "Mini LED", why: "Très lumineux, avec un bon contraste : le choix le plus sûr pour un salon éclairé et pour les films en HDR.", picks: [["Hisense", "U7S Pro", "2026", "Mini LED", "165 Hz, 4 ports HDMI 2.1, très complet."], ["Sony", "Bravia 5", "2025", "Mini LED", "Un traitement d'image naturel, apprécié pour les films."], ["Samsung", "QN80H", "2026", "Neo QLED", "Un Neo QLED lumineux et contrasté."]]},
-  {tech: "OLED", why: "Des noirs parfaits et un excellent contraste : idéal pour les films le soir et pour les consoles de jeu.", picks: [["LG", "OLED evo C6", "2026", "OLED", "Une référence pour le cinéma et le jeu."], ["Samsung", "S92H", "2026", "OLED", "Un OLED lumineux, bien adapté au salon."], ["Philips", "OLED811", "2026", "OLED", "Un OLED avec Ambilight, 165 Hz et 4 ports HDMI 2.1."]]},
-  {tech: "OLED haut de gamme", why: "Le meilleur de l'image : noirs parfaits, forte luminosité et finition soignée.", picks: [["LG", "OLED evo G6", "2026", "OLED", "Un OLED très lumineux, à la finition premium."], ["Samsung", "S95H", "2026", "OLED", "Le plus lumineux des OLED de la marque."], ["Philips", "OLED911", "2026", "OLED", "Ambilight 4 côtés et barre de son Bowers & Wilkins."]]}
+  {l: "42 à 43 pouces", h: "Diagonale de 107 à 109 cm · environ 1,5 m du canapé", rep: [42, 43]},
+  {l: "48 à 50 pouces", h: "Diagonale de 122 à 127 cm · environ 1,5 à 2 m du canapé", rep: [48, 50]},
+  {l: "55 pouces", h: "Diagonale de 140 cm · environ 2 à 2,5 m du canapé", rep: [55]},
+  {l: "65 pouces", h: "Diagonale de 165 cm · environ 2,5 à 3 m du canapé", rep: [65]},
+  {l: "75 à 77 pouces", h: "Diagonale de 190 à 196 cm · 3 m et plus du canapé", rep: [75, 77]},
+  {l: "83 pouces et plus", h: "Diagonale de 211 cm et plus · 3 m et plus du canapé", rep: [83, 85, 86, 98, 100]}
 ];
 var BTECHS = [
-  {k: "LED", pro: "Le moins cher ; fiable ; suffisant pour la télévision et le streaming.", con: "Noirs grisâtres et contraste limité ; image moins lumineuse ; mal à l'aise dans une pièce très claire.", l: "LED", h: "Le plus abordable, pour un usage courant", min: 0, max: 1, why: "Une technologie simple et économique : suffisante pour la télévision et le streaming dans une pièce lumineuse.",
-    byP: {0: [["Hisense", "A6S", "2026", "LED", "Très abordable."], ["Samsung", "U7005H", "2026", "Crystal UHD", "Un prix serré pour un usage courant."], ["TCL", "V6D", "2026", "LED", "Google TV à petit prix."]], 1: [["Samsung", "U8005H", "2026", "Crystal UHD", "Une image nette pour un budget serré."], ["Samsung", "U7005H", "2026", "Crystal UHD", "Un prix serré pour un usage courant."], ["TCL", "V6D", "2026", "LED", "Google TV à petit prix."]]}},
-  {k: "QLED", pro: "Couleurs plus vives que le LED ; bon rapport qualité/prix ; lumineux.", con: "Les noirs restent moins profonds qu'en OLED ; le contraste dépend du modèle.", l: "QLED", h: "Des couleurs vives, pour un prix modéré", min: 0, max: 2, why: "Des couleurs plus éclatantes que le LED classique, avec une bonne luminosité pour le salon.",
-    byP: {0: [["TCL", "P7L", "2026", "QLED", "Des couleurs plus vives pour un prix modéré."], ["Hisense", "A7S", "2026", "QLED", "Des couleurs vives à petit prix."], ["Hisense", "E7S", "2026", "QLED", "Polyvalent, avec des couleurs vives."], ["Philips", "PUS8550", "2026", "QLED", "Ambilight 3 côtés à petit prix."]], 1: [["Philips", "The One PQS9001", "2026", "QLED", "Ambilight et 4 ports HDMI 2.1 à prix doux."], ["Hisense", "E7S Pro", "2026", "QLED", "144 Hz natif, très bon pour le jeu."], ["Hisense", "E7S", "2026", "QLED", "Polyvalent, avec des couleurs vives."]], 2: [["Hisense", "E7S Pro", "2026", "QLED", "144 Hz natif, très bon pour le jeu."], ["Philips", "The One PQS9001", "2026", "QLED", "Ambilight et 4 ports HDMI 2.1 à prix doux."], ["TCL", "P7L", "2026", "QLED", "Des couleurs plus vives pour un prix modéré."]]}},
-  {k: "Mini LED", pro: "Très lumineux (idéal en salon éclairé) ; très bon contraste ; excellent en HDR.", con: "Léger halo autour des objets clairs sur fond noir ; plus cher que le QLED ; noirs un peu moins parfaits qu'en OLED.", l: "Mini LED", h: "Très lumineux, idéal en pièce éclairée", min: 1, max: 4, why: "Un rétroéclairage très lumineux et précis : le choix le plus sûr pour un salon éclairé et pour les films en HDR.",
-    byP: {1: [["Samsung", "M80H", "2026", "Mini LED", "Un Mini LED 144 Hz à un prix doux."], ["Hisense", "U7SE", "2026", "Mini LED", "Mini LED 144 Hz, très lumineux."], ["TCL", "C7L", "2026", "Mini LED", "Très lumineux pour son prix."]], 2: [["Hisense", "U7S Pro", "2026", "Mini LED", "165 Hz, 4 ports HDMI 2.1, très complet."], ["TCL", "C7L", "2026", "Mini LED", "Très lumineux pour son prix."], ["Sony", "Bravia 5", "2025", "Mini LED", "Un traitement d'image naturel, apprécié pour les films."]], 3: [["Samsung", "QN80H", "2026", "Neo QLED", "Un Neo QLED lumineux et contrasté."], ["Sony", "Bravia 5", "2025", "Mini LED", "Un traitement d'image naturel, apprécié pour les films."], ["Hisense", "U7S Pro", "2026", "Mini LED", "165 Hz, 4 ports HDMI 2.1, très complet."]], 4: [["Sony", "Bravia 7 II", "2026", "True RGB Mini LED", "Un rendu des couleurs très naturel."], ["Samsung", "QN80H", "2026", "Neo QLED", "Un Neo QLED lumineux et contrasté."], ["Panasonic", "W95C", "2026", "QD Mini LED", "Un Mini LED orienté cinéma."]]}},
-  {k: "OLED", pro: "Noirs parfaits et contraste infini ; très bons angles de vue ; idéal pour les films le soir et pour les consoles.", con: "Moins lumineux en pièce très claire ; plus cher ; risque de marques à très long terme avec des images fixes.", l: "OLED", h: "Des noirs parfaits, idéal le soir et pour les consoles", min: 3, max: 4, why: "Des noirs parfaits et un excellent contraste : idéal pour les films le soir et pour les consoles de jeu.",
-    byP: {3: [["LG", "OLED evo C6", "2026", "OLED", "Une référence pour le cinéma et le jeu."], ["Philips", "OLED811", "2026", "OLED", "Un OLED avec Ambilight, 165 Hz et 4 ports HDMI 2.1."], ["Panasonic", "Z90B", "2025", "OLED", "Un OLED orienté cinéma, à l'image soignée."]], 4: [["LG", "OLED evo G6", "2026", "OLED", "Un OLED très lumineux, à la finition premium."], ["Philips", "OLED911", "2026", "OLED", "Ambilight 4 côtés et barre de son Bowers & Wilkins."], ["Panasonic", "Z95B", "2025", "OLED", "Un OLED cinéma haut de gamme, à la finition soignée."]]}}
+  {k: "LED", pro: "Le moins cher ; fiable ; suffisant pour la télévision et le streaming.", con: "Noirs grisâtres et contraste limité ; image moins lumineuse ; mal à l'aise dans une pièce très claire.", l: "LED", h: "Le plus abordable, pour un usage courant", why: "Une technologie simple et économique : suffisante pour la télévision et le streaming dans une pièce lumineuse."},
+  {k: "QLED", pro: "Couleurs plus vives que le LED ; bon rapport qualité/prix ; lumineux.", con: "Les noirs restent moins profonds qu'en OLED ; le contraste dépend du modèle.", l: "QLED", h: "Des couleurs vives, pour un prix modéré", why: "Des couleurs plus éclatantes que le LED classique, avec une bonne luminosité pour le salon."},
+  {k: "Mini LED", pro: "Très lumineux (idéal en salon éclairé) ; très bon contraste ; excellent en HDR.", con: "Léger halo autour des objets clairs sur fond noir ; plus cher que le QLED ; noirs un peu moins parfaits qu'en OLED.", l: "Mini LED", h: "Très lumineux, idéal en pièce éclairée", why: "Un rétroéclairage très lumineux et précis : le choix le plus sûr pour un salon éclairé et pour les films en HDR."},
+  {k: "OLED", pro: "Noirs parfaits et contraste infini ; très bons angles de vue ; idéal pour les films le soir et pour les consoles.", con: "Moins lumineux en pièce très claire ; plus cher ; risque de marques à très long terme avec des images fixes.", l: "OLED", h: "Des noirs parfaits, idéal le soir et pour les consoles", why: "Des noirs parfaits et un excellent contraste : idéal pour les films le soir et pour les consoles de jeu."}
 ];
 var AFF_TAG = "antho24kb-21";
 var ED_ID = "23326676";
 function edLink(dest) { return "https://track.effiliation.com/servlet/effi.redir?id_compteur=" + ED_ID + "&url=" + encodeURIComponent(dest); }
-/* Correspondances exactes (même marque, même référence) relevées sur electrodepot.fr le 26/10/2026. */
+/* Correspondances exactes (même marque, même référence) contrôlées sur electrodepot.fr le 22/12/2026. */
 var ED_OFFERS = {
   "Hisense E7S": {65: "qled-hisense-65e7s", 85: "qled-hisense-85e7s"},
-  "Hisense U7SE": {65: "mini-led-hisense-65u7se-144hz"},
+  "Hisense U7SE": {65: "mini-led-hisense-65uled7s-144hz"},
   "Hisense E8S": {75: "mini-led-hisense-75e8s"},
-  "Hisense U7Q Pro": {55: "mini-led-hisense-55u7q-pro-165hz", 65: "mini-led-hisense-65u7q-pro"},
-  "Hisense E7Q": {98: "qled-hisense-98e7q-144hz"},
-  "Samsung U9005H": {98: "led-samsung-98u9005h"}
+  "Philips OLED761": {55: "oled-philips-55oled761-ambilight"},
+  "Samsung U9005H": {98: "led-samsung-98u9005h"},
+  "LG NanoCell NU8E": {50: "led-lg-50nu8e0b3"},
+  "Hisense A5S": {40: "qled-hisense-40a5s", 50: "qled-hisense-50a5s"}
 };
-var ED_NOTE = " Nous touchons aussi une commission sur les achats faits via nos liens ElectroDepot et Joybuy, sans surcoût pour vous.";
-/* Joybuy (Awin) : un lien par modèle relevé sur joybuy.fr ; size = taille de la page liée. */
+var ED_NOTE = " Nous touchons aussi une commission sur les achats faits via nos liens LG, ElectroDepot et Joybuy, sans surcoût pour vous.";
+/* Joybuy (Awin) : un lien par modèle et par taille, contrôlé sur joybuy.fr ; plusieurs tailles = liste. */
 var JOY_MID = "123928", JOY_AFF = "3131233";
 function joyLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + JOY_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
 var JOY_URL = {
   "TCL C7L": {size: 55, url: "https://www.joybuy.fr/dp/tcl-55c7l-tv-mini-led-4k/100010190035406?requestIdentity=searchCategory"},
-  "LG OLED evo C6": {size: 55, url: "https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory"},
-  "Hisense E7S": {size: 55, url: "https://www.joybuy.fr/dp/100021675602870?requestIdentity=searchCategory&ref_sku=100013085103971"},
-  "Hisense E7S Pro": {size: 55, url: "https://www.joybuy.fr/dp/hisense-55e7s-pro-tv-qled-55/102261287?requestIdentity=searchCategory"},
-  "Samsung QN80H": {size: 55, url: "https://www.joybuy.fr/dp/100022485860245?requestIdentity=searchCategory&ref_sku=100022485859277"},
-  "Samsung M80H": {size: 55, url: "https://www.joybuy.fr/dp/samsung-55m80h-tv-2026-55-mini/100022160154948?requestIdentity=searchCategory"},
-  "Hisense U7SE": {size: 55, url: "https://www.joybuy.fr/dp/100013075140959?requestIdentity=searchCategory&ref_sku=100013265201898"}
+  "LG OLED evo C6": [{size: 55, url: "https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory"}, {size: 65, url: "https://www.joybuy.fr/dp/lg-oled65c6-tv-65-164-cm/100032085224326"}],
+  "Samsung M80H": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55m80h-tv-2026-55-mini/100022160154948?requestIdentity=searchCategory"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65m80h-tv-2026-65-mini/100022175052424"}],
+  "Hisense U7SE": {size: 65, url: "https://www.joybuy.fr/dp/hisense-65u7se-65-pouces-miniled-smart/100013265201898"},
+  "Samsung QN80H": {size: 75, url: "https://www.joybuy.fr/dp/samsung-75qn80h-tv-75-neo-qled/100022175058764"},
+  "Philips PQS8501": {size: 43, url: "https://www.joybuy.fr/dp/philips-43pqs8501-tv-qled-uhd-2026/100028081234400"},
+  "Samsung The Frame": [{size: 43, url: "https://www.joybuy.fr/dp/samsung-43ls03he-tv-the-frame-2026/100038705204590"}, {size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03h-tv-the-frame-2026/100016240002460"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03ha-2026-tv-the-frame/100028081129555"}],
+  "Samsung The Frame Pro": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55ls03hw-tv-the-frame-pro/100022180043394"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65ls03hw-the-frame-pro-2026/100028071478292"}],
+  "LG NanoCell NU80": [{size: 55, url: "https://www.joybuy.fr/dp/lg%C2%A055nu800-tv-led-uhd-2026-55/100015735226256"}, {size: 85, url: "https://www.joybuy.fr/dp/lg%C2%A085nu800-tv-led-uhd%C2%A02026-85-215/100015730194861?requestIdentity=searchCategory"}],
+  "LG NanoCell NU85": [{size: 65, url: "https://www.joybuy.fr/dp/lg%C2%A065nu850-tv-led-uhd-2026-65/100015730214849"}, {size: 75, url: "https://www.joybuy.fr/dp/lg-75nu850-2026-75-189-cm/100021020179364?requestIdentity=searchCategory"}],
+  "Samsung U8005H": [{size: 43, url: "https://www.joybuy.fr/dp/samsung-43u8072h-tv-43-led-4k/100022160170107"}, {size: 50, url: "https://www.joybuy.fr/dp/samsung-50u8072h-tv-50-led-uhd/100022175059522"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65u8072h-tv-65-led-4k/100022175048718"}, {size: 75, url: "https://www.joybuy.fr/dp/samsung-75u8072h-tv-75-led-4k/100015735141331"}],
+  "Samsung M70H": [{size: 43, url: "https://www.joybuy.fr/dp/samsung-43m70h-tv-mini-led-2026/100021020183753"}, {size: 50, url: "https://www.joybuy.fr/dp/samsung-tu50m70h-2026-tv-mini-led/100028081127821"}, {size: 55, url: "https://www.joybuy.fr/dp/samsung-55m70h-tv-mini-led-4k/100015970096414"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung%2065m70h-2026-tv-mini-led-4k%2065/100015590004587"}],
+  "Hisense A6S": [{size: 65, url: "https://www.joybuy.fr/dp/hisense-65a6s-t%C3%A9l%C3%A9viseur-qled-4k-uhd/102263704"}],
+  "Hisense E7S": [{size: 65, url: "https://www.joybuy.fr/dp/hisense-65e7s-65-smart-tv-4k/100021715068888"}, {size: 75, url: "https://www.joybuy.fr/dp/hisense-75e7s-75-pouces-4k-ultra/100013085103971"}],
+  "Samsung Q7F": [{size: 65, url: "https://www.joybuy.fr/dp/samsung-qe65q7faau-t%C3%A9l%C3%A9viseur-qled-4k-ultra/102461940"}],
+  "Samsung R85H": [{size: 55, url: "https://www.joybuy.fr/dp/samsung-55r85h-tv-55-138-cm/100017725347488"}, {size: 65, url: "https://www.joybuy.fr/dp/samsung-65r85h-tv-65-163-cm/100017725346629"}, {size: 75, url: "https://www.joybuy.fr/dp/samsung-75r85h-tv-75-189-cm/100017725337296"}],
+  "Samsung R95H": [{size: 65, url: "https://www.joybuy.fr/dp/samsung-65r95h-2026-tv-65-163/100033460486751"}],
+  "Samsung S99H": [{size: 65, url: "https://www.joybuy.fr/dp/samsung-65s99h-tv-65-oled-2026/100019900195593"}],
+  "LG MRGB87": [{size: 55, url: "https://www.joybuy.fr/dp/lg-55mrgb87-mini-rgb-evo-4k/100030890439752"}],
+  "Sony Bravia 3": [{size: 43, url: "https://www.joybuy.fr/dp/sony-bravia-k43s3-43-4k-led/10518429"}, {size: 55, url: "https://www.joybuy.fr/dp/sony-bravia-k55s3-55-4k-led/10518399"}, {size: 65, url: "https://www.joybuy.fr/dp/sony-bravia-k65s3-tv-connect%C3%A9e-led/10518146"}, {size: 75, url: "https://www.joybuy.fr/dp/sony-bravia-k75s3-75-4k-led/10518449"}, {size: 85, url: "https://www.joybuy.fr/dp/sony-bravia-3-k85s32bpcei-85-tv/10518062"}],
+  "Sony Bravia 5": [{size: 55, url: "https://www.joybuy.fr/dp/sony-bravia-k55xr5-55-4k-mini/10518457"}, {size: 65, url: "https://www.joybuy.fr/dp/sony-bravia-k65xr5-65-4k-mini/10518130"}, {size: 75, url: "https://www.joybuy.fr/dp/sony-bravia-k75xr5-75-4k-mini/10517982"}]
 };
-function joyFor(c) { return JOY_URL[c[0] + " " + c[1]] || null; }
+/* LG France (Awin, annonceur 29611) : pages produit lg.com/fr contrôlées le 23/12/2026. vente = LG vend la référence en direct ;
+   sinon la page présente le produit. Liste complète des TV LG du site : tools/data/liens-lg.json. */
+var LG_MID = "29611";
+function lgLink(dest) { return "https://www.awin1.com/cread.php?awinmid=" + LG_MID + "&awinaffid=" + JOY_AFF + "&ued=" + encodeURIComponent(dest); }
+var LG_URL = {
+  "LG MRGB88": [{size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/mini-rgb-evo/65mrgb88b6b/", vente: true}, {size: 75, url: "https://www.lg.com/fr/tv-barres-de-son/mini-rgb-evo/75mrgb88b6b/", vente: true}],
+  "LG MRGB96": [{size: 86, url: "https://www.lg.com/fr/tv-barres-de-son/micro-rgb-evo/lg-86mrgb96b6b/", vente: true}, {size: 100, url: "https://www.lg.com/fr/tv-barres-de-son/micro-rgb-evo/lg-100mrgb96b6/", vente: true}],
+  "LG OLED evo W6": [{size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77w69la/", vente: true}],
+  "LG OLED B6": [{size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled48b65la/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled55b65la/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled65b65la/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled77b65la/", vente: true}, {size: 83, url: "https://www.lg.com/fr/tv-barres-de-son/oled/lg-oled83b65la/", vente: true}],
+  "LG OLED evo C6": [{size: 42, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled42c66lb/", vente: true}, {size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled48c66lb/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled55c66lb/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled65c66lb/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77c66lb/", vente: true}, {size: 83, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled83c66lb/", vente: true}],
+  "LG OLED evo G6": [{size: 48, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled48g66ls/", vente: true}, {size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled55g66ls/", vente: true}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/oled65g66ls/", vente: true}, {size: 77, url: "https://www.lg.com/fr/tv-barres-de-son/oled-evo/lg-oled77g64lw/", vente: true}],
+  "LG QNED70": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-55qned70b6c/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned/lg-65qned70b6c/"}],
+  "LG QNED82": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned82b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned82b6b/"}],
+  "LG QNED86": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned86b6b/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned86b6b/"}],
+  "LG QNED93": [{size: 55, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-55qned93b6a/"}, {size: 65, url: "https://www.lg.com/fr/tv-barres-de-son/qned-evo/lg-65qned93b6a/"}]
+};
+function lgFor(c, sz) { return (LG_URL[c[0] + " " + c[1]] || []).filter(function (o) { return o.size === sz; })[0] || null; }
+function joyFor(c, sz) { return [].concat(JOY_URL[c[0] + " " + c[1]] || []).filter(function (o) { return o.size === sz; })[0] || null; }
 function edFor(c, sz) {
   var o = ED_OFFERS[c[0] + " " + c[1]];
   if (!o) return null;
@@ -829,73 +897,41 @@ function edFor(c, sz) {
   else if (sz >= 75) { for (i = 0; i < sizes.length; i++) if (sizes[i] >= 75) { pick = sizes[i]; break; } }
   return pick ? {url: "https://www.electrodepot.fr/" + o[pick] + ".html", size: pick} : null;
 }
-var ED_CAT = "https://www.electrodepot.fr/tv-image-son/television.html";
-var ED_OTHERS = [["Hisense",40,"40A5S","QLED","qled-hisense-40a5s"],["Philips",40,"40PFS6040","LED HD","led-philips-40pfs6050"],["TCL",43,"43S4K","QLED","qled-tcl-43s4ka"],["Hisense",50,"50A5S","QLED","qled-hisense-50a5s"],["Lg",50,"50UR78","UHD 4K","led-lg-50ua73006"],["Samsung",50,"50U7005F","UHD 4K","led-samsung-50u7005f"],["Philips",55,"55PUS8401","QLED","qled-philips-55pqs8501-ambilight"],["Samsung",55,"55U7005F","UHD 4K","led-samsung-55u7005f"],["Samsung",55,"55M73H","MINILED","mini-led-samsung-55m73h"],["TCL",55,"55P8K PRO","MINILED","mini-led-tcl-55p8k-pro"],["TCL",55,"55P6B","UHD 4K","led-tcl-55p6b"],["TCL",55,"55QD780","QLED","qled-tcl-55qd780"],["Philips",65,"65PUS8401","QLED","qled-philips-65pqs8501-ambilight"],["Samsung",65,"65U7005F","UHD 4K","led-samsung-65u7005f"],["Samsung",65,"65M73H","MINILED","mini-led-samsung-65m73h"],["TCL",65,"65MQLED PRO","MINILED","mini-led-tcl-65mqledpro"],["TCL",65,"65P8K PRO","MINILED","mini-led-tcl-65p8k-pro"],["Samsung",75,"75U7005F","UHD 4K","led-samsung-75u7005f"],["Samsung",75,"75M73H","Miniled","mini-led-samsung-75m73h"],["TCL",75,"75P71K","QLED","qled-tcl-75p71k"],["TCL",75,"75QD780","QLED","qled-tcl-75qd780"],["Samsung",85,"85U7005F","UHD 4K","led-samsung-85u7005f"],["Samsung",85,"85M73H","MINILED","mini-led-samsung-85m73h"],["TCL",85,"85P8K PRO","MINILED","mini-led-tcl-85p8l"],["TCL",85,"85MQLED75K","MINILED","mini-led-tcl-85mqled75k"],["TCL",98,"98MQLED75K","MINILED","mini-led-tcl-98mqled75k"]];
-function edOthers(sz) {
-  var lo = sz <= 50 ? 40 : sz, hi = sz <= 50 ? 50 : sz >= 75 ? 999 : sz;
-  var l = ED_OTHERS.filter(function (r) { return r[1] >= lo && r[1] <= hi; });
-  if (!l.length) return "";
-  var h = '<details class="edmore"><summary><span class="st"><b>Autres téléviseurs</b><small>' + l.length + ' modèles non testés par nous</small></span><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="78" height="22" loading="lazy"></span><span class="chev" aria-hidden="true">›</span></summary>' +
-    '<p class="note">Des modèles que nous n\'avons pas testés : nous ne les notons pas. Vérifiez les caractéristiques avant d\'acheter.</p>';
-  l.forEach(function (r) {
-    h += '<a class="edrow" href="' + edLink("https://www.electrodepot.fr/" + r[4] + ".html") + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="' + esc(r[0] + " " + r[2]) + '"><span class="n"><b>' + esc(r[0] + " " + r[2]) + "</b>" + r[1] + " pouces · " + esc(r[3]) + '</span><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="56" height="16" loading="lazy"></span></a>';
-  });
-  return h + "</details>";
-}
-/* Joybuy : autres tailles et modèles relevés sur joybuy.fr (non notés). [marque, taille, réf., techno, URL] */
-var JOY_OTHERS = [
-  ["TCL", 50, "50P61K", "LED 4K", "https://www.joybuy.fr/dp/tcl-50p61k-smart-tv-50-pouces/10251751?requestIdentity=searchCategory"],
-  ["Samsung", 50, "50M70H", "Mini LED", "https://www.joybuy.fr/dp/samsung-50m70h-2026-tv-mini-led/100015715400205?requestIdentity=searchCategory"],
-  ["Philips", 43, "43PUS8001", "LED UHD", "https://www.joybuy.fr/dp/philips-43pus800112-tv-led-uhd-2026/100015570066813?requestIdentity=searchCategory"],
-  ["Samsung", 43, "43M70H", "Mini LED", "https://www.joybuy.fr/dp/samsung-43m70h-tv-mini-led-2026/100021020183753?requestIdentity=searchCategory"],
-  ["Samsung", 43, "43U8072H", "Crystal UHD", "https://www.joybuy.fr/dp/samsung-43u8072h-tv-43-led-4k/100022160170107?requestIdentity=searchCategory"],
-  ["Sony", 43, "Bravia K43S3", "LED 4K", "https://www.joybuy.fr/dp/sony-bravia-k43s3-43-4k-led/10518429?requestIdentity=searchCategory"],
-  ["Samsung", 43, "43LS03 The Frame", "QLED", "https://www.joybuy.fr/dp/samsung-43ls03-the-frame-2025-smart/10501045?requestIdentity=searchCategory"],
-  ["LG", 55, "55NU800", "", "https://www.joybuy.fr/dp/100015735226256?requestIdentity=searchCategory&ref_sku=100015730214849"],
-  ["Hisense", 65, "65U7SE", "Mini LED", "https://www.joybuy.fr/dp/100013265201898?requestIdentity=searchCategory&ref_sku=100013265201898"],
-  ["Samsung", 65, "65QN80H", "Neo QLED", "https://www.joybuy.fr/dp/100022485859277?requestIdentity=searchCategory&ref_sku=100022485859277"],
-  ["Hisense", 75, "75E7S", "QLED", "https://www.joybuy.fr/dp/100013085103971?requestIdentity=searchCategory&ref_sku=100013085103971"],
-  ["Samsung", 75, "75QN80H", "Neo QLED", "https://www.joybuy.fr/dp/100022175058764?requestIdentity=searchCategory&ref_sku=100022485859277"],
-  ["Hisense", 100, "100E7S Pro", "QLED", "https://www.joybuy.fr/dp/100021725948797?requestIdentity=searchCategory&ref_sku=102261287"]
-];
-function joyOthers(sz) {
-  var lo = sz <= 50 ? 40 : sz, hi = sz <= 50 ? 50 : sz >= 75 ? 999 : sz;
-  var l = JOY_OTHERS.filter(function (r) { return r[1] >= lo && r[1] <= hi; });
-  if (!l.length) return "";
-  var h = '<details class="edmore"><summary><span class="st"><b>Plus de choix chez Joybuy</b><small>' + l.length + ' modèle' + (l.length > 1 ? "s" : "") + ' non noté' + (l.length > 1 ? "s" : "") + ' par nous</small></span><span class="lg"><img src="/joybuy-logo.png" alt="Joybuy" width="74" height="20" loading="lazy"></span><span class="chev" aria-hidden="true">›</span></summary>' +
-    '<p class="note">Des modèles ou des tailles que nous ne notons pas. Vérifiez les caractéristiques avant d\'acheter.</p>';
-  l.forEach(function (r) {
-    h += '<a class="edrow" href="' + joyLink(r[4]) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="' + esc(r[0] + " " + r[2]) + '"><span class="n"><b>' + esc(r[0] + " " + r[2]) + "</b>" + r[1] + " pouces" + (r[3] ? " · " + esc(r[3]) : "") + '</span><span class="lg"><img src="/joybuy-logo.png" alt="Joybuy" width="74" height="20" loading="lazy"></span></a>';
-  });
-  return h + "</details>";
-}
-function edBanner() {
-  return '<a class="edban" href="' + edLink(ED_CAT) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="rayon television"><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="96" height="27" loading="lazy"></span><span class="tx"><b>Comparez avec d\'autres prix</b><span>Des télés d\'entrée de gamme</span></span><span class="chev" aria-hidden="true">›</span></a>';
-}
 /* Liens Amazon directs (un lien par modèle, le client choisit la taille sur Amazon). Sans entrée : recherche Amazon. */
 var AMZ_ASIN = {
+  "Samsung S85H": {48: "B0HG14XGPN", 55: "B0H11G7S2Z", 65: "B0H11W671R"},
+  "Philips The One PQS9001": {43: "B0H348S8K9", 50: "B0H34584MG", 55: "B0H347B1NZ", 65: "B0H3487VT1", 75: "B0H349MZPB"},
+  "Philips PQS8501": {43: "B0H34CSSWZ", 55: "B0H349PF2F", 65: "B0H342Q8L5", 85: "B0H344MPTN"},
   "Hisense A6S": "B0GJFVQDWB",
   "Hisense E7S": "B0GNDPWJV8",
   "Hisense E7S Pro": "B0GR7DTKP8",
-  "Hisense U7SE": "B0GKPTBTNP",
-  "LG OLED evo C6": "B0GYQ4CYGZ",
+  "Hisense U7SE": {55: "B0GKPVQ86Z"},
+  "Hisense U7S Pro": {65: "B0GT2HY84T"},
+  "Sony Bravia 6": {48: "B0HD8R1N66", 55: "B0HD8TJTZH", 65: "B0HD87B246"},
+  "TCL C8L": {55: "B0GTZS35X6", 65: "B0GTZLF677", 85: "B0GTZRP159", 98: "B0GTZQ77RW"},
+  "TCL P7L": {65: "B0HW1LBBQZ"},
+  "LG OLED evo C6": {55: "B0H3M9CQC2", 65: "B0H3MN2ZLX"},
   "LG OLED evo G6": "B0H374GQDY",
+  "Philips OLED811": {42: "B0H34C126Y", 48: "B0H348VJ73", 55: "B0H346SZ5J", 65: "B0H3447C68", 77: "B0H349ZT9L"},
   "Panasonic W95C": {55: "B0H8SBRRSB", 65: "B0H8SH5KNN", 75: "B0H8SGS77R", 86: "B0H8SQFG1F"},
   "Sony Bravia 7 II": {55: "B0H2JXW744", 65: "B0H2JSJ8QM", 75: "B0H2JZD8HX", 85: "B0H2K25NJ4"},
   "Samsung M80H": "B0H335S6NL",
-  "Samsung QN80H": "B0GKGG7P9B",
-  "Samsung S95H": "B0GKB89PMD"
+  "Samsung QN80H": {55: "B0GKGL31MC"},
+  "Samsung S95H": {48: "B0GKB89PMD", 55: "B0H83DJHF2", 65: "B0GL39VP48", 77: "B0GHS8C7LV"},
+  "Samsung QN70H": {43: "B0H11F4MXN", 50: "B0H11JV3RV", 55: "B0H11GBZBS", 65: "B0H11G6996", 75: "B0H11FVQGK", 85: "B0H11GML8G"},
+  "TCL RM7L": {75: "B0GZZZVN8B", 85: "B0H113DL5W", 98: "B0GZZYN4VR"},
+  "Philips PQS8601": {75: "B0H349RFD3"},
+  "LG QNED70": {55: "B0H1N8Y6RV"},
+  "Philips OLED761": {65: "B0H347WKC7"}
 };
+/* Modèles absents d'Amazon : aucun bouton Amazon. */
+var SANS_AMAZON = ["TCL C7L"];
 function amzUrl(c, sz) {
+  if (SANS_AMAZON.indexOf(c[0] + " " + c[1]) >= 0) return "";
   var a = AMZ_ASIN[c[0] + " " + c[1]];
-  if (a && typeof a === "object") a = a[sz]; /* un lien par taille quand on les a ; sinon recherche */
+  a = a && typeof a === "object" ? a[sz] : null; /* lien direct uniquement si la diagonale est connue */
   var u = a ? "https://www.amazon.fr/dp/" + a : "https://www.amazon.fr/s?k=" + encodeURIComponent(c[0] + " " + c[1] + " " + sz + " pouces");
   return u + (u.indexOf("?") < 0 ? "?" : "&") + "tag=" + AFF_TAG;
-}
-function buyLink(c) {
-  var sz = BSIZES[state.bsize] ? BSIZES[state.bsize].rep : 55;
-  var u = amzUrl(c, sz);
-  return '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(c[0] + " " + c[1]) + '">Acheter</a>';
 }
 var CONSOLES = [
   {k: "PS5", l: "PlayStation 5", h: "4K jusqu'à 120 Hz"},
@@ -903,24 +939,76 @@ var CONSOLES = [
   {k: "Switch", l: "Nintendo Switch", h: "60 Hz suffisent"}
 ];
 var CATNAME = {oled: "OLED", mini: "Mini LED", qled: "QLED", led: "LED"};
-var LOW60 = ["Hisense A6S", "Samsung U7005H", "Samsung U8005H", "TCL V6D", "TCL P7L", "Hisense A7S", "Hisense E7S", "Samsung M70H"];
-function gamerPicks(pw, techKey) {
-  var pool = poolModels().filter(function (m) { return LOW60.indexOf(m.c[0] + " " + m.c[1]) < 0; });
-  function dist(m) { return Math.abs(m.p - pw) * 2 + (m.p > pw ? 1 : 0); }
-  var sorted = pool.slice().sort(function (a, b) { return dist(a) - dist(b) || (a.k < b.k ? -1 : 1); });
-  var out = [], note = "";
-  var want = techKey ? sorted.filter(function (m) { return CATNAME[catOf(m.c[3])] === techKey; }) : sorted;
-  want.slice(0, 3).forEach(function (m) { out.push(m); });
-  if (techKey && out.length < 3) {
-    note = "Peu de " + techKey + " à 120 Hz ou plus dans notre sélection : nous avons complété avec d'autres technologies.";
-    sorted.forEach(function (m) { if (out.length < 3 && out.indexOf(m) < 0) out.push(m); });
-  }
-  var minP = Math.min.apply(null, out.map(function (m) { return m.p; }));
-  if (!note && minP > pw) note = "Pour jouer en 4K 120 Hz, il faut viser un peu plus haut que votre budget : voici les modèles 120 Hz les plus accessibles.";
-  return {picks: out.map(function (m) { return m.c; }), note: note};
+/* Règle du 26/12/2026 : une TV n'est proposée que dans une taille qui a un lien direct vers sa page de vente
+   (référence et diagonale exactes). Une recherche Amazon ou une page de présentation LG ne compte pas. */
+function amzDirect(c, sz) {
+  var a = AMZ_ASIN[c[0] + " " + c[1]];
+  return a && typeof a === "object" && a[sz] ? amzUrl(c, sz) : "";
+}
+function directLinks(c, sz) {
+  var lg = lgFor(c, sz), jy = joyFor(c, sz), ed = edFor(c, sz), am = amzDirect(c, sz), l = [];
+  if (lg && lg.vente) l.push(lgLink(lg.url));
+  if (jy) l.push(joyLink(jy.url));
+  if (ed && ed.size === sz) l.push(edLink(ed.url));
+  if (am) l.push(am);
+  return l;
+}
+function directSizes(m) { return m.sizes.filter(function (sz) { return directLinks(m.c, sz).length > 0; }); }
+/* taille montrée quand le visiteur n'en a pas choisi : 55, sinon 65, sinon la première en vente */
+function mainSize(m) { var d = directSizes(m); return d.indexOf(55) >= 0 ? 55 : d.indexOf(65) >= 0 ? 65 : d[0] || null; }
+function recommendations(budget, sizes, tech, gaming) {
+  var available = [];
+  poolModels().forEach(function (m) {
+    if (gaming && !m.gaming) return;
+    var size = directSizes(m).filter(function (sz) { return sizes.indexOf(sz) >= 0; })[0];
+    if (size) available.push({m: m, size: size, p: m.tiers[size] != null ? m.tiers[size] : m.p});
+  });
+  var matching = tech ? available.filter(function (o) { return CATNAME[catOf(o.m.c[3])] === tech; }) : available;
+  function distance(o) { return Math.abs(o.p - budget) * 2 + (o.p > budget ? 1 : 0); }
+  var tri = matching.slice().sort(function (a, b) { return distance(a) - distance(b); });
+  /* le budget d'abord ; sans technologie choisie, on varie OLED, Mini LED et QLED à budget égal (demande d'Antho, 26/12/2026) */
+  var picks = [];
+  function ajoute(o) { if (o && picks.length < 3 && picks.indexOf(o) < 0) picks.push(o); }
+  [tri.filter(function (o) { return o.p === budget; }), tri].forEach(function (liste) {
+    if (!tech) ["OLED", "Mini LED", "QLED"].forEach(function (t) {
+      var deTech = function (o) { return CATNAME[catOf(o.m.c[3])] === t; };
+      if (!picks.some(deTech)) ajoute(liste.filter(deTech)[0]);
+    });
+    liste.forEach(ajoute);
+  });
+  picks = picks.slice(0, 3).sort(function (a, b) { return distance(a) - distance(b); });
+  return {
+    picks: picks,
+    outsideBudget: picks.some(function (o) { return o.p !== budget; })
+  };
 }
 function buyBack() {
   return '<button class="link" data-act="bback" type="button">‹ Retour</button>';
+}
+/* comparatif court des TV proposées : les bases seulement (demande d'Antho, 26/12/2026) */
+function miniCmp(picks) {
+  if (picks.length < 2) return "";
+  var h = '<div class="row-actions"><button class="btn" type="button" data-act="cmp3" aria-expanded="' + !!state.cmp3 + '">' + (state.cmp3 ? "Masquer la comparaison" : "Comparer ces " + picks.length + " TV") + "</button></div>";
+  if (!state.cmp3) return h;
+  if (CMPF === null) loadCmpf();
+  if (!CMPF) return h + '<p class="note" role="status">' + (CMPF === false ? "Les caractéristiques n'ont pas pu être chargées. Réessayez dans un instant." : "Chargement des caractéristiques…") + "</p>";
+  function d(o) { return CMPF[selectionFiche(selectedModel(o.m.c))] || null; }
+  function row(label, fn) { var v = picks.map(fn); if (v.every(function (x) { return x === NC; })) return ""; return "<tr><th>" + label + "</th>" + v.map(function (x) { return "<td>" + x + "</td>"; }).join("") + "</tr>"; }
+  function tx(k, i) { return function (o) { var x = d(o), y = CMPD[o.m.c[0] + " " + o.m.c[1]]; return x && x[k] ? esc(x[k]) : y && i != null ? esc(y[i]) : NC; }; }
+  function yn(k) { return function (o) { var x = d(o), v = x && x[k]; return v === true ? "Oui" : v === false ? "Non" : v === "dalle" ? "Non (60 Hz)" : typeof v === "string" ? esc(v) : NC; }; }
+  h += '<table class="cmp"><thead><tr><th></th>' + picks.map(function (o) { return "<th>" + esc(o.m.c[0] + " " + o.m.c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>";
+  h += row("Taille", function (o) { return o.size + "″"; });
+  h += row("Écran", function (o) { return esc(o.m.c[3]); });
+  h += row("Note", function (o) { var v = scoreOf(o.m.c); return v != null ? "<b>" + fr1(v) + "</b>/10" : NC; });
+  h += row("Fréquence", tx("hz", 0));
+  h += row("4K 120 Hz", yn("k120"));
+  h += row("Dolby Vision", yn("dv"));
+  function court(fn) { return function (o) { return fn(o).split(" · ")[0]; }; } /* l'essentiel, le détail est sur la fiche */
+  h += row("HDMI", court(tx("hdmi", 1)));
+  h += row("Son", court(tx("son", 2)));
+  h += row("Système", tx("os", null));
+  h += row("", function (o) { var u = directLinks(o.m.c, o.size)[0]; return u ? '<a class="buy" href="' + u.replace(/&/g, "&amp;") + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-size="' + o.size + '" data-l="' + esc(o.m.c[0] + " " + o.m.c[1]) + '">Voir</a>' : NC; });
+  return h + '</tbody></table><p class="note">Valeurs issues de nos fiches techniques. « Non communiqué » : donnée absente de la fiche officielle.</p>';
 }
 function renderBuy() {
   bars[4].hidden = true;
@@ -961,45 +1049,30 @@ function renderBuy() {
   } else if (st === 3) {
     h += buyBack() + "<h2>Une technologie en particulier ?</h2>";
     h += '<div class="list">';
-    h += '<button class="opt usage" type="button" data-act="btech" data-v=""><b>Je ne sais pas, conseillez-moi</b><small>Nous choisissons la meilleure technologie pour vous</small></button>';
-    BTECHS.forEach(function (b) {
+    h += '<button class="opt usage" type="button" data-act="btech" data-v=""><b>Je ne sais pas, conseillez-moi</b><small>Les meilleurs choix pour votre budget, toutes technologies</small></button>';
+    BTECHS.filter(function (b) { /* OLED, Mini LED et QLED toujours proposées ; LED seulement si un modèle est en vente */
+      return b.k !== "LED" || recommendations(state.budget, BSIZES[state.bsize].rep, b.k, (state.bgame || []).some(function (k) { return k !== "Switch"; })).picks.length > 0;
+    }).forEach(function (b) {
       h += '<div class="tipw"><button class="opt usage" style="padding-right:76px" type="button" data-act="btech" data-v="' + b.k + '"><b>' + b.l + "</b><small>" + b.h + '</small></button><button class="tipb" type="button" data-act="tip" aria-label="Points forts et faibles du ' + b.l + '">?</button>';
       h += '<div class="tipp" hidden><p class="note"><b>Points forts :</b> ' + esc(b.pro) + '</p><p class="note"><b>Points faibles :</b> ' + esc(b.con) + "</p></div></div>";
     });
     h += "</div>";
   } else {
-    var pw = Math.max(0, Math.min(4, state.budget + BSIZES[state.bsize].adj));
-    var rec = BUYREC[pw];
-    var tnote = "";
-    var bt = null;
-    var gs2 = state.bgame || [];
-    var gamer = gs2.indexOf("PS5") >= 0 || gs2.indexOf("Xbox") >= 0;
-    BTECHS.forEach(function (b) { if (b.k === state.btech) bt = b; });
-    if (gamer) {
-      var gp = gamerPicks(pw, bt ? bt.k : null);
-      var dom = null;
-      BTECHS.forEach(function (b) { if (b.k === CATNAME[catOf(gp.picks[0][3])]) dom = b; });
-      rec = {tech: bt ? bt.l : (dom ? dom.l : rec.tech), why: dom ? dom.why : rec.why, picks: gp.picks};
-      tnote = gp.note;
-    } else if (bt) {
-      var q = Math.max(bt.min, Math.min(bt.max, pw));
-      if (q > pw) tnote = "Le " + bt.l + " dépasse un peu votre budget : voici les modèles les plus accessibles de cette technologie.";
-      else if (q < pw) tnote = "Votre budget permet mieux, mais voici les meilleurs modèles " + bt.l + ".";
-      rec = {tech: bt.l, why: bt.why, picks: bt.byP[q]};
-    }
+    var sizes = BSIZES[state.bsize].rep;
+    var consoles = state.bgame || [];
+    var gamer = consoles.indexOf("PS5") >= 0 || consoles.indexOf("Xbox") >= 0;
+    var result = recommendations(state.budget, sizes, state.btech, gamer);
     h += buyBack() + "<h2>Notre sélection pour vous</h2>";
-    if (tnote) h += '<p class="note">' + esc(tnote) + "</p>";
-    if (gs2.length) h += '<div class="set"><div class="set-name">Pour vos consoles : ' + esc(gs2.map(function (k) { return k === "Xbox" ? "Xbox Series" : k; }).join(", ")) + '</div><p class="note">' + (gamer ? "Pour la PS5 et la Xbox Series, nous avons gardé des télés compatibles 4K 120 Hz avec VRR. Vérifiez le nombre de ports HDMI 2.1 sur la fiche." : "") + (gs2.indexOf("Switch") >= 0 ? (gamer ? " " : "") + "Pour la Switch, une dalle 60 Hz suffit." : "") + "</p></div>";
-    if (!state.btech) h += '<div class="set"><div class="set-name">Technologie conseillée : ' + esc(rec.tech) + '</div><p class="note">' + esc(rec.why) + "</p></div>";
+    if (!result.picks.length) h += '<p class="note">Pas encore de ' + esc(state.btech || "TV") + ' avec un lien de vente en ' + esc(BSIZES[state.bsize].l) + (gamer ? " compatible 4K 120 Hz" : "") + '. Essayez une autre technologie ou une autre taille.</p>';
+    if (result.outsideBudget) h += '<p class="note">La sélection inclut des modèles de tranches de prix voisines. Vérifiez le prix du jour chez le marchand.</p>';
+    if (consoles.length) h += '<div class="set"><div class="set-name">' + esc(consoles.join(" + ")) + '</div><p class="note">' + (gamer ? "Les modèles proposés acceptent la 4K à 120 Hz avec VRR." : "Une dalle 60 Hz suffit pour la Switch.") + "</p></div>";
     h += '<div class="list">';
-    rec.picks.slice().sort(function (a, b) { return (scoreOf(b) || 0) - (scoreOf(a) || 0); }).slice(0, 3).forEach(function (c, n) { h += pickCard(c, n, BSIZES[state.bsize] ? BSIZES[state.bsize].rep : 55); });
+    result.picks.forEach(function (m, n) { h += pickCard(m.m.c, n, m.size, m.p === state.budget ? "" : (m.p > state.budget ? "Au-dessus" : "En dessous") + " de votre budget · " + BUDGETS[m.p].l.toLowerCase()); });
     h += "</div>";
-    if (state.budget === 0) h += edBanner();
-    h += edOthers(BSIZES[state.bsize] ? BSIZES[state.bsize].rep : 55);
-    h += joyOthers(BSIZES[state.bsize] ? BSIZES[state.bsize].rep : 55);
+    h += miniCmp(result.picks);
     h += accHtml(gamer);
     h += '<p class="note">' + SCORE_NOTE + "</p>";
-    h += '<p class="note">Sélection indicative. Le bouton Acheter ouvre une recherche sur Amazon.fr pour consulter les prix du moment, qui varient selon la taille et les promotions. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous.' + ED_NOTE + '</p>';
+    h += '<p class="note">Sélection indicative : uniquement des modèles avec un lien direct vers leur page de vente chez nos marchands partenaires (LG, Amazon, ElectroDepot, Joybuy). Ils permettent de consulter les prix du jour selon la diagonale. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous.' + ED_NOTE + '</p>';
     h += '<div class="row-actions"><button class="btn ghost" type="button" data-act="reset">Recommencer</button></div>';
   }
   stage.innerHTML = h;
@@ -1502,18 +1575,21 @@ function scoreOf(c) {
 }
 function fr1(n) { return String(n.toFixed(1)).replace(".", ","); }
 var SCORE_NOTE = "Note indicative sur 10 : image 50 %, jeu vidéo 30 %, son 20 %, calculée d'après la fiche technique (type de dalle, formats HDR, fréquence et HDMI 2.1, audio). Ce ne sont pas des mesures en laboratoire.";
-function pickCard(c, n, sz) {
-  var u = amzUrl(c, sz);
-  var ed = edFor(c, sz), jy = joyFor(c), nm = esc(c[0] + " " + c[1]);
-  var buyBtn = (ed || jy)
+function pickCard(c, n, sz, hb) {
+  var u = amzDirect(c, sz);
+  var ed = edFor(c, sz), jy = joyFor(c, sz), lg = lgFor(c, sz), nm = esc(c[0] + " " + c[1]);
+  if (ed && ed.size !== sz) ed = null;
+  if (lg && !lg.vente) lg = null;
+  var buyBtn = (ed || jy || lg)
     ? '<button class="buy" type="button" data-act="shops" aria-expanded="false">Acheter</button>'
-    : '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + nm + '">Acheter</a>';
-  var shops = (ed || jy)
-    ? '<div class="shops" hidden><a class="shop" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + nm + '"><span class="lg"><span class="lgt">Amazon</span></span><span class="info"><b>Amazon</b>Livraison rapide</span><span class="go">Voir</span></a>' +
-      (ed ? '<a class="shop" href="' + edLink(ed.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-l="' + nm + '"><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="96" height="27" loading="lazy"></span><span class="info"><b>' + (ed.size === sz ? "Ce modèle" : "Ce modèle en " + ed.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") +
-      (jy ? '<a class="shop" href="' + joyLink(jy.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-l="' + nm + '"><span class="lg"><img src="/joybuy-logo.png" alt="Joybuy" width="74" height="20" loading="lazy"></span><span class="info"><b>' + (jy.size === sz ? "Ce modèle" : "Ce modèle en " + jy.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") + "</div>"
+    : u ? '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-size="' + sz + '" data-l="' + nm + '">Acheter</a>' : "";
+  var shops = (ed || jy || lg)
+    ? '<div class="shops" hidden>' + (lg ? '<a class="shop" href="' + lgLink(lg.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="lg" data-size="' + sz + '" data-l="' + nm + '"><span class="lg"><span class="lgt">LG</span></span><span class="info"><b>LG, site officiel</b>' + "Vérifiez la dispo et le prix" + '</span><span class="go">Voir</span></a>' : "") +
+      (u ? '<a class="shop" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-size="' + sz + '" data-l="' + nm + '"><span class="lg"><span class="lgt">Amazon</span></span><span class="info"><b>Amazon</b>Livraison rapide</span><span class="go">Voir</span></a>' : "") +
+      (ed ? '<a class="shop" href="' + edLink(ed.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="electrodepot" data-size="' + sz + '" data-l="' + nm + '"><span class="lg"><img src="/electrodepot-logo.png" alt="ElectroDepot" width="96" height="27" loading="lazy"></span><span class="info"><b>' + (ed.size === sz ? "Ce modèle" : "Ce modèle en " + ed.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") +
+      (jy ? '<a class="shop" href="' + joyLink(jy.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="joybuy" data-size="' + sz + '" data-l="' + nm + '"><span class="lg"><img src="/joybuy-logo.png" alt="Joybuy" width="74" height="20" loading="lazy"></span><span class="info"><b>' + (jy.size === sz ? "Ce modèle" : "Ce modèle en " + jy.size + " pouces") + '</b>Vérifiez la dispo et le prix</span><span class="go">Voir</span></a>' : "") + "</div>"
     : "";
-  return '<div class="opt usage pick"><span class="rk">' + (n + 1) + '</span><span><b>' + esc(c[0] + " " + c[1]) + "</b>" + (scoreOf(c) != null ? '<em class="sc">' + fr1(scoreOf(c)) + "<span>/10</span></em>" : "") + "<small>" + esc(c[2] + " · " + c[3]) + " · " + esc(c[4]) + '</small>' + (BRANDEDGE[c[0]] ? '<small class="edge">★ ' + esc(BRANDEDGE[c[0]]) + "</small>" : "") + '</span><div class="acts">' + buyBtn + ((SPEC[c[0] + " " + c[1] + " " + c[2]] || SPEC[c[0] + " " + c[1]]) ? '<button class="spect" type="button" data-act="spec" aria-expanded="false">Caractéristiques</button>' : "") + "</div>" + shops + specHtml(c) + "</div>";
+  return '<div class="opt usage pick"><span class="rk">' + (n + 1) + '</span><span><b>' + esc(c[0] + " " + c[1]) + "</b>" + (scoreOf(c) != null ? '<em class="sc">' + fr1(scoreOf(c)) + "<span>/10</span></em>" : "") + "<small>" + esc(c[2] + " · " + sz + " pouces · " + c[3]) + " · " + esc(c[4]) + '</small>' + (hb ? '<small class="edge">' + esc(hb) + "</small>" : "") + (BRANDEDGE[c[0]] ? '<small class="edge">★ ' + esc(BRANDEDGE[c[0]]) + "</small>" : "") + '</span><div class="acts">' + buyBtn + '<a class="spect" href="' + selectionFiche(selectedModel(c)) + '">Fiche technique</a></div>' + shops + "</div>";
 }
 function accHtml(gamer) {
   var items = [
@@ -1543,14 +1619,15 @@ function renderRank() {
     });
     h += "</div>";
   } else {
-    var rec = BUYREC[state.rb];
-    h += '<button class="link" data-act="rback" type="button">‹ Retour</button><h2>Top 3 · ' + esc(BUDGETS[state.rb].l) + "</h2>";
-    h += '<div class="set"><div class="set-name">Technologie conseillée : ' + esc(rec.tech) + '</div><p class="note">' + esc(rec.why) + "</p></div>";
+    /* la taille montrée doit être dans la tranche affichée : 55, sinon 65, sinon la première */
+    function tailleTranche(m) { var d = directSizes(m).filter(function (z) { return (m.tiers[z] != null ? m.tiers[z] : m.p) === state.rb; }); return d.indexOf(55) >= 0 ? 55 : d.indexOf(65) >= 0 ? 65 : d[0] || null; }
+    var picks = poolModels().filter(tailleTranche).slice(0, 3);
+    h += '<button class="link" data-act="rback" type="button">‹ Retour</button><h2>Top ' + picks.length + " · " + esc(BUDGETS[state.rb].l) + "</h2>";
     h += '<div class="list">';
-    rec.picks.slice().sort(function (a, b) { return (scoreOf(b) || 0) - (scoreOf(a) || 0); }).slice(0, 3).forEach(function (c, n) { h += pickCard(c, n, 55); });
+    picks.forEach(function (m, n) { h += pickCard(m.c, n, tailleTranche(m)); });
     h += "</div>";
     h += '<p class="note">' + SCORE_NOTE + "</p>";
-    h += '<p class="note">Recherche pour un 55 pouces : adaptez la taille sur la page du marchand. Sélection indicative, les prix varient selon la taille et les promotions. ' + AFF_NOTE + ED_NOTE + "</p>";
+    h += '<p class="note">Tranches indicatives, uniquement des modèles avec un lien direct vers leur page de vente chez nos marchands partenaires (LG, Amazon, ElectroDepot, Joybuy). Vérifiez le prix du jour selon la diagonale. ' + AFF_NOTE + ED_NOTE + "</p>";
   }
   stage.innerHTML = h;
 }
@@ -1569,16 +1646,15 @@ var CATINFO = {
 };
 function stars(n) { var r = ""; for (var i = 1; i <= 5; i++) r += i <= n ? "●" : "○"; return r; }
 function poolModels() {
-  var seen = {}, out = [];
-  function add(c, p) {
-    var k = c[0] + "|" + c[1];
-    if (!seen[k]) { seen[k] = {c: c, p: p, k: k}; out.push(seen[k]); }
-    else if (p < seen[k].p) seen[k].p = p;
-  }
-  BUYREC.forEach(function (r, p) { r.picks.forEach(function (c) { add(c, p); }); });
-  BTECHS.forEach(function (t) { Object.keys(t.byP).forEach(function (q) { t.byP[q].forEach(function (c) { add(c, +q); }); }); });
-  out.sort(function (a, b) { return a.p - b.p || (a.k < b.k ? -1 : 1); });
-  return out;
+  return window.MBE_SELECTION || [];
+}
+function selectionFiche(model) {
+  return "/fiches/" + model.slug + "/";
+}
+function selectedModel(c) {
+  return poolModels().find(function (m) {
+    return m.c[0] === c[0] && m.c[1].toLowerCase() === c[1].toLowerCase() && m.c[2] === String(c[2]);
+  });
 }
 var CMPD = {
  "Philips PUS8550": ["60 Hz", "3 HDMI, 4K 60 Hz, VRR, ALLM", "20 W, Atmos, DTS:X", "Ambilight 3 côtés, prix doux", "60 Hz, pas de Dolby Vision"],
@@ -1596,7 +1672,7 @@ var CMPD = {
  "Samsung M80H": ["100 Hz (144 en entrée)", "3 HDMI 2.1, VRR 144 Hz", "20 W, Q-Symphony", "Mini LED, VRR 144 Hz", "Pas de Dolby Vision"],
  "Samsung QN80H": ["144 Hz", "4 HDMI 2.1", "Tizen", "Neo QLED, 4 HDMI 2.1 à 144 Hz", "Pas de Dolby Vision"],
  "TCL C7L": ["144 Hz", "4 HDMI 2.1 (4K 144 Hz)", "B&O 40 W, Atmos", "Très lumineux, 4 HDMI 2.1, Dolby Vision", "Halos possibles (Mini LED)"],
- "TCL C8L": ["144 Hz", "4 HDMI 2.1 (4K 144 Hz)", "B&O 60 W, Atmos", "Environ 1 000 zones, son puissant", "Halos possibles (Mini LED)"],
+ "TCL C8L": ["144 Hz", "4 HDMI 2.1 (4K 144 Hz)", "B&O, Atmos, DTS", "Environ 1 000 zones, son puissant", "Halos possibles (Mini LED)"],
  "Philips The One PQS9001": ["120 Hz natif", "4 HDMI 2.1 (4K 144 Hz)", "40 W, Atmos", "Ambilight, Dolby Vision 2", "Son 2.0 canaux"],
  "Philips OLED811": ["jusqu'à 165 Hz", "4 HDMI 2.1, VRR, G-Sync", "70 W, Atmos, DTS:X", "Ambilight, OLED, son puissant", "Moins lumineux que le Mini LED"],
  "Philips OLED911": ["jusqu'à 165 Hz", "4 HDMI 2.1 (4K 165 Hz)", "B&W 81 W, Atmos", "Ambilight 4 côtés, très lumineux, son B&W", "Prix élevé"],
@@ -1615,8 +1691,11 @@ var CMPF = null; /* données des fiches (data/comparateur.json), chargées à l'
 function loadCmpf() {
   CMPF = undefined;
   fetch("/data/comparateur.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (j) { CMPF = j; }, function () { CMPF = false; })
-    .then(function () { if (state.mode === "cmp" && state.cgo) renderCmp(); });
+    .then(function (j) {
+      CMPF = {};
+      Object.keys(j).forEach(function (key) { CMPF[j[key].f] = j[key]; });
+    }, function () { CMPF = false; })
+    .then(function () { if (state.mode === "cmp" && state.cgo) renderCmp(); else if (state.mode === "buy" && state.cmp3) renderBuy(); });
 }
 var IDEAL = {
   "Hisense A7S": "Budget serré",
@@ -1693,14 +1772,14 @@ function renderCmp() {
     function row(label, fn) { var v = ms.map(fn); if (v.every(function (x) { return x === NC; })) return; h += "<tr><th>" + label + "</th>" + v.map(function (x) { return "<td>" + x + "</td>"; }).join("") + "</tr>"; }
     function grp(t) { h += '<tr class="cg"><th colspan="' + (N + 1) + '">' + t + "</th></tr>"; }
     function cd(m, i) { var d = CMPD[m.c[0] + " " + m.c[1]]; return d ? esc(d[i]) : NC; }
-    function f(m) { return CMPF ? CMPF[m.c[0] + " " + m.c[1] + "|" + m.c[2]] || null : null; }
+    function f(m) { return CMPF ? CMPF[selectionFiche(m)] || null : null; }
     function tx(m, k, alt) { var d = f(m); return d && d[k] ? esc(d[k]) : (alt != null ? alt : NC); }
     function yn(v, oui) { return v === true ? (oui || "Oui") : v === false ? "Non annoncé" : typeof v === "string" ? esc(v) : NC; }
     row("Idéal pour", function (m) { return "<b>" + esc(idealFor(m)) + "</b>"; });
     row("Note", function (m) { var v = scoreOf(m.c); return v != null ? "<b>" + fr1(v) + "<span>/10</span></b>" : "—"; });
     row("Année", function (m) { return esc(m.c[2]); });
     grp("Qualité d'image");
-    row("Technologie", function (m) { return tx(m, "tech", esc(m.c[3])); });
+    row("Technologie", function (m) { return esc(m.c[3]); });
     row("Rétroéclairage et zones", function (m) { var d = f(m); return d && d.zones ? esc(d.zones) : NC; });
     row("Luminosité HDR max", function (m) { var d = f(m); return d && d.lum ? esc(d.lum) + '<small class="cmpn">annoncée par le fabricant</small>' : NC; });
     row("Contraste et noirs", function () { return NC; });
@@ -1725,8 +1804,9 @@ function renderCmp() {
     row("Points faibles", function (m) { return cd(m, 4); });
     row("Fiche technique", function (m) { var d = f(m); return d ? '<a class="cmpf" href="' + esc(d.f) + '">Voir la fiche</a>' : "—"; });
     row("", function (m) {
-      var u = amzUrl(m.c, 55);
-      return '<a class="buy" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(m.c[0] + " " + m.c[1]) + '">Acheter</a>';
+      var sz = mainSize(m), u = sz && directLinks(m.c, sz)[0];
+      if (!u) return "—";
+      return '<a class="buy" href="' + u.replace(/&/g, "&amp;") + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + esc(m.c[0] + " " + m.c[1]) + '">Voir le prix en ' + sz + '″</a>';
     });
     h += "</tbody></table>";
     if (CMPF) h += cmpSynth(ms, f);
@@ -1819,10 +1899,10 @@ function resultHtml() {
   if (sp) h += sp.replace('<div class="specp" hidden>', '<div class="specp">');
   else h += '<p class="note">' + (known ? "Nous n\'avons pas encore de fiche détaillée pour ce modèle." : "Modèle non listé : vérifiez la référence sur l\'étiquette au dos de votre télé.") + "</p>";
   h += "</div>";
-  var q = b + (known ? " " + m : " téléviseur") + " " + sz + " pouces";
-  var u = "https://www.amazon.fr/s?k=" + encodeURIComponent(q) + (AFF_TAG ? "&tag=" + AFF_TAG : "");
-  h += '<div class="row-actions"><a class="btn" href="' + u + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + nm + '" style="text-align:center;text-decoration:none">Voir ce modèle sur Amazon</a><button class="btn ghost" type="button" data-act="alt">Voir des alternatives</button></div>';
-  h += '<p class="note">' + AFF_NOTE + "</p>";
+  var selected = selectedModel(c);
+  h += '<div class="row-actions">';
+  if (selected && selected.sizes.indexOf(sz) >= 0 && amzUrl(c, sz)) h += '<a class="btn" href="' + amzUrl(c, sz) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-l="' + nm + '">Voir le prix sur Amazon</a>';
+  h += '<button class="btn ghost" type="button" data-act="alt">Voir la sélection d’achat</button></div>';
   h += '<div class="row-actions"><button class="btn ghost" type="button" data-act="reset">Recommencer</button></div>';
   return h;
 }
@@ -1861,10 +1941,10 @@ var navDir = "fwd", firstRender = true, keepScroll = false;
 var ROUTES = {buy: "/choisir-sa-tele/", rank: "/classements-par-budget/", cmp: "/comparateur/", tech: "/guide-des-technologies/"};
 var ROUTE_TITLES = {
   "/": "Mon Bon Écran – Trouver sa télé et identifier son modèle",
-  "/choisir-sa-tele/": "Trouver sa télé en 2026 : 4 questions | Mon Bon Écran",
-  "/classements-par-budget/": "Meilleure TV qualité-prix par budget : top 3 | Mon Bon Écran",
-  "/comparateur/": "Comparateur de téléviseurs : 2 à 3 modèles | Mon Bon Écran",
-  "/guide-des-technologies/": "Guide TV : LED, QLED, Mini LED, OLED | Mon Bon Écran"
+  "/choisir-sa-tele/": "Quelle TV choisir en 2026 ? Guide d'achat en 4 questions",
+  "/classements-par-budget/": "Meilleure TV 2026 par budget : top 3 qualité-prix | Mon Bon Écran",
+  "/comparateur/": "Comparatif TV : comparez 2 ou 3 téléviseurs côte à côte",
+  "/guide-des-technologies/": "OLED, QLED, Mini LED ou LED : quelle TV acheter ? | Mon Bon Écran"
 };
 var ROUTE_MODE = {};
 Object.keys(ROUTES).forEach(function (k) { ROUTE_MODE[ROUTES[k]] = k; });
@@ -1884,18 +1964,26 @@ function syncUrl(replace) {
   if (normPath(location.pathname) === p && !replace) return;
   try { if (replace || normPath(location.pathname) === p) history.replaceState(null, "", p + location.search); else history.pushState(null, "", p + location.search); } catch (e) {}
 }
-window.addEventListener("popstate", function () {
+window.addEventListener("popstate", function (e) {
   state = freshState(ROUTE_MODE[normPath(location.pathname)] || null);
   navDir = "back";
+  uaTransition = e.hasUAVisualTransition;
   render();
-  window.scrollTo(0, 0);
+  uaTransition = false;
 });
+var uaTransition = false, calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 function render() {
+  if (firstRender || keepScroll) return draw(false);
+  var vt = document.startViewTransition;
+  if (!vt || uaTransition || calm.matches) { draw(!vt); window.scrollTo(0, 0); return; }
+  document.startViewTransition(function () { draw(false); window.scrollTo(0, 0); });
+}
+function draw(slide) {
   renderCore();
   syncUrl(firstRender);
   if (firstRender) { firstRender = false; stage.classList.remove("go-fwd", "go-back"); return; }
-  if (keepScroll) { stage.classList.remove("go-fwd", "go-back"); return; }
   stage.classList.remove("go-fwd", "go-back");
+  if (!slide) return;
   void stage.offsetWidth;
   stage.classList.add(navDir === "back" ? "go-back" : "go-fwd");
 }
@@ -1925,6 +2013,8 @@ stage.addEventListener("click", function (e) {
   }
   else if (act === "cgo") { if ((state.cmpSel || []).length >= 2) state.cgo = true; }
   else if (act === "cback") { state.cgo = false; }
+  if (act === "cmp3") { state.cmp3 = !state.cmp3; var yc = window.pageYOffset; keepScroll = true; render(); keepScroll = false; window.scrollTo(0, yc); return; }
+  if (act !== "shops" && act !== "tip") state.cmp3 = false;
   if (act === "tip") { var pn = t.parentNode.querySelector(".tipp"); var open = pn.hidden; pn.hidden = !open; t.setAttribute("aria-expanded", open ? "true" : "false"); return; }
   if (act === "help") { state.help = v; }
   else if (act === "hback") { state.help = null; }
@@ -1944,7 +2034,7 @@ stage.addEventListener("click", function (e) {
   else if (act === "model") { state.model = v; state.year = t.getAttribute("data-y") || null; state.step = 3; }
   else if (act === "size") { state.size = parseInt(v, 10); state.step = 4; }
   else if (act === "back") {
-    if (state.step === 0) { state.mode = null; render(); window.scrollTo(0, 0); return; }
+    if (state.step === 0) { state.mode = null; render(); return; }
     state.step -= 1;
     if (state.step < 4) state.size = null;
     if (state.step < 3) { state.model = null; state.year = null; }
@@ -1960,7 +2050,6 @@ stage.addEventListener("click", function (e) {
     return;
   }
   render();
-  window.scrollTo(0, 0);
 });
 
 if (CAN_ROUTE && ROUTE_MODE[normPath(location.pathname)]) state = freshState(ROUTE_MODE[normPath(location.pathname)]);
@@ -1982,6 +2071,7 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 <script src="/mbe-analytics.js" defer></script>
+<script src="/mbe-achat.js" defer></script>
 <footer style="max-width:760px;margin:28px auto 0;padding:18px 20px 36px;text-align:center;font:14px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:#6e6287"><a href="/methodologie.html" style="color:#7137c8;font-weight:700;text-decoration:none">Notre méthode éditoriale · Sources, vérifications et limites des guides</a></footer>
 </body>
 </html>

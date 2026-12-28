@@ -80,7 +80,7 @@ h2{font:800 20px Manrope,sans-serif;margin:0}.hint{color:var(--muted);margin:2px
 ${body}
 <p class="note">${esc(note)}</p>
 <a class="cta" href="/">Régler selon ma taille d'écran</a>
-<p class="note">Site indépendant, non affilié aux marques citées. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
+<p class="note">Site indépendant des marques citées. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
 </main><script src="/mbe-analytics.js" defer></script></body></html>` };
 }
 

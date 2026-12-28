@@ -177,7 +177,7 @@
   /* ---------- clics affiliés (indépendant du suivi Supabase) ----------
    * Un événement affiliate_click par clic (ou clic molette) sur un lien sponsorisé a[rel~=sponsored].
    * Le lien n'est jamais retardé ni bloqué. Paramètres envoyés :
-   *   shop        marchand : amazon, electrodepot, joybuy (attribut data-shop, sinon déduit de l'adresse du lien)
+   *   shop        marchand : amazon, lg, electrodepot, joybuy (attribut data-shop, sinon déduit de l'adresse du lien)
    *   item_label  produit cliqué (data-l, sinon mot-clé de recherche Amazon), 100 caractères max.
    *   item_type   tele, accessoire ou rayon (lien vers un rayon ou une boutique, sans modèle précis)
    *   item_slug   identifiant du modèle (ex. lg-oled-evo-c6), vide hors téléviseur
@@ -211,6 +211,7 @@
     var h = hi.host, all = hi.all.toLowerCase();
     if (/(^|\.)amazon\.[a-z.]+$/.test(h) || h === "amzn.to") return "amazon";
     if (/(^|\.)electrodepot\.fr$/.test(h) || (/effiliation\.com$/.test(h) && all.indexOf("electrodepot") >= 0)) return "electrodepot";
+    if (/(^|\.)lg\.com$/.test(h) || (/awin1\.com$/.test(h) && hi.awin === "29611")) return "lg";
     if (/(^|\.)joybuy\./.test(h) || (/awin1\.com$/.test(h) && (hi.awin === "123928" || all.indexOf("joybuy") >= 0))) return "joybuy";
     return h || "autre";
   }
@@ -409,4 +410,27 @@
 
   /* petite API utile aux tests et aux futurs développements */
   window.mbeConsent = { open: function () { showBanner(true); }, get: readChoice };
+})();
+
+/* Les pages de modèle utilisent la même sélection commerciale que le guide d’achat. */
+(function () {
+  if (!/^\/(fiches|reglages)\/[^/]+\//.test(location.pathname)) return;
+  var style = document.createElement("style");
+  style.textContent = 'html:not(.mbe-tv-buy-eligible) [data-seo="aff"],' +
+    'html:not(.mbe-tv-buy-eligible) [data-seo="achat"],' +
+    'html:not(.mbe-tv-buy-eligible) .achat-bar,' +
+    'html:not(.mbe-tv-buy-eligible) a[rel~="sponsored"]:not(.accgo):not([data-shop="lg"]) {display:none!important}' +
+    'html:not(.mbe-tv-buy-eligible) body.bar-on main {padding-bottom:revert}';
+  document.head.appendChild(style);
+
+  var script = document.createElement("script");
+  script.src = "/data/selection-achat.js";
+  document.head.appendChild(script);
+
+  /* Accessoires : seulement sur les pages de réglages d'un modèle (pas les pages de marque). */
+  if (/^\/reglages\/[^/]+-[^/]+\//.test(location.pathname)) {
+    var acc = document.createElement("script");
+    acc.src = "/mbe-accessoires.js";
+    document.head.appendChild(acc);
+  }
 })();

@@ -9,14 +9,14 @@ const SITE = "https://monbonecran.fr";
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slugify = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const MARK = "<!-- page générée : tools/gen_reglages_modeles.js -->";
-const HUBS = { Samsung: "samsung", LG: "lg", TCL: "tcl" };
+const HUBS = { Samsung: "samsung", LG: "lg", TCL: "tcl", Philips: "philips", Hisense: "hisense", Sony: "sony", Panasonic: "panasonic", Xiaomi: "xiaomi" };
 const today = new Date().toISOString().slice(0, 10);
 /* Bloc « Voir le prix » (lien d'affiliation Amazon, signalé) et lien vers la fiche technique : conservés à chaque régénération. */
 const AMAZON_TAG = "antho24kb-21";
 const buyBlock = name => '<section class="card" data-seo="aff"><h2>Voir le prix du ' + esc(name) + '</h2>'
   + "<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d'acheter.</p>"
   + '<a class="buy" href="https://www.amazon.fr/s?k=' + encodeURIComponent(name + " TV").replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g, "+") + '&amp;tag=' + AMAZON_TAG + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + esc(name) + '">Voir le prix sur Amazon</a>'
-  + "<p class=\"aff\">Lien d'affiliation (Partenaire Amazon) : nous sommes rémunérés sans surcoût pour vous.</p></section>";
+  + "<p class=\"aff\">Lien d'affiliation (Partenaire Amazon) : nous sommes rémunérés sans surcoût pour vous. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.</p></section>";
 const GUIDES = '<section class="card" id="guides-associes"><h2>Guides associés</h2><p><a href="/regler-sa-tv-pour-la-ps5/">Réglages TV pour PS5</a> : mode jeu, HDR et fonctions compatibles.</p><p><a href="/guide-des-technologies/">Guide des technologies TV</a> : modes d’image, HDR et traitements vidéo.</p></section>';
 function ficheCta(slug, name) {
   const ok = x => fs.existsSync(path.join(root, "fiches", x, "index.html"));
@@ -57,7 +57,7 @@ function ficheCta(slug, name) {
     if (existing.has(base + "-" + m.year)) { m.slug = base + "-" + m.year; m.own = true; return; }
     if (!dup && existing.has(base)) { m.slug = base; m.own = true; return; }
     m.slug = dup ? base + "-" + m.year : base; m.dup = !!dup;
-    m.own = false; gen.push(m);
+    m.own = false; m.aEcrire = process.argv.includes("--regenerer") || !fs.existsSync(path.join(root, "reglages", m.slug, "index.html")); gen.push(m); /* une page en ligne porte des blocs ajoutés après coup (achat, maillage) */
   });
 
   const head = fs.readFileSync(path.join(root, "reglages/samsung-s95h/index.html"), "utf8");
@@ -68,7 +68,7 @@ function ficheCta(slug, name) {
 
   const setRows = items => items.map(x => '<div class="set"><span>' + esc(x.name) + "</span><b>" + esc(x.num !== undefined ? x.num : x.val) + "</b></div>" + (x.num !== undefined ? '<div class="meter"><i style="width:' + Math.min(100, x.num) + '%"></i></div>' : "")).join("");
 
-  gen.forEach(m => {
+  gen.filter(m => m.aEcrire).forEach(m => {
     const name = m.brand + " " + m.model, url = "/reglages/" + m.slug + "/";
     const sib = data.list.filter(x => x.brand === m.brand && x.year === m.year && x.slug !== m.slug).slice(0, 14);
     const dname = name + (m.dup && !name.endsWith(m.year) ? " " + m.year : ""); let title = "Réglages " + dname + " : valeurs de départ | Mon Bon Écran"; if (title.length > 65) title = title.replace(" | Mon Bon Écran", ""); /* 65 caractères max. (tools/fiches/fix_meta_len.py) */
@@ -95,7 +95,7 @@ ${secs}<section class="card" id="s-notes"><h2>À savoir</h2><p>Les noms de menus
 ${GUIDES}
 <section class="card" id="autres-reglages" data-rel="liens"><h2>Autres réglages</h2>${HUBS[m.brand] ? `<p><a href="/reglages/${HUBS[m.brand]}/">Réglage TV ${esc(m.brand)}</a> : les menus et les modes de la marque.</p>` : ""}<p class="hint">Autres modèles ${esc(m.brand)} ${esc(m.year)}</p><ul>${sib.map(x => `<li><a href="/reglages/${x.slug}/">Réglages ${esc(x.brand + " " + x.model)}</a></li>`).join("")}</ul></section>
 <a class="cta" href="/regler-sa-tele/">Régler un autre modèle</a>
-<p class="note">Site indépendant, non affilié aux marques citées. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
+<p class="note">Site indépendant des marques citées. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. <a href="/mentions-legales.html" style="color:inherit">Mentions légales</a></p>
 </main><script src="/mbe-analytics.js" defer></script></body></html>
 `;
     const html = pre + "<title>" + esc(title) + '</title>\n<meta name="description" content="' + esc(desc) + '">\n<link rel="canonical" href="' + SITE + url + '">\n<meta name="theme-color" content="#FFF8F1">\n<meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Mon Bon Écran">\n<meta property="og:title" content="' + esc("Réglages " + dname + " : valeurs de départ") + '"><meta property="og:description" content="' + esc(desc) + '"><meta property="og:url" content="' + SITE + url + '"><meta property="og:image" content="' + SITE + '/icon-512.png">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.removeAttribute(&quot;media&quot;)"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>\n' + css + ld + "\n" + extra + "</head>" + body;
@@ -124,7 +124,7 @@ ${GUIDES}
   fs.writeFileSync(sp, sm);
   console.log("modèles", data.list.length, "pages créées", gen.length, "pages existantes rattachées", data.list.length - gen.length, "URL ajoutées au sitemap", (add.match(/<url>/g) || []).length);
   /* maillage interne (04/12/2026) : les pages régénérées retrouvent leur bloc « Fiche technique et modèles à comparer » */
-  require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_maillage.js")), { stdio: "inherit", env: process.env });
+  if (gen.some(m => m.aEcrire)) require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_maillage.js")), { stdio: "inherit", env: process.env });
   /* boutons d'achat (04/12/2026) : texte du bloc du haut et bloc « Vous comptez acheter … ? » en fin de page */
-  require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_achat.js")), { stdio: "inherit", env: process.env });
+  if (gen.some(m => m.aEcrire)) require("child_process").execSync("node " + JSON.stringify(path.join(__dirname, "fiches", "fix_achat.js")), { stdio: "inherit", env: process.env });
 })();

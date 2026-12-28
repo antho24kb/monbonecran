@@ -10,6 +10,7 @@
 // (idempotent). Jamais de lien vers une page inexistante, jamais de lien externe ni de nom de source.
 // À relancer après gen_reglages_modeles.js (qui l'appelle lui-même), seo_aff.py ou toute nouvelle fiche.
 const fs = require("fs"), path = require("path");
+const gelee = require("./gel.js");
 const { chromium } = require("playwright");
 const root = path.join(__dirname, "..", "..");
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -169,6 +170,7 @@ const NEAR = { "Mini LED": ["QNED", "RGB / Micro LED", "QLED"], "QNED": ["QLED",
     if (at === undefined) { console.log("emplacement introuvable :", path.relative(root, file)); return "absent"; }
     s = s.slice(0, at) + B + block + E + s.slice(at);
     if (s === before) return "same";
+    if (gelee(file)) return "gelée";
     fs.writeFileSync(file, s); return "ok";
   }
 
@@ -187,7 +189,7 @@ const NEAR = { "Mini LED": ["QNED", "RGB / Micro LED", "QLED"], "QNED": ["QLED",
     const a = s.indexOf('<section class="seo" id="seo">'), z = s.indexOf("</section>", a); if (a < 0) return 0;
     let n = 0;
     const part = s.slice(a, z).replace(re, (all, pre, name, post) => { const u = ficheOf(name); if (!u) return all; n++; return pre + `<a href="${u}">${esc(name)}</a>` + post; });
-    const out = s.slice(0, a) + part + s.slice(z); if (out !== s) fs.writeFileSync(f, out); return n;
+    const out = s.slice(0, a) + part + s.slice(z); if (out !== s && !gelee(f)) fs.writeFileSync(f, out); return n;
   };
   console.log("classements : liens", seoLinks("classements-par-budget", /(<li><b>)([^<]+)(<\/b>)/g),
     "· comparateur : liens", seoLinks("comparateur", /((?:<\/b> : |, ))([A-Z][^,<(]+?)( \([^)]+\))/g));
