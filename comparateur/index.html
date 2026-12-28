@@ -955,12 +955,28 @@ function directLinks(c, sz) {
 function directSizes(m) { return m.sizes.filter(function (sz) { return directLinks(m.c, sz).length > 0; }); }
 /* taille montrée quand le visiteur n'en a pas choisi : 55, sinon 65, sinon la première en vente */
 function mainSize(m) { var d = directSizes(m); return d.indexOf(55) >= 0 ? 55 : d.indexOf(65) >= 0 ? 65 : d[0] || null; }
+/* La tranche d'une TV suit son prix du jour (data/prix.json) ; sans prix relevé, sa tranche indicative. */
+var PRIX = {};
+function prixDuJour(c, sz) {
+  var lg = lgFor(c, sz), jy = joyFor(c, sz), ed = edFor(c, sz), urls = [];
+  if (lg && lg.vente) urls.push(lg.url);
+  if (jy) urls.push(jy.url);
+  if (ed && ed.size === sz) urls.push(ed.url);
+  var prix = urls.map(function (u) { return PRIX[u.split("?")[0]]; }).filter(function (e) { return e && Date.now() - Date.parse(e.releve) < 48 * 3600e3; }).map(function (e) { return e.prix; });
+  return prix.length ? Math.min.apply(null, prix) : null;
+}
+function tranche(m, sz) {
+  var prix = prixDuJour(m.c, sz);
+  if (prix == null) return m.tiers[sz] != null ? m.tiers[sz] : m.p;
+  return prix < 500 ? 0 : prix <= 900 ? 1 : prix <= 1500 ? 2 : prix <= 2500 ? 3 : 4;
+}
 function recommendations(budget, sizes, tech, gaming) {
   var available = [];
   poolModels().forEach(function (m) {
     if (gaming && !m.gaming) return;
-    var size = directSizes(m).filter(function (sz) { return sizes.indexOf(sz) >= 0; })[0];
-    if (size) available.push({m: m, size: size, p: m.tiers[size] != null ? m.tiers[size] : m.p});
+    /* parmi les diagonales de la catégorie, celle dont le prix est le plus proche du budget */
+    var size = directSizes(m).filter(function (sz) { return sizes.indexOf(sz) >= 0; }).sort(function (a, b) { return Math.abs(tranche(m, a) - budget) - Math.abs(tranche(m, b) - budget) || a - b; })[0];
+    if (size) available.push({m: m, size: size, p: tranche(m, size)});
   });
   var matching = tech ? available.filter(function (o) { return CATNAME[catOf(o.m.c[3])] === tech; }) : available;
   function distance(o) { return Math.abs(o.p - budget) * 2 + (o.p > budget ? 1 : 0); }
@@ -1619,7 +1635,7 @@ function renderRank() {
     h += "</div>";
   } else {
     /* la taille montrée doit être dans la tranche affichée : 55, sinon 65, sinon la première */
-    function tailleTranche(m) { var d = directSizes(m).filter(function (z) { return (m.tiers[z] != null ? m.tiers[z] : m.p) === state.rb; }); return d.indexOf(55) >= 0 ? 55 : d.indexOf(65) >= 0 ? 65 : d[0] || null; }
+    function tailleTranche(m) { var d = directSizes(m).filter(function (z) { return tranche(m, z) === state.rb; }); return d.indexOf(55) >= 0 ? 55 : d.indexOf(65) >= 0 ? 65 : d[0] || null; }
     var picks = poolModels().filter(tailleTranche).slice(0, 3);
     h += '<button class="link" data-act="rback" type="button">‹ Retour</button><h2>Top ' + picks.length + " · " + esc(BUDGETS[state.rb].l) + "</h2>";
     h += '<div class="list">';
@@ -2053,6 +2069,11 @@ stage.addEventListener("click", function (e) {
 
 if (CAN_ROUTE && ROUTE_MODE[normPath(location.pathname)]) state = freshState(ROUTE_MODE[normPath(location.pathname)]);
 render();
+/* dès que les prix du jour arrivent, les résultats affichés sont reclassés */
+if (window.fetch) fetch("/data/prix.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (p) {
+  PRIX = p;
+  if ((state.mode === "buy" && state.bstep === 4) || (state.mode === "rank" && state.rb != null)) { keepScroll = true; render(); keepScroll = false; }
+}).catch(function () {});
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d9de0d7c5c434a438ebf5bfcba670671"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
