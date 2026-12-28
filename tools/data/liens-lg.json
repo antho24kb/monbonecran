@@ -228,6 +228,32 @@
     "vente": true
    }
   },
+  "lg-qned72-2026": {
+   "43": {
+    "page": "qned/lg-43qned72b6b/",
+    "vente": false
+   },
+   "50": {
+    "page": "qned/lg-50qned72b6b/",
+    "vente": false
+   },
+   "55": {
+    "page": "qned/lg-55qned72b6b/",
+    "vente": false
+   },
+   "65": {
+    "page": "qned/lg-65qned72b6b/",
+    "vente": false
+   },
+   "75": {
+    "page": "qned/lg-75qned72b6a/",
+    "vente": false
+   },
+   "85": {
+    "page": "qned/lg-85qned72b6a/",
+    "vente": false
+   }
+  },
   "lg-qned70": {
    "43": {
     "page": "qned/lg-43qned70b6c/",
