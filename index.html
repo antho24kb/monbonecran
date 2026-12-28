@@ -768,9 +768,9 @@ function homeHtml() {
   h += '<a class="lgp-t" href="/fiches/">Voir toutes les fiches TV</a>';
   h += '<p class="lgp-a">Liens d\'affiliation : LG nous verse une commission sur les achats, sans surcoût pour vous.</p></section>';
   h += '<h2>Notre sélection de TV 2026</h2><div class="list">';
-  ["lg-oled-evo-c6", "tcl-p7l", "tcl-c8l", "philips-oled811", "samsung-qn80h", "sony-bravia-6"].forEach(function (slug) {
+  ["lg-oled-evo-c6", "tcl-p7l", "tcl-c8l", "philips-oled811", "samsung-qn80h", "sony-bravia-6", "lg-oled-b6", "lg-oled-evo-g6", "samsung-s85h", "tcl-c7l", "philips-oled761"].forEach(function (slug, i) {
     var m = poolModels().find(function (model) { return model.slug === slug; });
-    if (m) h += '<a class="opt usage featured-tv" href="' + selectionFiche(m) + '">' +
+    if (m) h += '<a class="opt usage featured-tv' + (i > 5 ? " mbe-pc" : "") + '" href="' + selectionFiche(m) + '">' +
       '<img src="/images/tv/' + slug + '.webp" width="384" height="240" alt="" loading="lazy" decoding="async">' +
       '<span><b>' + esc(m.c[0] + " " + m.c[1]) + '</b><small>' + esc(m.c[4]) + '</small></span></a>';
   });
