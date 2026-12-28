@@ -88,38 +88,22 @@
   body.is-home #stage > .more .link[href="/guide-des-technologies/"]{--c1:#2DD4BF; --c2:#0F766E; --i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018h6M10%2021h4M12%203a6%206%200%200%200-3.5%2011c.6.5%201%201.2%201%202h5c0-.8.4-1.5%201-2A6%206%200%200%200%2012%203z%27/%3E%3C/svg%3E")}
   body.is-home #stage > .note{grid-column:1/-1; grid-row:4}
 
-  /* toutes les pages de contenu : pleine largeur, cartes réparties en colonnes */
-  body.is-flow .wrap{max-width:1400px}
-  body.is-flow .wrap > .panel{padding:32px 36px}
-  body.is-flow #stage .list:not(:has(> .year,> .grid)){grid-template-columns:repeat(4,minmax(0,1fr))}
-  body.is-flow #stage:has(> .cmpb){grid-template-columns:repeat(5,minmax(0,1fr))}
-  body.is-flow .seo{max-width:1400px; padding:32px 40px; columns:2; column-gap:48px}
-  body.is-flow .seo > h1{column-span:all}
-  body.is-flow .seo :is(h2,h3){break-after:avoid}
-
-  body:has(> main) main{display:block!important; max-width:1400px!important; padding:32px 32px 64px!important; column-count:2; column-gap:24px}
-  body:has(> main) main > *{column-span:all}
-  body:has(> main) main > section{column-span:none; break-inside:avoid; max-width:none!important; margin:0 0 24px!important; display:block; width:100%}
-  body:has(> main) main > section > h2:first-child{margin-top:0}
-  body:has(> main) main :is(table){max-width:100%}
-  body:has(> main) main > .note{max-width:none!important}
-
-  /* fiches techniques : photo et essentiel côte à côte, prix sur toute la largeur */
-  body:has(.tv-photo) main > .tv-photo{column-span:none; break-inside:avoid; margin:0 0 24px!important; min-height:300px; display:flex; align-items:center; justify-content:center}
-  body:has(.tv-photo) main > #essentiel{min-height:300px}
-  body:has(> main) main > :is(#prix, #reglages-tv, #acheter){column-span:all}
-  #prix.achat{display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:12px}
+  /* fiches techniques */
+  body:has(.tv-photo, [data-marque]) main, body.mbe-fiche main{max-width:1120px; padding-top:32px}
+  body:has([data-marque]) main .card ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.mbe-fiche main > .card ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body:has(.tv-photo) main{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; align-items:stretch}
+  body:has(.tv-photo) main > *{grid-column:1/-1}
+  body:has(.tv-photo) main > .tv-photo{grid-column:1; display:flex; align-items:center; justify-content:center; margin:22px 0}
+  body:has(.tv-photo) main > #essentiel{grid-column:2}
+  #prix.achat{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:12px}
   #prix.achat > *{grid-column:1/-1}
   #prix.achat > .fa-buy{grid-column:auto; margin:6px 0}
-  body.mbe-fiche main > section.card:only-of-type{column-span:all}
-  body.mbe-fiche main > .links{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
-  body:has([data-marque]) main > section{column-span:all}
-  body:has([data-marque]) main .card ul{grid-template-columns:repeat(6,minmax(0,1fr))}
-  body.mbe-reglages main > section.card[data-seo=aff]{column-span:all}
-  body.mbe-reglages main > section.card[data-seo=aff] .buy{display:inline-block; width:auto; min-width:260px}
-  body:has(> main) main > #autres-reglages ul, body:has(> main) main > section[data-seo=fiches] ul{columns:3; column-gap:18px}
-  body:has(> main) main > #autres-reglages li, body:has(> main) main > section[data-seo=fiches] li{break-inside:avoid}
-  body.is-flow #stage:has(> .set){display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; align-content:start}
-  body.is-flow #stage:has(> .set) > *{grid-column:1/-1}
-  body.is-flow #stage > .set{grid-column:auto}
+  body.mbe-fiche main > .links{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+
+  /* réglages et guides : une seule colonne, bien centrée */
+  body.mbe-reglages main{display:block!important; max-width:960px!important}
+  body.mbe-reglages main>section.card{max-width:none!important; margin:16px 0!important; padding:22px 26px}
+  body.mbe-reglages main>section.card[data-seo=aff] .buy{display:inline-block; margin-right:10px}
+  body.mbe-reglages main>.note{max-width:none!important}
 }
