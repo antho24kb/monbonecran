@@ -207,8 +207,8 @@ async function clickAff(page, sel) { const a = page.locator(sel).first(); await 
       function mk(h, attrs) { const a = document.createElement('a'); a.href = h; a.rel = 'sponsored'; Object.entries(attrs || {}).forEach(([k, v]) => a.setAttribute(k, v)); document.body.appendChild(a); return window.__mbeAff.params(a); }
       return [mk('https://www.awin1.com/cread.php?awinmid=123928&awinaffid=3131233&ued=' + encodeURIComponent('https://www.joybuy.fr/dp/tcl-55c7l-tv'), { 'data-l': 'TCL C7L' }),
               mk('https://track.effiliation.com/servlet/effi.redir?id_compteur=23326676&url=' + encodeURIComponent('https://www.electrodepot.fr/qled-hisense-65e7s.html'), { 'data-l': 'Hisense E7S' }),
-              mk('https://www.amazon.fr/s?k=Samsung%20S95H%2077%20pouces&tag=antho24kb-21'),
-              mk('https://www.amazon.fr/dp/B0GYQ4CYGZ?tag=antho24kb-21', { 'data-l': 'LG OLED evo C6' })];
+              mk('https://www.amazon.fr/s?k=Samsung%20S95H%2077%20pouces&tag=monbonecranfr-21'),
+              mk('https://www.amazon.fr/dp/B0GYQ4CYGZ?tag=monbonecranfr-21', { 'data-l': 'LG OLED evo C6' })];
     });
     check('Joybuy déduit + taille 55', r[0].shop === 'joybuy' && r[0].item_size === '55', JSON.stringify(r[0]));
     check('ElectroDepot déduit + taille 65', r[1].shop === 'electrodepot' && r[1].item_size === '65', JSON.stringify(r[1]));

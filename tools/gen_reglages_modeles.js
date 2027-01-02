@@ -12,7 +12,7 @@ const MARK = "<!-- page générée : tools/gen_reglages_modeles.js -->";
 const HUBS = { Samsung: "samsung", LG: "lg", TCL: "tcl", Philips: "philips", Hisense: "hisense", Sony: "sony", Panasonic: "panasonic", Xiaomi: "xiaomi" };
 const today = new Date().toISOString().slice(0, 10);
 /* Bloc « Voir le prix » (lien d'affiliation Amazon, signalé) et lien vers la fiche technique : conservés à chaque régénération. */
-const AMAZON_TAG = "antho24kb-21";
+const AMAZON_TAG = "monbonecranfr-21";
 const buyBlock = name => '<section class="card" data-seo="aff"><h2>Voir le prix du ' + esc(name) + '</h2>'
   + "<p>Comparez le prix actuel de ce téléviseur chez un marchand, avant d'acheter.</p>"
   + '<a class="buy" href="https://www.amazon.fr/s?k=' + encodeURIComponent(name + " TV").replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g, "+") + '&amp;tag=' + AMAZON_TAG + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-shop="amazon" data-l="' + esc(name) + '">Voir le prix sur Amazon</a>'

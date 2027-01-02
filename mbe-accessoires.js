@@ -58,7 +58,7 @@
     icone.setAttribute("aria-hidden", "true");
     texte.appendChild(el("b", "", i[1]));
     texte.appendChild(el("small", "", i[2]));
-    lien.href = "https://www.amazon.fr/s?k=" + encodeURIComponent(i[3]) + "&tag=antho24kb-21";
+    lien.href = "https://www.amazon.fr/s?k=" + encodeURIComponent(i[3]) + "&tag=monbonecranfr-21";
     lien.target = "_blank";
     lien.rel = "sponsored nofollow noopener noreferrer";
     lien.setAttribute("data-shop", "amazon");
