@@ -36,22 +36,22 @@ const TV = {
       {shop: "joybuy", nom: "Joybuy", size: 55, ref: "LG 55C6 (2026)",
       url: joy("https://www.joybuy.fr/dp/lg-55c6-2026-tv-oled-55/100010205029860?requestIdentity=searchCategory")},
       {shop: "joybuy", nom: "Joybuy", size: 65, ref: "LG OLED65C6 (2026)", url: joy("https://www.joybuy.fr/dp/lg-oled65c6-tv-65-164-cm/100032085224326")},
-      {shop: "amazon", nom: "Amazon", size: 55, ref: "LG 55C6 (2026)", url: "https://www.amazon.fr/dp/B0H3M9CQC2?tag=antho24kb-21"}]
+      {shop: "amazon", nom: "Amazon", size: 55, ref: "LG 55C6 (2026)", url: "https://www.amazon.fr/dp/B0H3M9CQC2?tag=monbonecranfr-21"}]
   },
   "tcl-p7l": {
     nom: "TCL P7L",
     ess: ["QLED (rétroéclairage DLED)", "43, 50, 55, 65, 75 et 85 pouces", "60 Hz", "Dolby Vision, HDR10+, HLG",
       "1 × HDMI 2.1 (+ 2 × HDMI 2.0)", "Google TV"],
     reglages: false,
-    offres: [{shop: "amazon", nom: "Amazon", size: 65, ref: "TCL 65P7L (2026)", url: "https://www.amazon.fr/dp/B0HW1LBBQZ?tag=antho24kb-21"}]
+    offres: [{shop: "amazon", nom: "Amazon", size: 65, ref: "TCL 65P7L (2026)", url: "https://www.amazon.fr/dp/B0HW1LBBQZ?tag=monbonecranfr-21"}]
   },
   "tcl-c8l": {
     nom: "TCL C8L",
     ess: ["SQD-Mini LED (Super QLED)", "55, 65, 75, 85 et 98 pouces", "144 Hz", "Dolby Vision, HDR10+",
       "4 × HDMI 2.1", "Google TV"],
     reglages: true,
-    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "TCL C8L (2026)", url: "https://www.amazon.fr/dp/B0GTZS35X6?tag=antho24kb-21"},
-      {shop: "amazon", nom: "Amazon", size: 65, ref: "TCL C8L (2026)", url: "https://www.amazon.fr/dp/B0GTZLF677?tag=antho24kb-21"}]
+    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "TCL C8L (2026)", url: "https://www.amazon.fr/dp/B0GTZS35X6?tag=monbonecranfr-21"},
+      {shop: "amazon", nom: "Amazon", size: 65, ref: "TCL C8L (2026)", url: "https://www.amazon.fr/dp/B0GTZLF677?tag=monbonecranfr-21"}]
   },
   "philips-oled811": {
     nom: "Philips OLED811",
@@ -59,14 +59,14 @@ const TV = {
       "4 × HDMI 2.1 (jusqu'à 4K 165 Hz)", "Titan OS"],
     reglages: true,
     offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Philips 55OLED811 (2026)",
-      url: "https://www.amazon.fr/dp/B0H346SZ5J?tag=antho24kb-21"}]
+      url: "https://www.amazon.fr/dp/B0H346SZ5J?tag=monbonecranfr-21"}]
   },
   "samsung-qn80h": {
     nom: "Samsung QN80H",
     ess: ["Neo QLED (Quantum Mini LED)", "50, 55, 65, 75, 85 et 100 pouces", "Non précisé (VRR jusqu'à 144 Hz)",
       "HDR10+ (Adaptive, Advanced)", "Non précisé (4 ports HDMI annoncés en 4K 60 Hz)", "Tizen"],
     reglages: true, verif: "22 et 26/12/2026",
-    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Samsung QN80H (2026)", url: "https://www.amazon.fr/dp/B0GKGL31MC?tag=antho24kb-21"},
+    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Samsung QN80H (2026)", url: "https://www.amazon.fr/dp/B0GKGL31MC?tag=monbonecranfr-21"},
       {shop: "joybuy", nom: "Joybuy", size: 75, ref: "Samsung 75QN80H (2026)", url: joy("https://www.joybuy.fr/dp/samsung-75qn80h-tv-75-neo-qled/100022175058764")}]
   },
   "sony-bravia-6": {
@@ -74,8 +74,8 @@ const TV = {
     ess: ["OLED", "48, 55, 65, 77 et 83 pouces", "120 Hz", "Dolby Vision, HDR10, HLG",
       "4 × HDMI 2.1 (4K 120 Hz, VRR, ALLM)", "Google TV"],
     reglages: true,
-    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Sony BRAVIA 6 (2026)", url: "https://www.amazon.fr/dp/B0HD8TJTZH?tag=antho24kb-21"},
-      {shop: "amazon", nom: "Amazon", size: 65, ref: "Sony BRAVIA 6 (2026)", url: "https://www.amazon.fr/dp/B0HD87B246?tag=antho24kb-21"}]
+    offres: [{shop: "amazon", nom: "Amazon", size: 55, ref: "Sony BRAVIA 6 (2026)", url: "https://www.amazon.fr/dp/B0HD8TJTZH?tag=monbonecranfr-21"},
+      {shop: "amazon", nom: "Amazon", size: 65, ref: "Sony BRAVIA 6 (2026)", url: "https://www.amazon.fr/dp/B0HD87B246?tag=monbonecranfr-21"}]
   }
 };
 const LABELS = ["Technologie", "Tailles disponibles", "Fréquence native", "Formats HDR", "Ports HDMI 2.1", "Smart TV"];
